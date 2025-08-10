@@ -142,5 +142,569 @@
       "source_path": "/home/runner/workspace/data/pdfs/3M_2015_10K.pdf"
     },
     "id": 13
+  },
+  {
+    "content": "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-K\n(Mark One)\n\u2612    ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\nFor the fiscal year ended September\u00a024, 2022\nor\n\u2610    TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\nFor the transition period from \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 to \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0.\nCommission File Number: 001-36743\nApple Inc.\n(Exact name of Registrant as specified in its charter)\nCalifornia 94-2404110\n(State or other jurisdiction\nof incorporation or organization)\n(I.R.S. Employer Identification No.)\nOne Apple Park Way\nCupertino, California 95014\n(Address of principal executive offices) (Zip Code)\n(408) 996-1010\n(Registrant\u2019s telephone number, including area code)\nSecurities registered pursuant to Section 12(b) of the Act:\nTitle of each class\nTrading \nsymbol(s) Name of each exchange on which registered\nCommon Stock, $0.00001 par value per share AAPL The Nasdaq Stock Market LLC\n1.000% Notes due 2022 \u2014 The Nasdaq Stock Market LLC\n1.375% Notes due 2024 \u2014 The Nasdaq Stock Market LLC\n0.000% Notes due 2025 \u2014 The Nasdaq Stock Market LLC\n0.875% Notes due 2025 \u2014 The Nasdaq Stock Market LLC\n1.625% Notes due 2026 \u2014 The Nasdaq Stock Market LLC\n2.000% Notes due 2027 \u2014 The Nasdaq Stock Market LLC\n1.375% Notes due 2029 \u2014 The Nasdaq Stock Market LLC\n3.050% Notes due 2029 \u2014 The Nasdaq Stock Market LLC\n0.500% Notes due 2031 \u2014 The Nasdaq Stock Market LLC\n3.600% Notes due 2042 \u2014 The Nasdaq Stock Market LLC\nSecurities registered pursuant to Section 12(g) of the Act:  None\nIndicate by check mark if the Registrant is a well-known seasoned issuer, as defined in Rule 405 of the Securities Act.\nYes\u00a0\u00a0\u2612\u00a0\u00a0\u00a0\u00a0\u00a0No\u00a0\u00a0\u2610\nIndicate by check mark if the Registrant is not required to file reports pursuant to Section 13 or Section 15(d) of the Act.\nYes\u00a0\u00a0\u2610\u00a0\u00a0\u00a0\u00a0\u00a0No\u00a0\u00a0\u2612",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2022_10K.pdf",
+      "company": "APPLE",
+      "page_num": 1,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2022_10K.pdf"
+    },
+    "id": 14
+  },
+  {
+    "content": "Indicate by check mark whether the Registrant (1)\u00a0has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act \nof 1934 during the preceding 12 months (or for such shorter period that the Registrant was required to file such reports), and (2)\u00a0 has been \nsubject to such filing requirements for the past 90 days.\nYes\u00a0\u00a0\u2612\u00a0\u00a0\u00a0\u00a0\u00a0No\u00a0\u00a0\u2610\nIndicate by check mark whether the Registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule \n405 of Regulation S-T (\u00a7232.405 of this chapter) during the preceding 12 months (or for such shorter period that the Registrant was required to \nsubmit such files).\nYes\u00a0\u00a0\u2612\u00a0\u00a0\u00a0\u00a0\u00a0No\u00a0\u00a0\u2610\nIndicate by check mark whether the Registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, a smaller reporting \ncompany, or an emerging growth company. See the definitions of \u201clarge accelerated filer,\u201d \u201caccelerated filer,\u201d \u201csmaller reporting company,\u201d and \n\u201cemerging growth company\u201d in Rule 12b-2 of the Exchange Act.\nLarge accelerated filer \u2612 Accelerated filer \u2610\nNon-accelerated filer \u2610 Smaller reporting company \u2610\nEmerging growth company \u2610\nIf an emerging growth company, indicate by check mark if the Registrant has elected not to use the extended transition period for complying with \nany new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act.          \u2610\nIndicate by check mark whether the Registrant has filed a report on and attestation to its management\u2019s assessment of the effectiveness of its \ninternal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting \nfirm that prepared or issued its audit report.          \u2612\nIndicate by check mark whether the Registrant is a shell company (as defined in Rule 12b-2 of the Act).\nYes\u00a0\u00a0\u2610\u00a0\u00a0\u00a0\u00a0\u00a0No\u00a0\u00a0\u2612\nThe aggregate market value of the voting and non-voting stock held by non-affiliates of the Registran",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2022_10K.pdf",
+      "company": "APPLE",
+      "page_num": 2,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2022_10K.pdf"
+    },
+    "id": 15
+  },
+  {
+    "content": "ined in Rule 12b-2 of the Act).\nYes\u00a0\u00a0\u2610\u00a0\u00a0\u00a0\u00a0\u00a0No\u00a0\u00a0\u2612\nThe aggregate market value of the voting and non-voting stock held by non-affiliates of the Registrant, as of March\u00a025, 2022, the last business \nday of the Registrant\u2019s most recently completed second fiscal quarter, was approximately $2,830,067,000,000. Solely for purposes of this \ndisclosure, shares of common stock held by executive officers and directors of the Registrant as of such date have been excluded because such \npersons may be deemed to be affiliates. This determination of executive officers and directors as affiliates is not necessarily a conclusive \ndetermination for any other purposes.\n15,908,118,000 shares of common stock were issued and outstanding as of October\u00a014, 2022.\nDOCUMENTS INCORPORATED BY REFERENCE\nPortions of the Registrant\u2019s definitive proxy statement relating to its 2023 annual meeting of shareholders are incorporated by reference into Part \nIII of this Annual Report on Form 10-K where indicated. The Registrant\u2019s definitive proxy statement will be filed with the U.S. Securities and \nExchange Commission within 120 days after the end of the fiscal year to which this report relates.",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2022_10K.pdf",
+      "company": "APPLE",
+      "page_num": 2,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2022_10K.pdf"
+    },
+    "id": 16
+  },
+  {
+    "content": "Apple Inc.\nForm 10-K\nFor the Fiscal Year Ended September\u00a024, 2022\nTABLE OF CONTENTS\nPage\nPart I\nItem 1. Business 1\nItem 1A. Risk Factors 5\nItem 1B. Unresolved Staff Comments 17\nItem 2. Properties 17\nItem 3. Legal Proceedings 17\nItem 4. Mine Safety Disclosures 17\nPart II\nItem 5. Market for Registrant\u2019s Common Equity, Related Stockholder Matters and Issuer Purchases of Equity \nSecurities\n18\nItem 6. [Reserved] 19\nItem 7. Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations 20\nItem 7A. Quantitative and Qualitative Disclosures About Market Risk 26\nItem 8. Financial Statements and Supplementary Data 28\nItem 9. Changes in and Disagreements with Accountants on Accounting and Financial Disclosure 53\nItem 9A. Controls and Procedures 53\nItem 9B. Other Information 54\nItem 9C. Disclosure Regarding Foreign Jurisdictions that Prevent Inspections 54\nPart III\nItem 10. Directors, Executive Officers and Corporate Governance 54\nItem 11. Executive Compensation 54\nItem 12. Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters 54\nItem 13. Certain Relationships and Related Transactions, and Director Independence 54\nItem 14. Principal Accountant Fees and Services 54\nPart IV\nItem 15. Exhibit and Financial Statement Schedules 55\nItem 16. Form 10-K Summary 57",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2022_10K.pdf",
+      "company": "APPLE",
+      "page_num": 3,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2022_10K.pdf"
+    },
+    "id": 17
+  },
+  {
+    "content": "This Annual Report on Form 10-K (\u201cForm 10-K\u201d) contains forward-looking statements, within the meaning of the Private \nSecurities Litigation Reform Act of 1995, that involve risks and uncertainties. Many of the forward-looking statements are \nlocated in Part I, Item 1 of this Form 10-K under the heading \u201cBusiness\u201d and Part II, Item 7 of this Form 10-K under the heading \n\u201cManagement\u2019s Discussion and Analysis of Financial Condition and Results of Operations.\u201d Forward-looking statements \nprovide current expectations of future events based on certain assumptions and include any statement that does not directly \nrelate to any historical or current fact. For example, statements in this Form 10-K regarding the potential future impact of the \nCOVID-19 pandemic on the Company\u2019s business and results of operations are forward-looking statements. Forward-looking \nstatements can also be identified by words such as \u201cfuture,\u201d \u201canticipates,\u201d \u201cbelieves,\u201d \u201cestimates,\u201d \u201cexpects,\u201d \u201cintends,\u201d \n\u201cplans,\u201d \u201cpredicts,\u201d \u201cwill,\u201d \u201cwould,\u201d \u201ccould,\u201d \u201ccan,\u201d \u201cmay,\u201d and similar terms. Forward-looking statements are not guarantees of \nfuture performance and the Company\u2019s actual results may differ significantly from the results discussed in the forward-looking \nstatements. Factors that might cause such differences include, but are not limited to, those discussed in Part I, Item 1A of this \nForm 10-K under the heading \u201cRisk Factors.\u201d The Company assumes no obligation to revise or update any forward-looking \nstatements for any reason, except as required by law.\nUnless otherwise stated, all information presented herein is based on the Company\u2019s fiscal calendar, and references to \nparticular years, quarters, months or periods refer to the Company\u2019s fiscal years ended in September and the associated \nquarters, months and periods of those fiscal years. Each of the terms the \u201cCompany\u201d and \u201cApple\u201d as used herein refers \ncollectively to Apple Inc. and its wholly owned subsidiaries, unless otherwise stated.\nPART",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2022_10K.pdf",
+      "company": "APPLE",
+      "page_num": 4,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2022_10K.pdf"
+    },
+    "id": 18
+  },
+  {
+    "content": "the terms the \u201cCompany\u201d and \u201cApple\u201d as used herein refers \ncollectively to Apple Inc. and its wholly owned subsidiaries, unless otherwise stated.\nPART I\nItem 1. Business\nCompany Background\nThe Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and \nsells a variety of related services. The Company\u2019s fiscal year is the 52- or 53-week period that ends on the last Saturday of \nSeptember.\nProducts\niPhone\niPhone\u00ae is the Company\u2019s line of smartphones based on its iOS operating system. The iPhone line includes iPhone 14 Pro, \niPhone 14, iPhone 13, iPhone SE\u00ae, iPhone 12 and iPhone 11.\nMac\nMac\u00ae is the Company\u2019s line of personal computers based on its macOS \u00ae operating system. The Mac line includes laptops \nMacBook Air\u00ae and MacBook Pro\u00ae, as well as desktops iMac\u00ae, Mac mini\u00ae, Mac Studio\u2122 and Mac Pro \u00ae.\niPad\niPad\u00ae is the Company\u2019s line of multipurpose tablets based on its iPadOS \u00ae operating system. The iPad line includes iPad Pro \u00ae, \niPad Air\u00ae, iPad and iPad mini\u00ae.\nWearables, Home and Accessories\nWearables, Home and Accessories includes:\n\u2022 AirPods\u00ae, the Company\u2019s wireless headphones, including AirPods, AirPods Pro\u00ae and AirPods Max\u2122;\n\u2022 Apple TV\u00ae, the Company\u2019s media streaming and gaming device based on its tvOS \u00ae operating system, including Apple \nTV 4K and Apple TV HD;\n\u2022 Apple Watch\u00ae, the Company\u2019s line of smartwatches based on its watchOS \u00ae operating system, including Apple Watch \nUltra\u2122 , Apple Watch Series 8 and Apple Watch SE\u00ae; and\n\u2022 Beats\u00ae products, HomePod mini\u00ae and accessories.\nApple Inc. | 2022 Form 10-K | 1",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2022_10K.pdf",
+      "company": "APPLE",
+      "page_num": 4,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2022_10K.pdf"
+    },
+    "id": 19
+  },
+  {
+    "content": "Services\nAdvertising\nThe Company\u2019s advertising services include various third-party licensing arrangements and the Company\u2019s own advertising \nplatforms.\nAppleCare\nThe Company offers a portfolio of fee-based service and support products under the AppleCare \u00ae brand. The offerings provide \npriority access to Apple technical support, access to the global Apple authorized service network for repair and replacement \nservices, and in many cases additional coverage for instances of accidental damage and/or theft and loss, depending on the \ncountry and type of product.\nCloud Services\nThe Company\u2019s cloud services store and keep customers\u2019 content up-to-date and available across multiple Apple devices and \nWindows personal computers.\nDigital Content\nThe Company operates various platforms, including the App Store \u00ae, that allow customers to discover and download applications \nand digital content, such as books, music, video, games and podcasts.\nThe Company also offers digital content through subscription-based services, including Apple Arcade \u00ae, a game subscription \nservice; Apple Fitness+ SM, a personalized fitness service; Apple Music \u00ae, which offers users a curated listening experience with \non-demand radio stations; Apple News+ \u00ae, a subscription news and magazine service; and Apple TV+\u00ae, which offers exclusive \noriginal content and live sports.\nPayment Services\nThe Company offers payment services, including Apple Card \u00ae, a co-branded credit card, and Apple Pay \u00ae, a cashless payment \nservice.\nMarkets and Distribution\nThe Company\u2019s customers are primarily in the consumer, small and mid-sized business, education, enterprise and government \nmarkets. The Company sells its products and resells third-party products in most of its major markets directly to consumers, \nsmall and mid-sized businesses, and education, enterprise and government customers through its retail and online stores and its \ndirect sales force. The Company also employs a variety of indirect distribution channels,",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2022_10K.pdf",
+      "company": "APPLE",
+      "page_num": 5,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2022_10K.pdf"
+    },
+    "id": 20
+  },
+  {
+    "content": "ment customers through its retail and online stores and its \ndirect sales force. The Company also employs a variety of indirect distribution channels, such as third-party cellular network \ncarriers, wholesalers, retailers and resellers. During 2022, the Company\u2019s net sales through its direct and indirect distribution \nchannels accounted for 38% and 62%, respectively, of total net sales.\nCompetition\nThe markets for the Company\u2019s products and services are highly competitive, and are characterized by aggressive price \ncompetition and resulting downward pressure on gross margins, frequent introduction of new products and services, short \nproduct life cycles, evolving industry standards, continual improvement in product price and performance characteristics, rapid \nadoption of technological advancements by competitors, and price sensitivity on the part of consumers and businesses. Many of \nthe Company\u2019s competitors seek to compete primarily through aggressive pricing and very low cost structures, and by imitating \nthe Company\u2019s products and infringing on its intellectual property.\nThe Company\u2019s ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative \nnew products, services and technologies to the marketplace. The Company designs and develops nearly the entire solution for \nits products, including the hardware, operating system, numerous software applications and related services. Principal \ncompetitive factors important to the Company include price, product and service features (including security features), relative \nprice and performance, product and service quality and reliability, design innovation, a strong third-party software and \naccessories ecosystem, marketing and distribution capability, service and support, and corporate reputation.\nApple Inc. | 2022 Form 10-K | 2",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2022_10K.pdf",
+      "company": "APPLE",
+      "page_num": 5,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2022_10K.pdf"
+    },
+    "id": 21
+  },
+  {
+    "content": "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-Q\n(Mark One)\n\u2612  QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\nFor the quarterly period ended July 1, 2023\nor\n\u2610  TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\nFor the transition period from              to             .\nCommission File Number: 001-36743\nApple Inc.\n(Exact name of Registrant as specified in its charter)\nCalifornia 94-2404110\n(State or other jurisdictionof incorporation or organization) (I.R.S. Employer Identification No.)\nOne Apple Park Way\nCupertino, California 95014\n(Address of principal executive offices) (Zip Code)\n(408) 996-1010\n(Registrant\u2019s telephone number, including area code)\nSecurities registered pursuant to Section 12(b) of the Act:\nTitle of each class Trading symbol(s) Name of each exchange on which registered\nCommon Stock, $0.00001 par value per shareAAPL The Nasdaq Stock Market LLC\n1.375% Notes due 2024 \u2014 The Nasdaq Stock Market LLC\n0.000% Notes due 2025 \u2014 The Nasdaq Stock Market LLC\n0.875% Notes due 2025 \u2014 The Nasdaq Stock Market LLC\n1.625% Notes due 2026 \u2014 The Nasdaq Stock Market LLC\n2.000% Notes due 2027 \u2014 The Nasdaq Stock Market LLC\n1.375% Notes due 2029 \u2014 The Nasdaq Stock Market LLC\n3.050% Notes due 2029 \u2014 The Nasdaq Stock Market LLC\n0.500% Notes due 2031 \u2014 The Nasdaq Stock Market LLC\n3.600% Notes due 2042 \u2014 The Nasdaq Stock Market LLC\nIndicate by check mark whether the Registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding 12\nmonths (or for such shorter period that the Registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days.\nYes  \u2612      No  \u2610 \nIndicate by check mark whether the Registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T (\u00a7232.405 of\nt",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2023Q3_10Q.pdf",
+      "company": "APPLE",
+      "page_num": 1,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2023Q3_10Q.pdf"
+    },
+    "id": 22
+  },
+  {
+    "content": "the Registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T (\u00a7232.405 of\nthis chapter) during the preceding 12 months (or for such shorter period that the Registrant was required to submit such files).\nYes  \u2612      No  \u2610 \nIndicate by check mark whether the Registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, a smaller reporting company, or an emerging growth company.See the definitions of \u201clarge accelerated filer,\u201d \u201caccelerated filer,\u201d \u201csmaller reporting company,\u201d and \u201cemerging growth company\u201d in Rule 12b-2 of the Exchange Act.\nLarge accelerated filer \u2612 Accelerated filer \u2610 \nNon-accelerated filer \u2610 Smaller reporting company \u2610 \nEmerging growth company \u2610",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2023Q3_10Q.pdf",
+      "company": "APPLE",
+      "page_num": 1,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2023Q3_10Q.pdf"
+    },
+    "id": 23
+  },
+  {
+    "content": "If an emerging growth company, indicate by check mark if the Registrant has elected not to use the extended transition period for complying with any new or revised financial\naccounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610 \nIndicate by check mark whether the Registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act).\nYes  \u2610      No  \u2612 \n15,634,232,000 shares of common stock were issued and outstanding as of July 21, 2023.",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2023Q3_10Q.pdf",
+      "company": "APPLE",
+      "page_num": 2,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2023Q3_10Q.pdf"
+    },
+    "id": 24
+  },
+  {
+    "content": "Apple Inc.\nForm 10-Q\nFor the Fiscal Quarter Ended July 1, 2023\nTABLE OF CONTENTS\nPage\nPart I\nItem 1. Financial Statements 1\nItem 2. Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations 14\nItem 3. Quantitative and Qualitative Disclosures About Market Risk 19\nItem 4. Controls and Procedures 19\nPart II\nItem 1. Legal Proceedings 20\nItem 1A. Risk Factors 20\nItem 2. Unregistered Sales of Equity Securities, Use of Proceeds, and Issuer Purchases of Equity Securities21\nItem 3. Defaults Upon Senior Securities 21\nItem 4. Mine Safety Disclosures 21\nItem 5. Other Information 21\nItem 6. Exhibits 22",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2023Q3_10Q.pdf",
+      "company": "APPLE",
+      "page_num": 3,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2023Q3_10Q.pdf"
+    },
+    "id": 25
+  },
+  {
+    "content": "PART I \u2014 FINANCIAL INFORMATION\nItem 1.    Financial Statements\nApple Inc.\nCONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)(In millions, except number of shares which are reflected in thousands and per share amounts)\nThree Months Ended Nine Months Ended\nJuly 1,2023 June 25,2022 July 1,2023 June 25,2022\nNet sales:\n   Products $ 60,584 $ 63,355 $ 230,901 $ 245,241 \n   Services 21,213 19,604 62,886 58,941 \nTotal net sales 81,797 82,959 293,787 304,182 \nCost of sales:\n   Products 39,136 41,485 146,696 155,084 \n   Services 6,248 5,589 18,370 16,411 \nTotal cost of sales 45,384 47,074 165,066 171,495 \nGross margin 36,413 35,885 128,721 132,687 \nOperating expenses:\nResearch and development 7,442 6,797 22,608 19,490 \nSelling, general and administrative 5,973 6,012 18,781 18,654 \nTotal operating expenses 13,415 12,809 41,389 38,144 \nOperating income 22,998 23,076 87,332 94,543 \nOther income/(expense), net (265) (10) (594) (97)\nIncome before provision for income taxes 22,733 23,066 86,738 94,446 \nProvision for income taxes 2,852 3,624 12,699 15,364 \nNet income $ 19,881 $ 19,442 $ 74,039 $ 79,082 \nEarnings per share:\nBasic $ 1.27 $ 1.20 $ 4.69 $ 4.86 \nDiluted $ 1.26 $ 1.20 $ 4.67 $ 4.82 \nShares used in computing earnings per share:\nBasic 15,697,614 16,162,945 15,792,497 16,277,824 \nDiluted 15,775,021 16,262,203 15,859,263 16,394,937 \nSee accompanying Notes to Condensed Consolidated Financial Statements.\nApple Inc. | Q3 2023 Form 10-Q | 1",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2023Q3_10Q.pdf",
+      "company": "APPLE",
+      "page_num": 4,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2023Q3_10Q.pdf"
+    },
+    "id": 26
+  },
+  {
+    "content": "Apple Inc.\nCONDENSED CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME (Unaudited)(In millions)\nThree Months Ended Nine Months Ended\nJuly 1,2023 June 25,2022 July 1,2023 June 25,2022\nNet income $ 19,881 $ 19,442 $ 74,039 $ 79,082 \nOther comprehensive income/(loss):\nChange in foreign currency translation, net of tax (385) (721) (494) (1,102)\nChange in unrealized gains/losses on derivative instruments, net of tax:\nChange in fair value of derivative instruments 509 852 (492) 1,548 \nAdjustment for net (gains)/losses realized and included in net income103 121 (1,854) (87)\nTotal change in unrealized gains/losses on derivative instruments612 973 (2,346) 1,461 \nChange in unrealized gains/losses on marketable debt securities, net of tax:\nChange in fair value of marketable debt securities (340) (3,150) 1,963 (9,959)\nAdjustment for net (gains)/losses realized and included in net income58 95 185 140 \nTotal change in unrealized gains/losses on marketable debtsecurities (282) (3,055) 2,148 (9,819)\nTotal other comprehensive income/(loss) (55) (2,803) (692) (9,460)\nTotal comprehensive income $ 19,826 $ 16,639 $ 73,347 $ 69,622 \nSee accompanying Notes to Condensed Consolidated Financial Statements.\nApple Inc. | Q3 2023 Form 10-Q | 2",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2023Q3_10Q.pdf",
+      "company": "APPLE",
+      "page_num": 5,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2023Q3_10Q.pdf"
+    },
+    "id": 27
+  },
+  {
+    "content": "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSIONWashington, D.C. 20549FORM 10-K(Mark One)\u2612  ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934For the fiscal year ended September 26, 2020 or \u2610 TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934For the transition period from              to             .Commission File Number: 001-36743 \nApple Inc.(Exact name of Registrant as specified in its charter)California94-2404110 (State or other jurisdictionof incorporation or organization)(I.R.S. Employer Identification No.) One Apple Park WayCupertino, California95014 (Address of principal executive offices)(Zip Code) (408) 996-1010(Registrant\u2019s telephone number, including area code)Securities registered pursuant to Section 12(b) of the Act:Title of each classTrading symbol(s) Name of each exchange on which registered Common Stock, $0.00001 par value per shareAAPL The Nasdaq Stock Market LLC 1.000% Notes due 2022\u2014 The Nasdaq Stock Market LLC 1.375% Notes due 2024\u2014 The Nasdaq Stock Market LLC 0.000% Notes due 2025\u2014 The Nasdaq Stock Market LLC 0.875% Notes due 2025\u2014 The Nasdaq Stock Market LLC 1.625% Notes due 2026\u2014 The Nasdaq Stock Market LLC 2.000% Notes due 2027\u2014 The Nasdaq Stock Market LLC 1.375% Notes due 2029\u2014 The Nasdaq Stock Market LLC 3.050% Notes due 2029\u2014 The Nasdaq Stock Market LLC 0.500% Notes due 2031\u2014 The Nasdaq Stock Market LLC 3.600% Notes due 2042\u2014 The Nasdaq Stock Market LLC Securities registered pursuant to Section 12(g) of the Act: NoneIndicate by check mark if the Registrant is a well-known seasoned issuer, as defined in Rule 405 of the Securities Act.Yes  \u2612     No  \u2610Indicate by check mark if the Registrant is not required to file reports pursuant to Section 13 or Section 15(d) of the Act.Yes  \u2610     No  \u2612Indicate by check mark whether the Registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding12 months",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2020_10K.pdf",
+      "company": "APPLE",
+      "page_num": 1,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2020_10K.pdf"
+    },
+    "id": 28
+  },
+  {
+    "content": " Registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding12 months (or for such shorter period that the Registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days.Yes  \u2612     No  \u2610Indicate  by  check  mark  whether  the  Registrant  has  submitted  electronically  every  Interactive  Data  File  required  to  be  submitted  pursuant  to  Rule  405  of  Regulation  S-T(\u00a7232.405 of this chapter) during the preceding 12 months (or for such shorter period that the Registrant was required to submit such files).Yes  \u2612     No  \u2610",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2020_10K.pdf",
+      "company": "APPLE",
+      "page_num": 1,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2020_10K.pdf"
+    },
+    "id": 29
+  },
+  {
+    "content": "Indicate\n by check mark whether the Registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, a smaller reporting company, or an emerging growthcompany. See the definitions of \u201clarge accelerated filer,\u201d \u201caccelerated filer,\u201d \u201csmaller reporting company,\u201d and \u201cemerging growth company\u201d in Rule 12b-2 of the Exchange Act.Large accelerated filer\u2612 Accelerated filer \u2610 Non-accelerated filer\u2610 Smaller reporting company \u2610 Emerging growth company\u2610 If an emerging growth company, indicate by check mark if the Registrant has elected not to use the extended transition period for complying with any new or revised financialaccounting standards provided pursuant to Section 13(a) of the Exchange Act. \u2610 Indicate by check mark whether the Registrant has filed a report on and attestation to its management\u2019s assessment of the effectiveness of its internal control over financialreporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. \u2612 Indicate by check mark whether the Registrant is a shell company (as defined in Rule 12b-2 of the Act).Yes  \u2610     No  \u2612The aggregate market value of the voting and non-voting stock held by non-affiliates of the Registrant, as of March 27, 2020, the last business day of the Registrant\u2019s mostrecently completed second fiscal quarter, was approximately $1,070,633,000,000. Solely for purposes of this disclosure, shares of common stock held by executive officersand  directors  of  the  Registrant  as  of  such  date  have  been  excluded  because  such  persons  may  be  deemed  to  be  affiliates.  This  determination  of  executive  officers  anddirectors as affiliates is not necessarily a conclusive determination for any other purposes.17,001,802,000 shares of common stock were issued and outstanding as of Oc tober 16, 2020.DOCUMENTS INCORPORATED BY REFERENCE Portions of the Registrant\u2019s definitive proxy statement relating to its 202",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2020_10K.pdf",
+      "company": "APPLE",
+      "page_num": 2,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2020_10K.pdf"
+    },
+    "id": 30
+  },
+  {
+    "content": "nd outstanding as of Oc tober 16, 2020.DOCUMENTS INCORPORATED BY REFERENCE Portions of the Registrant\u2019s definitive proxy statement relating to its 2021 annual meeting of shareholders (the \u201c2021 Proxy Statement\u201d) are incorporated by reference into PartIII of this Annual Report on Form 10-K where indicated. The 2021 Proxy Statement will be filed with the U.S. Securities and Exchange Commission within 120 days after theend of the fiscal year to which this report relates.",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2020_10K.pdf",
+      "company": "APPLE",
+      "page_num": 2,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2020_10K.pdf"
+    },
+    "id": 31
+  },
+  {
+    "content": "Apple Inc.\nForm 10-KFor the Fiscal Year Ended September 26, 2020TABLE OF CONTENTSPage Part IItem 1.Business 1 Item 1A.Risk Factors 5 Item 1B.Unresolved Staff Comments 15 Item 2.Properties 15 Item 3.Legal Proceedings 16 Item 4.Mine Safety Disclosures 16 Part IIItem 5.Market for Registrant\u2019s Common  Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities17 Item 6.Selected Financial Data 19 Item 7.Management\u2019s Discussion and A nalysis of Financial Condition and Results of Operations20 Item 7A.Quantitative and Q ualitative Disclosures About Market Risk28 Item 8.Financial Statements an d Supplementary Data30 Item 9.Changes in and Disagreeme nts with Accountants on Accounting and Financial Disclosure62 Item 9A.Controls and Procedures 62 Item 9B.Other Information 62 Part IIIItem 10.Directors, Executive Officers an d Corporate Governance63 Item 11.Executive Compensation 63 Item 12.Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters63 Item 13.Certain Relationships and Related Transactions, and Director Independence63 Item 14.Principal Accountant Fees and Services63 Part IVItem 15.Exhibit  and Financial Statement Schedules64 Item 16.Form 10-K Summary 66",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2020_10K.pdf",
+      "company": "APPLE",
+      "page_num": 3,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2020_10K.pdf"
+    },
+    "id": 32
+  },
+  {
+    "content": "This Annual Report\n on Form 10-K (\u201cForm 10-K\u201d) contains forward-looking statements, within the meaning of the Private Securities Litigation Reform Act of 1995,that involve risks and uncertainties. Many of the forward-looking statements are located in Part II, Item 7 of this Form 10-K under the heading \u201cManagement\u2019sDiscussion and Analysis of Financial Condition and Results of Operations.\u201d Forward-looking statements provide current expectations of future events based oncertain assumptions and include any statement that does not directly relate to any historical or current fact. For example, statements in this Form 10-K regardingthe potential future impact of the COVID-19 pandemic on the Company\u2019s business and results of operations are forward-looking statements. Forward-lookingstatements can also be identified by words such as \u201cfuture,\u201d \u201canticipates,\u201d \u201cbelieves,\u201d \u201cestimates,\u201d \u201cexpects,\u201d \u201cintends,\u201d \u201cplans,\u201d \u201cpredicts,\u201d \u201cwill,\u201d \u201cwould,\u201d \u201ccould,\u201d\u201ccan,\u201d \u201cmay,\u201d and similar terms. Forward-looking statements are not guarantees of future performance and the Company\u2019s actual results may differ significantlyfrom the results discussed in the forward-looking statements. Factors that might cause such differences include, but are not limited to, those discussed in Part I,Item 1A of this Form 10-K under the heading \u201cRisk Factors.\u201d The Company assumes no obligation to revise or update any forward-looking statements for anyreason, except as required by law.Unless otherwise stated, all information presented herein is based on the Company\u2019s fiscal calendar, and references to particular years, quarters, months orperiods refer to the Company\u2019s fiscal years ended in September and the associated quarters, months and periods of those fiscal years. Each of the terms the\u201cCompany\u201d and \u201cApple\u201d as used herein refers collectively to Apple Inc. and its wholly owned subsidiaries, unless otherwise stated.PART IItem 1.    BusinessCompany BackgroundThe  Company  designs,  manufactures  and  markets  sm",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2020_10K.pdf",
+      "company": "APPLE",
+      "page_num": 4,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2020_10K.pdf"
+    },
+    "id": 33
+  },
+  {
+    "content": "s wholly owned subsidiaries, unless otherwise stated.PART IItem 1.    BusinessCompany BackgroundThe  Company  designs,  manufactures  and  markets  smartphones,  personal  computers,  tablets,  wearables  and  accessories,  and  sells  a  variety  of  relatedservices.  The  Company\u2019s  fiscal  year  is  the  52-  or  53-week  period  that  ends  on  the  last  Saturday  of  September.  The  Company  is  a  California  corporationestablished in 1977.ProductsiPhoneiPhone is the Company\u2019s line of smartphones based on its iOS operating system. During 2020, the Company released a new iPhone SE. In October 2020, theCompany announced four new iPhone models with 5G technology: iPhone 12 and iPhone 12 Pro were available starting in October 2020, and iPhone 12 ProMax and iPhone 12 mini are both expected to be available in November 2020.MacMac is the Company\u2019s line of personal computers based on its macOS operating  system. During 2020, the Company released a new 16-inch MacBook Pro, a fully redesigned Mac Pro, and updated  versions of its MacBook Air, 13-inch MacBook Pro a nd 27-inch iMac. iPadiPad is the Company\u2019s line of multi-purpose tablets based on its iPadOS operating  system. During 2020, the Company released an updated iPad Pro.  InSeptember 2020, the Company released an eighth-generation iPad and introduced an all-new iPad Air, which was available starting in October 2020.Wearables, Home and AccessoriesWearables, Home and Accessories includes AirPods, Apple TV , Apple Watch, Beats  products, HomePod, iPod touch  and other Apple-branded and third-party accessories. AirPods are the Company\u2019s wireless headphones that interact with Siri.  During 2020, the Company released AirPods Pro.  Apple Watch isthe Company\u2019s line of smart watches based on its watchOS operating  system. In September 2020, the Company released Apple Watch Series 6 and a newApple Watch SE. In October 2020, the Company announced HomePod mini\u2122, which is expected to be available in November 2020.ServicesAd",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2020_10K.pdf",
+      "company": "APPLE",
+      "page_num": 4,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2020_10K.pdf"
+    },
+    "id": 34
+  },
+  {
+    "content": " Series 6 and a newApple Watch SE. In October 2020, the Company announced HomePod mini\u2122, which is expected to be available in November 2020.ServicesAdvertisingThe Company\u2019s advertising services include various third-party licensing arrangements and the Company\u2019s own advertising platforms.\u00ae\n\u00ae\u00ae \u00ae \u00ae\u00ae \u00ae \u00ae\u00ae \u00ae \u00ae\u00ae\u00ae \u00ae \u00ae\u00ae \u00ae \u00ae\u00ae \u00aeApple Inc. | 2020 Form 10-K | 1",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2020_10K.pdf",
+      "company": "APPLE",
+      "page_num": 4,
+      "chunk": 3,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2020_10K.pdf"
+    },
+    "id": 35
+  },
+  {
+    "content": "AppleCare\nThe Company offers a portfolio of fee-based service and support products under the AppleCare brand.  The offerings provide priority access to Apple technicalsupport, access to the global Apple authorized service network for repair and replacement services, and in many cases additional coverage for instances ofaccidental damage and/or theft and loss, depending on the country and type of product.Cloud ServicesThe Company\u2019s cloud services store and keep customers\u2019 content up-to-date and available across multiple Apple devices and Windows personal computers.Digital ContentThe Company operates various platforms, including the App Store,  that allow customers to discover and download applications and digital content, such asbooks, music, video, games and podcasts.The Company also offers digital content through subscription-based services, including Apple Arcade, a game subscription s ervice; Apple Music, which offers users a curated listening experience with on-demand radio stations; Apple News+,  a subscription news and magazine service; and Apple TV+, which offers exclusive  original  content.  In  September  2020,  the  Company  announced  Apple  Fitness+,  a  personalized  fitness  service  built  for  Apple  Watch,  which  isexpected to be available before the end of calendar 2020.Payment ServicesThe Company offers payment services, including Apple Card\u2122, a co-branded credit card, and Apple Pay, a cashless payment s ervice.Markets and DistributionThe Company\u2019s customers are primarily in the consumer, small and mid-sized business, education, enterprise and government markets. The Company sells itsproducts and resells third-party products in most of its major markets directly to consumers, small and mid-sized businesses, and education, enterprise andgovernment customers through its retail and online stores and its direct sales force. The Company also employs a variety of indirect distribution channels, suchas third-party  cellular network carriers,  wholesale",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2020_10K.pdf",
+      "company": "APPLE",
+      "page_num": 5,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2020_10K.pdf"
+    },
+    "id": 36
+  },
+  {
+    "content": "ts direct sales force. The Company also employs a variety of indirect distribution channels, suchas third-party  cellular network carriers,  wholesalers,  retailers and  resellers. During 2020,  the Company\u2019s  net sales through  its direct  and indirect  distributionchannels accounted for 34% and 66%, respectively, of total net sales.No single customer accounted for more than 10% of net sales in 2020, 2019 and 2018.CompetitionThe markets for the Company\u2019s products and services are highly competitive, and are characterized by aggressive price competition and resulting downwardpressure on gross margins, frequent introduction of new products and services, short product life cycles, evolving industry standards, continual improvement inproduct price and performance characteristics, rapid adoption of technological advancements by competitors, and price sensitivity on the part of consumers andbusinesses.  Many  of  the  Company\u2019s  competitors  seek  to  compete  primarily  through  aggressive  pricing  and  very  low  cost  structures,  and  by  emulating  theCompany\u2019s products and infringing on its intellectual property.The Company\u2019s ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative new products, services andtechnologies  to  the marketplace.  The  Company believes it is unique  in that  it designs  and develops  nearly  the entire solution  for its products,  including thehardware, operating system, numerous software applications and related services. Principal competitive factors important to the Company include price, productand service features (including security features), relative price and performance, product and service quality and reliability, design innovation, a strong third-party software and accessories ecosystem, marketing and distribution capability, service and support, and corporate reputation.\u00ae\n\u00aeSM \u00ae SMSM SM\u00ae Apple Inc. | 2020 Form 10-K | 2",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2020_10K.pdf",
+      "company": "APPLE",
+      "page_num": 5,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2020_10K.pdf"
+    },
+    "id": 37
+  },
+  {
+    "content": "Table of Contents\n\u00a0\u00a0UNITED STATES SECURITIES AND EXCHANGE COMMISSIONWashington, D.C. 20549\u00a0 Form 10-K\u00a0(Mark One)x\n ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934        For the fiscal year ended September 26, 2015 or \u00a8\nTRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from                       to                     Commission File Number: 001-36743\u00a0\nApple Inc.(Exact name of Registrant as specified in its charter)\u00a0 California 94-2404110 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification No.) \u00a01 Infinite Loop Cupertino, California 95014 (Address of principal executive offices) (Zip Code) (408) 996-1010(Registrant\u2019s telephone number, including area code)\u00a0 Securities registered pursuant to Section 12(b) of the Act: Common Stock, $0.00001 par value per share1.000%  Notes due 2022 1.625%  Notes due 2026 3.05%    Notes due 2029 3.60%    Notes due 2042 1.375%  Notes due 2024 2.000%  Notes due 2027  The NASDAQ Stock Market LLC New York Stock Exchange LLCNew York Stock Exchange LLC New York Stock Exchange LLCNew York Stock Exchange LLCNew York Stock Exchange LLC New York Stock Exchange LLC(Title of class) (Name of exchange on which registered) Securities registered pursuant to Section 12(g) of the Act: None\u00a0 Indicate by check mark if the Registrant is a well-known seasoned issuer, as defined in Rule 405 of the Securities Act. Yes   x\n    No   \u00a8Indicate by check mark if the Registrant is not required to file reports pursuant to Section 13 or Section 15(d) of the Act.Yes   \u00a8\n    No   xIndicate by check mark whether the Registrant (1)  has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding12 months (or for such shorter period that the Registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days. Yes   x\n",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 1,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 38
+  },
+  {
+    "content": "ter period that the Registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days. Yes   x\n    No   \u00a8Indicate by check mark whether the Registrant has submitted electronically and posted on its corporate Web site, if any, every Interactive Data File required  to be submittedand posted pursuant to Rule 405 of Regulation S-T (\u00a7232.405 of this chapter) during the preceding 12 months (or for such shorter period that the Registrant was required tosubmit and post such files).Yes   x\n    No   \u00a8Indicate by check mark if disclosure of delinquent filers  pursuant to Item 405 of Regulation S-K (\u00a7229.405 of this chapter) is not contained herein, and will not be contained, tothe best of the Registrant\u2019s knowledge, in definitive proxy or information  statements incorporated by reference in Part III of this Form 10-K or any amendment to this Form10-K.   xIndicate by check mark whether the Registrant is a large accelerated filer, an accelerated filer, a  non-accelerated filer, or a smaller reporting company. See the definitions of\u201clarge accelerated filer,\u201d \u201caccelerated filer\u201d and \u201csmaller reporting company\u201d in Rule 12b-2 of the Exchange Act.Large  accelerated  filer   x    Accelerated filer \u00a8Non-accelerated  filer     \u00a8  (Do not check if a smaller reporting company)  Smaller reporting company \u00a8Indicate by check mark whether the Registrant is a shell company (as defined in Rule 12b-2 of the Act).Yes   \u00a8\n    No   xThe aggregate market value of the voting and non-voting stock  held by non-affiliates of the Registrant, as of March 27, 2015, the last business day of the Registrant\u2019s mostrecently completed second fiscal quarter, was approximately $709,923,000,000. Solely for purposes of this disclosure, shares  of common stock held by executive officers anddirectors of the Registrant as of such date have been excluded because such persons may be deemed to be affiliates. This determination of executive officers and directors asaff",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 1,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 39
+  },
+  {
+    "content": "t as of such date have been excluded because such persons may be deemed to be affiliates. This determination of executive officers and directors asaffiliates is not necessarily a conclusive determination for any other purposes. 5,575,331,000 shares of common stock were issued and outstanding as of Oc tober 9, 2015. DOCUMENTS INCORPORATED BY REFERENCEPortions of the Registrant\u2019s definitive proxy statement relating to its 2016 annual meeting of shareholders (the \u201c2016 Proxy Statement\u201d) are incorporated  by reference into PartIII of this Annual Report on Form 10-K where indicated. The 2016 Proxy Statement will be filed with the U.S. Securities and Exchange Commission within 120 days after theend of the fiscal year to which this report relates.",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 1,
+      "chunk": 3,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 40
+  },
+  {
+    "content": "Table of Contents\nApple Inc. Form 10-KFor the Fiscal Year Ended September 26, 2015 TABLE OF CONTENTS\u00a0  Page Part I  Item 1. Business  1  Item 1A. Risk Factors  8  Item 1B. Unresolved Staff Comments  18  Item 2. Properties  18  Item 3. Legal Proceedings  18  Item 4. Mine Safety Disclosures  18  Part II  Item 5. Market for Registrant\u2019s Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities   19  Item 6. Selected Financial Data  22  Item 7. Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations  23  Item 7A. Quantitative and Qualitative Disclosures About Market Risk  36  Item 8. Financial Statements and Supplementary Data  38  Item 9. Changes in and Disagreements With Accountants on Accounting and Financial Disclosure  71  Item 9A. Controls and Procedures  71  Item 9B. Other Information  71  Part III  Item 10. Directors, Executive Officers and Corporate Governance  72  Item 11. Executive Compensation  72  Item 12. Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters  72  Item 13. Certain Relationships and Related Transactions and Director Independence  72  Item 14. Principal Accounting Fees and Services  72  Part IV  Item 15. Exhibits, Financial Statement Schedules  73",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 2,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 41
+  },
+  {
+    "content": "Table of Contents\nThis\nAnnual\nReport\non\nForm\n10-K\n (\u201cForm\n10-K\u201d)\ncontains\nforward-looking\n statements,\nwithin \nthe\nmeaning\nof\nthe\nPrivate\nSecurities\nLitigation\nReform\nAct\nof\n1995,that\ninvolve\nrisks\nand\nuncertainties.\nMany\nof\nthe\nforward-looking\nstatements\nare\nlocated\nin\nPart\nII,\nItem \n7\nof\nthis\nForm\n10-K\nunder\nthe\nheading\n\u201cManagement\u2019sDiscussion\nand\nAnalysis\nof\nFinancial\nCondition\nand\nResults\nof\nOperations.\u201d\nForward-looking\nstatements\nprovide\ncurrent\nexpectations\nof\nfuture\nevents\nbased\noncertain\nassumptions\nand\ninclude\nany\nstatement\nthat\ndoes\nnot\ndirectly\nrelate\nto\nany\nhistorical\nor\ncurrent\nfact.\nForward-looking\nstatements\ncan\nalso\nbe\nidentified\nbywords \nsuch \nas \n\u201cfuture,\u201d \n\u201canticipates,\u201d \n\u201cbelieves,\u201d\n\u201cestimates,\u201d \n\u201cexpects,\u201d \n\u201cintends,\u201d \n\u201cwill,\u201d \n\u201cwould,\u201d \n\u201ccould,\u201d \n\u201ccan,\u201d \n\u201cmay,\u201d \nand \nsimilar \nterms. \nForward-lookingstatements\nare\nnot\nguarantees\nof\nfuture\nperformance\nand\nthe\nCompany\u2019s \nactual\nresults\nmay\ndiffer\nsignificantly\nfrom\nthe\nresults\ndiscussed\nin\nthe\nforward-looking statements. \nFactors\nthat\nmight\ncause\nsuch\ndifferences \ninclude,\nbut\nare\nnot\nlimited\nto,\nthose\ndiscussed\nin \nPart\nI,\nItem\n1A\nof\nthis\nForm\n10-K\n under\nthe\nheading\u201cRisk\nFactors,\u201d\nwhich\nare\nincorporated\nherein\nby\nreference.\nAll\ninformation\npresented\nherein\nis\nbased\non\nthe\nCompany\u2019s\nfiscal\ncalendar.\nUnless\notherwise\nsta ted,references \nto\nparticular \nyears, \nquarters, \nmonths\nor\nperiods \nrefer \nto\nthe \nCompany\u2019s\nfiscal\nyears\nended \nin\nSeptember \nand \nthe \nassociated \nquarters, \nmonths \nandperiods \nof\nthose\nfiscal\nyears.\nEach\nof\nthe\nterms\nthe\n\u201cCompany\u201d \nand\n\u201cApple\u201d\nas\nused\nherein\nrefers\ncollectively\nto\nApple\nInc.\nand\nits\nwholly-owned\nsubsidiaries,unless\notherwise\nstated.\nThe\nCompany\nassumes\nno\nobligation\nto\nrevise\nor\nupdate\nany\nforward-looking\nstatements\nfor\nany\nreason,\nexcept\nas\nr equired\nby\nlaw.PART I\u00a0Item 1.BusinessCompany BackgroundThe Company designs, manufactures and markets mobile communication and media devices, personal computers and portable digital music players, and sells avariety of r",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 3,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 42
+  },
+  {
+    "content": "signs, manufactures and markets mobile communication and media devices, personal computers and portable digital music players, and sells avariety of related software, services, accessories, networking solutions and third-party digital content and applications. The Company\u2019s products and servicesinclude iPhone \u00ae , iPad \u00ae , Mac \u00ae , iPod \u00ae , Apple Watch \u00ae , Apple TV \u00ae , a portfolio of consumer and professional software applications, iOS, OS X \u00ae andwatchOS\u2122 operating systems, iCloud \u00ae , Apple Pay \u00ae and a variety of accessory, service and support  offerings. In September 2015, the Company announced anew Apple TV, tvOS\u2122 operating system and Apple TV App Store \u00ae , which are expected to be available by the  end of October 2015. The Company sells anddelivers  digital  content  and  applications  through  the  iTunes  Store \u00ae ,  App  Store,  Mac  App  Store,  iBooks  Store\u2122  and  Apple  Music\u2122 (collectively  \u201cInternetServices\u201d). The Company sells its products worldwide through its retail stores, online stores and direct sales force, as well as through third-party cellular networkcarriers, wholesalers, retailers and value-added resellers.  In addition, the Company sells a variety of third-party Apple compatible products, including applicationsoftware  and  various  accessories  through  its  online  and  retail  stores.  The  Company  sells  to  consumers,  small  and  mid-sized  businesses and  education,enterprise and government customers. The Company\u2019s fiscal year is the 52 or 53-week period that ends on the last Saturday of September. The Company is aCalifornia corporation established in 1977.Business StrategyThe  Company  is  committed  to  bringing  the best  user  experience  to  its  customers  through  its  innovative  hardware,  software  and  services.  The  Company\u2019sbusiness  strategy  leverages  its  unique  ability  to  design  and  develop  its  own  operating  systems,  hardware,  application  software  and services  to  provide  itscustomers  products  and  so",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 3,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 43
+  },
+  {
+    "content": " to  design  and  develop  its  own  operating  systems,  hardware,  application  software  and services  to  provide  itscustomers  products  and  solutions  with  innovative  design,  superior  ease-of-use  and  seamless  integration.  As  part  of  its  strategy,  the  Company  continues  toexpand  its  platform  for  the  discovery  and  delivery  of  digital  content and  applications  through  its  Internet  Services,  which  allows  customers  to  discover  anddownload digital content, iOS, Mac and Apple Watch applications, and books through either a Mac or Windows-based computer or through iPhone, iPad andiPod touch \u00ae devices (\u201ciOS devices\u201d) and Apple Watch. The Company also supports a community for the development of third-party software and hardwareproducts  and  digital  content  that  complement  the Company\u2019s  offerings.  The  Company  believes  a  high-quality  buying  experience  with  knowledgeablesalespersons who can convey the value of the Company\u2019s products and services greatly enhances its ability to attract and retain customers. Therefore,  theCompany\u2019s  strategy  also  includes  building  and  expanding  its  own  retail  and  online  stores  and  its  third-party  distribution  network  to  effectively  reach  morecustomers  and  provide  them  with  a  high-quality  sales  and  post-sales support  experience.  The  Company  believes  ongoing  investment  in  research  anddevelopment (\u201cR&D\u201d), marketing and advertising is critical to the development and sale of innovative products and technologies.\u00a0Apple Inc. | 2015 Form 10-K | 1",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 3,
+      "chunk": 3,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 44
+  },
+  {
+    "content": "Table of Contents\nBusiness OrganizationThe Company manages its business primarily on a geographic basis. In 2015, the Company changed its reportable operating segments as management beganreporting business performance and making decisions primarily on a geographic basis, including the results of its retail stores in each respective geographicsegment.  Accordingly,  the  Company\u2019s  reportable  operating  segments  consist  of  the Americas,  Europe,  Greater  China,  Japan  and  Rest  of  Asia  Pacific.  TheAmericas segment includes both North and South America. The Europe segment includes European countries, as well as India, the Middle East and Africa. TheGreater China segment includes  China, Hong Kong and Taiwan. The Rest of Asia Pacific segment includes Australia and those Asian countries not included inthe Company\u2019s other reportable operating segments. Although each reportable operating segment provides similar hardware  and software products and similarservices, they are managed separately to better align with the location of the Company\u2019s customers and distribution partners and the unique market dynamics ofeach geographic region. Further information regarding the  Company\u2019s reportable operating segments may be found in Part II, Item 7 of this Form 10-K under thesubheading \u201cSegment Operating Performance,\u201d and in Part II, Item  8 of this Form 10-K in the Notes to Consolidated Financial Statements in Note 11, \u201cSegmentInformation and Geographic Data.\u201dProductsiPhoneiPhone is the Company\u2019s line of smartphones  based on its iOS operating system. iPhone includes Siri \u00ae , a voice activated intelligent assistant, and Apple Payand Touch ID\u2122 on qualifying devices. In September 2015, the Company  introduced iPhone 6s and 6s Plus, featuring 3D Touch, which senses force to accessfeatures and interact with content and apps. iPhone works with the iTunes Store, App Store and iBooks Store for purchasing, organizing and playing digitalcontent and apps. iPhone is compatible with ",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 4,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 45
+  },
+  {
+    "content": "one works with the iTunes Store, App Store and iBooks Store for purchasing, organizing and playing digitalcontent and apps. iPhone is compatible with both Mac and Windows personal computers and Apple\u2019s iCloud services, which provide synchronization acrossusers\u2019 devices.iPadiPad is the Company\u2019s line of multi-purpose tablets based  on its iOS operating system, which includes iPad Air \u00ae and iPad mini\u2122. iPad includes Siri and alsoincludes Touch ID on qualifying devices. In September 2015, the Company announced the  new iPad Pro\u2122, featuring a 12.9-inch Retina \u00ae display, which isexpected to be available in November 2015. iPad works with the iTunes Store, App Store and iBooks Store for purchasing, organizing and playing digit al contentand apps. iPad is compatible with both Mac and Windows personal computers and Apple\u2019s iCloud services.MacMac is the Company\u2019s line of desktop and portable personal computers based on its OS X operating system. The Company\u2019s desktop computers include iMac \u00ae,  21.5\u201d  iMac  with  Retina  4K  Display,  27\u201d  iMac  with  Retina  5K  Display,  Mac  Pro \u00ae and  Mac  mini.  The  Company\u2019s  portable computers  include  MacBook \u00ae ,MacBook Air \u00ae , MacBook Pro \u00ae and MacBook Pro with Retina display. Operating\nSystem\nSoftwareiOSiOS is the Company\u2019s Multi-Touch\u2122 operating system that serves as the foundation for iOS devices. Devices running iOS are compatible with both Mac  andWindows personal computers and Apple\u2019s iCloud services. In September 2015, the Company released iOS 9, which provides more search abilities and improvedSiri features. iOS 9 also introduced new multitasking features designed specifically  for iPad, including Slide Over and Split View, which allow users to work withtwo apps simultaneously, and Picture-in-Picture that allows users to watch a video while using another application.OS XOS  X  is  the  Company\u2019s  Mac  operating  system  and  is  built  on an  open-source  UNIX-based  foundation  and  provides  an  intuitive  and  integrated ",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 4,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 46
+  },
+  {
+    "content": "is  the  Company\u2019s  Mac  operating  system  and  is  built  on an  open-source  UNIX-based  foundation  and  provides  an  intuitive  and  integrated  computerexperience. Support for iCloud is built into OS X so users can access content and information from Mac, iOS devices and other supported devices and accessdownloaded  content  and  apps  from  the  iTunes  Store.  OS  X  El  Capitan,  released  in  September  2015,  is  the  12 th major  release  of  OS  X  and  incorporatesadditional window management features, including Split  View and the new Spaces Bar in Mission Control \u00ae , which provides users an intuitive way to groupapplications.\u00a0Apple Inc. | 2015 Form 10-K | 2",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 4,
+      "chunk": 3,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 47
+  },
+  {
+    "content": "Table of Contents\nwatchOSwatchOS is the Company\u2019s  operating system for Apple Watch. Released in September 2015, watchOS 2 is the first major software update for Apple Watch,providing  users  with  new  features,  including  new  watch  faces,  the  ability  to  add  third-party  app  information on  watch  faces,  Time  Travel,  and  additionalcommunication capabilities in Mail, Friends and Digital Touch. watchOS 2 also gives developers the ability to build native apps for Apple Watch.tvOSIn September 2015, the Company announced tvOS, its operating system  for the new Apple TV, which is expected to be available at the end of October 2015.The tvOS operating system is based on the Company\u2019s iOS platform and will enable developers to create new apps and games specifically for Apple TV anddeliver them to customers through the new Apple TV App Store.Application\nSoftwareThe Company\u2019s application software includes iLife \u00ae , iWork \u00ae and various other software, including Final Cut Pro \u00ae\n , Logic \u00ae Pro X and FileMaker \u00ae Pro. iLife isthe  Company\u2019s  consumer-oriented  digital  lifestyle  software  application  suite  included  with  all  Mac  computers  and  features  iMovie \u00ae ,  a  digital  video  editingapplication, and GarageBand \u00ae , a music creation application that allows users to play, record and create music. iWork  is the Company\u2019s integrated productivitysuite included with all Mac computers and is designed to help users create, present and publish documents through Pages \u00ae , presentations through Keynote \u00ae and spreadsheets through Numbers \u00ae . The Company also has Multi-Touch versions of iLife and iWork applications designed specifically for use on iOS devices, which are available as free downloads for all new iPhones and iPads.ServicesInternet ServicesThe iTunes Store, available for iOS devices, Mac and Windows  personal computers and Apple TV, allows customers to purchase and download music and TVshows, rent or purchase movies and download free podcasts. The App Sto",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 5,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 48
+  },
+  {
+    "content": "l computers and Apple TV, allows customers to purchase and download music and TVshows, rent or purchase movies and download free podcasts. The App Store, available for iOS devices, allows customers to discover and download apps andpurchase in-app content. The Mac App Store, available for Mac computers, allows customers to discover, download and install Mac applications. The iBooksStore, available for iOS devices and Mac computers, features e-books from major and independent publishers.  Apple Music offers users a curated listeningexperience with on-demand radio stations that evolve based on a user\u2019s play or download activity and a subscription-based internet streaming service that alsoprovides unlimited access to the Apple Music libra ry. In September 2015, the Company announced the Apple TV App Store, which provides customers access toapps and games specifically for the new Apple TV.iCloudiCloud  is  the  Company\u2019s  cloud  service  which  stores  music, photos,  contacts,  calendars,  mail,  documents  and  more,  keeping  them  up-to-date  and  availableacross  multiple  iOS  devices,  Mac  and  Windows  personal  computers  and  Apple  TV.  iCloud  services  include  iCloud  Drive SM ,  iCloud  Photo  Library,  FamilySharing, Find My iPhone, Find My Friends, Notes, iCloud Keychain \u00ae and iCloud Backup for iOS devices.AppleCareAppleCare \u00ae\n offers a range of support options for the Company\u2019s customers. These include  assistance that is built into software products, printed and electronicproduct manuals, online support including comprehensive product information as well as technical assistance, the AppleCare Protection Plan (\u201cAPP\u201d) and theAppleCare+ Protection Plan (\u201cAC+\u201d). APP is a fee-based service that typically extends the service coverage of phone support, hardware repairs and dedicatedweb-based support resources for Mac, Apple TV and display products. AC+ is a fee-based  service offering additional coverage under some circumstances forinstances of accidental da",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 5,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 49
+  },
+  {
+    "content": "or Mac, Apple TV and display products. AC+ is a fee-based  service offering additional coverage under some circumstances forinstances of accidental damage in addition to the services offered by APP and is available in certain countries for iPhone, iPad, Apple Watch and iPod.Apple PayApple Pay is the Company\u2019s mobile payment service available in the U.S. and U.K. that  offers an easy, secure and private way to pay. Apple Pay allows users topay for purchases in stores accepting contactless payments and to pay for purchases within participating apps on qualifying devices. Apple Pay  accepts creditand debit cards across major card networks and also supports reward programs and store-issued credit and debit cards.\u00a0Apple Inc. | 2015 Form 10-K | 3",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2015_10K.pdf",
+      "company": "APPLE",
+      "page_num": 5,
+      "chunk": 3,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2015_10K.pdf"
+    },
+    "id": 50
+  },
+  {
+    "content": "UNITED STATES SECURITIES AND EXCHANGE COMMISSIONWashington, D.C. 20549\u00a0Form 10-K\u00a0 (Mark One)\u2612\u00a0ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934        For the fiscal year ended September 24, 2016 or\u2610\u00a0TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934For the transition period from                       to                     Commission File Number: 001-36743  \u00a0\nApple Inc.(Exact name of Registrant as specified in its charter)\u00a0 California 94-2404110 (State or other jurisdiction of incorporation or organization) (I.R.S. Employer Identification No.) 1 Infinite LoopCupertino, California 95014 (Address of principal executive offices) (Zip Code) (408) 996-1010(Registrant\u2019s telephone number, including area code) \u00a0Securities registered pursuant to Section 12(b) of the Act:Common Stock, $0.00001 par value per share1.000%  Notes due 20221.375%  Notes due 2024 1.625%  Notes due 2026 2.000%  Notes due 2027 3.050%  Notes due 2029 3.600%  Notes due 2042  The NASDAQ Stock Market LLC New York Stock Exchange LLCNew York Stock Exchange LLCNew York Stock Exchange LLCNew York Stock Exchange LLCNew York Stock Exchange LLCNew York Stock Exchange LLC(Title of class) (Name of exchange on which registered) Securities registered pursuant to Section 12(g) of the Act: None \u00a0 Indicate by check mark if the Registrant is a well-known seasoned issuer, as defined in Rule 405 of the Securities Act.Yes   \u2612\u00a0    No   \u2610Indicate by check mark if the Registrant is not required to file reports pursuant to Section 13 or Section 15(d) of the Act.Yes   \u2610\u00a0    No   \u2612Indicate by check mark whether the Registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding12 months (or for such shorter period that the Registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days.Yes   \u2612\u00a0    No   \u2610Indicate by check mar",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2016_10K.pdf",
+      "company": "APPLE",
+      "page_num": 1,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2016_10K.pdf"
+    },
+    "id": 51
+  },
+  {
+    "content": " was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days.Yes   \u2612\u00a0    No   \u2610Indicate by check mark whether the Registrant has submitted electronically and posted on its corporate Web site, if any, every Interactive Data File required to be submittedand posted pursuant to Rule 405 of Regulation S-T (\u00a7232.405 of this chapter) during the preceding 12 months (or for such shorter period that the Registrant was required tosubmit and post such files).Yes   \u2612\u00a0    No   \u2610Indicate by check mark if disclosure of delinquent filers pursuant to Item 405 of Regulation S-K (\u00a7229.405 of this chapter) is not contained herein, and will not be contained, tothe best of the Registrant\u2019s knowledge, in definitive proxy or information statements incorporated by reference in Part III of this Form 10-K or any amendment to this Form 10-K.   \u2610Indicate by check mark whether the Registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, or a smaller reporting company. See the definitions of\u201clarge accelerated filer,\u201d \u201caccelerated filer\u201d and \u201csmaller reporting company\u201d in Rule 12b-2 of the Exchange Act.",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2016_10K.pdf",
+      "company": "APPLE",
+      "page_num": 1,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2016_10K.pdf"
+    },
+    "id": 52
+  },
+  {
+    "content": "Large accelerated filer  \n\u2612 \u00a0\u00a0  Accelerated filer \u2610Non-accelerated filer    \u2610 \u00a0(Do not check if a smaller reporting company)  Smaller reporting company \u2610Indicate by check mark whether the Registrant is a shell company (as defined in Rule 12b-2 of the Act).Yes   \u2610\u00a0    No   \u2612The aggregate market value of the voting and non-voting stock held by non-affiliates of the Registrant, as of March 25, 2016, the last business day of the Registrant\u2019s mostrecently completed second fiscal quarter, was approximately $578,807,000,000. Solely for purposes of this disclosure, shares of common stock held by executive officers anddirectors of the Registrant as of such date have been excluded because such persons may be deemed to be affiliates. This determination of executive officers and directors asaffiliates is not necessarily a conclusive determination for any other purposes.5,332,313,000 shares of common stock were issued and outstanding as of October 14, 2016 . DOCUMENTS INCORPORATED BY REFERENCEPortions of the Registrant\u2019s definitive proxy statement relating to its 2017 annual meeting of shareholders (the \u201c 2017 Proxy Statement\u201d) are incorporated by reference into PartIII of this Annual Report on Form 10-K where indicated. The 2017 Proxy Statement will be filed with the U.S. Securities and Exchange Commission within 120 days after theend of the fiscal year to which this report relates.",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2016_10K.pdf",
+      "company": "APPLE",
+      "page_num": 2,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2016_10K.pdf"
+    },
+    "id": 53
+  },
+  {
+    "content": "Apple Inc.\nForm 10-KFor the Fiscal Year Ended September 24, 2016 TABLE OF CONTENTS  Page Part IItem 1.Business1 Item 1A.Risk Factors8 Item 1B.Unresolved Staff Comments17 Item 2.Properties17 Item 3.Legal Proceedings17 Item 4.Mine Safety Disclosures17 Part IIItem 5.Market for Registrant\u2019s Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities18 Item 6.Selected Financial Data21 Item 7.Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations22 Item 7A.Quantitative and Qualitative Disclosures About Market Risk36 Item 8.Financial Statements and Supplementary Data38 Item 9.Changes in and Disagreements With Accountants on Accounting and Financial Disclosure72 Item 9A.Controls and Procedures72 Item 9B.Other Information72 Part IIIItem 10.Directors, Executive Officers and Corporate Governance73 Item 11.Executive Compensation73 Item 12 .Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters73 Item 13 .Certain Relationships and Related Transactions and Director Independence73 Item 14.Principal Accounting Fees and Services73 Part IVItem 15.Exhibits, Financial Statement Schedules74",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2016_10K.pdf",
+      "company": "APPLE",
+      "page_num": 3,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2016_10K.pdf"
+    },
+    "id": 54
+  },
+  {
+    "content": "This\n\nAnnual\nReport\non\nForm\n10-K\n(\n\u201c\n Form\n10-K\n\u201d\n )\ncontains\nforward-looking\nstatements,\nwithin\nthe\nmeaning\nof\nthe\nPrivate\nSecurities\nLitigation\nReform\nAct\nof1995, \nthat \ninvolve \nrisks \nand \nuncertainties. \nMany \nof \nthe \nforward-looking \nstatements \nare \nlocated \nin \nPart \nII, \nItem \n7 \nof \nthis \nForm \n10-K \nunder \nthe \nheading\n\u201c Management\u2019s\nDiscussion\nand\nAnalysis\nof\nFinancial\nCondition\nand\nResults\nof\nOperations.\n\u201d\n Forward-looking\nstatements\nprovide\ncurrent\nexpectations\nof\nfutureevents\nbased\non\ncertain\nassumptions\nand\ninclude\nany\nstatement\nthat\ndoes\nnot\ndirectly\nrelate\nto\nany\nhistorical\nor\ncurrent\nfact.\nForward-looking\nstatements\ncanalso\nbe\nidentified\nby\nwords\nsuch\nas\n\u201c\n future,\n\u201d\n\u201c\nanticipates,\n\u201d\n\u201c\n believes,\n\u201d\n\u201c\nestimates,\n\u201d\n\u201c\n expects,\n\u201d\n\u201c\nintends,\n\u201d\n\u201c\nplans,\n\u201d\n\u201c\npredicts,\n\u201d\n\u201c\nwill,\n\u201d\n\u201c\nwould,\n\u201d\n\u201c\ncould,\n\u201d\n\u201ccan,\n\u201d\n\u201c\nmay,\n\u201d\nand\nsimilar\nterms.\nForward-looking\nstatements\nare\nnot\nguarantees\nof\nfuture\nperformance\nand\nthe\nCompany\u2019s\nactual\nresults\nmay\ndiffer\nsignificantlyfrom\nthe\nresults\ndiscussed\nin\nthe\nforward-looking\nstatements.\nFactors\nthat\nmight\ncause\nsuch\ndifferences\ninclude,\nbut\nare\nnot\nlimited\nto,\nthose\ndiscussed\nin\nPart\nI,Item \n1A \nof \nthis \nForm \n10-K \nunder \nthe \nheading\n\u201c\n Risk\nFactors,\n\u201d\n which \nare \nincorporated \nherein \nby \nreference. \nAll \ninformation \npresented \nherein \nis \nbased \non \ntheCompany\u2019s \nfiscal \ncalendar. \nUnless \notherwise \nstated, \nreferences \nto \nparticular \nyears, \nquarters, \nmonths \nor \nperiods \nrefer \nto \nthe \nCompany\u2019s \nfiscal \nyears \nended \ninSeptember \nand \nthe \nassociated \nquarters, \nmonths \nand \nperiods \nof \nthose \nfiscal \nyears. \nEach \nof \nthe \nterms \nthe\n\u201c\n Company\n\u201d\nand\n\u201c\nApple\n\u201d\nas \nused \nherein \nreferscollectively \nto \nApple \nInc. \nand \nits \nwholly-owned \nsubsidiaries, \nunless \notherwise \nstated. \nThe \nCompany \nassumes \nno \nobligation \nto \nrevise \nor \nupdate \nany \nforward-looking\nstatements\nfor\nany\nreason,\nexcept\nas\nrequired\nby\nlaw.PART I Item 1.BusinessCompany BackgroundThe Company designs, manufactures and markets mobi",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2016_10K.pdf",
+      "company": "APPLE",
+      "page_num": 4,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2016_10K.pdf"
+    },
+    "id": 55
+  },
+  {
+    "content": "ooking\nstatements\nfor\nany\nreason,\nexcept\nas\nrequired\nby\nlaw.PART I Item 1.BusinessCompany BackgroundThe Company designs, manufactures and markets mobile communication and media devices, personal computers and portable digital music players, and sellsa variety of related software, services, accessories, networking solutions and third-party digital content and applications. The Company\u2019s products and servicesinclude iPhone \u00ae , iPad \u00ae , Mac \u00ae , iPod \u00ae , Apple Watch \u00ae , Apple TV \u00ae , a portfolio of consumer and professional software applications, iOS, macOS\u2122,watchOS \u00ae and tvOS\u2122 operating systems, iCloud \u00ae , Apple Pay \u00ae and a variety of accessory, service and support offerings. The Company sells and deliversdigital  content  and  applications  through  the  iTunes  Store \u00ae ,  App  Store \u00ae ,  Mac  App  Store,  TV  App  Store,  iBooks  Store\u2122  and  Apple  Music \u00ae (collectively\u201cInternet Services\u201d). The Company sells its products worldwide through its retail stores, online stores and direct sales force, as well as through third-party cellularnetwork carriers, wholesalers, retailers and value-added resellers. In addition, the Company sells a variety of third-party Apple compatible products, includingapplication  software  and  various  accessories  through  its  retail  and  online  stores.  The  Company  sells  to  consumers,  small  and  mid-sized  businesses  andeducation, enterprise and government customers. The Company\u2019s fiscal year is the 52 or 53-week period that ends on the last Saturday of September. TheCompany is a California corporation established in 1977.Business StrategyThe  Company  is  committed  to  bringing  the  best  user  experience  to  its  customers  through  its  innovative  hardware,  software  and  services.  The  Company\u2019sbusiness  strategy  leverages  its  unique  ability  to  design  and  develop  its  own  operating  systems,  hardware,  application  software  and  services  to  provide  itscustomers  products  and  solutions  with  innovative  d",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2016_10K.pdf",
+      "company": "APPLE",
+      "page_num": 4,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2016_10K.pdf"
+    },
+    "id": 56
+  },
+  {
+    "content": "s  own  operating  systems,  hardware,  application  software  and  services  to  provide  itscustomers  products  and  solutions  with  innovative  design,  superior  ease-of-use  and  seamless  integration.  As  part  of  its  strategy,  the  Company  continues  toexpand  its  platform  for  the  discovery  and  delivery  of  digital  content  and  applications  through  its  Internet  Services,  which  allows  customers  to  discover  anddownload digital content, iOS, Mac, Apple Watch and Apple TV applications, and books through either a Mac or Windows personal computer or through iPhone,iPad  and  iPod  touch \u00ae devices  (\u201ciOS  devices\u201d),  Apple  TV  and  Apple  Watch.  The  Company  also  supports  a  community  for  the  development  of  third-partysoftware and hardware products and digital content that complement the Company\u2019s offerings. The Company believes a high-quality buying experience withknowledgeable salespersons who can convey the value of the Company\u2019s products and services greatly enhances its ability to attract and retain customers.Therefore, the Company\u2019s strategy also includes building and expanding its own retail and online stores and its third-party distribution network to effectivelyreach more customers and provide them with a high-quality sales and post-sales support experience. The Company believes ongoing investment in researchand development (\u201cR&D\u201d), marketing and advertising is critical to the development and sale of innovative products and technologies.Business OrganizationThe Company manages its business primarily on a geographic basis. The Company\u2019s reportable operating segments consist of the Americas, Europe, GreaterChina, Japan and Rest of Asia Pacific. The Americas segment includes both North and South America. The Europe segment includes European countries, aswell  as  India,  the  Middle  East  and  Africa.  The  Greater  China  segment  includes  China,  Hong  Kong  and  Taiwan.  The  Rest  of  Asia  Pacific  segment  includesAu",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2016_10K.pdf",
+      "company": "APPLE",
+      "page_num": 4,
+      "chunk": 3,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2016_10K.pdf"
+    },
+    "id": 57
+  },
+  {
+    "content": "Products\niPhoneiPhone is the Company\u2019s line of smartphones based on its iOS operating system. iPhone includes Siri \u00ae , a voice activated intelligent assistant, and Apple Payand Touch ID \u00ae on qualifying devices. In September 2016, the Company introduced iPhone 7 and 7 Plus, featuring new camera systems, immersive stereospeakers and water and dust resistance. During the third quarter of 2016, the Company also began selling iPhone SE, which has a 4-inch Retina \u00ae display.iPhone works with the iTunes Store, App Store, iBooks Store and Apple Music for purchasing, organizing and playing digital content and apps.iPadiPad is the Company\u2019s line of multi-purpose tablets based on its iOS operating system, which includes iPad Pro\u2122, iPad Air \u00ae and iPad mini\u2122. iPad includes Siriand also includes Touch ID on qualifying devices. iPad works with the iTunes Store, App Store, iBooks Store and Apple Music for purchasing, organizing andplaying digital content and apps.MacMac is the Company\u2019s line of desktop and portable personal computers based on its macOS operating system. The Company\u2019s desktop computers include iMac\u00ae , 21.5\u201d iMac with Retina 4K display, 27\u201d iMac with Retina 5K display, Mac Pro \u00ae and Mac mini \u00ae . The Company\u2019s portable computers include MacBook \u00ae ,MacBook Air \u00ae , MacBook Pro \u00ae and MacBook Pro with Retina display.Operating\nSystem\nSoftwareiOSiOS is the Company\u2019s Multi-Touch\u2122 operating system that serves as the foundation for iOS devices. Devices running iOS are compatible with both Mac andWindows personal computers and Apple\u2019s iCloud services. In September 2016, the Company released iOS 10, which introduces the ability for Siri to do more byworking with apps, updates Messages, includes redesigned Maps, Photos, Apple Music and News apps, and the Home app, which provides a way to managehome automation products in one place.macOSmacOS  is  the  Company\u2019s  Mac  operating  system  and  is  built  on  an  open-source  UNIX-based  foundation  and  provides  an  intuitive  and  ",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2016_10K.pdf",
+      "company": "APPLE",
+      "page_num": 5,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2016_10K.pdf"
+    },
+    "id": 58
+  },
+  {
+    "content": "cOSmacOS  is  the  Company\u2019s  Mac  operating  system  and  is  built  on  an  open-source  UNIX-based  foundation  and  provides  an  intuitive  and  integrated  computerexperience. Support for iCloud is built into macOS so users can access content and information from Mac, iOS devices and other supported devices and accessdownloaded content and apps from the iTunes Store. macOS Sierra, released in September 2016, is the 13th major release of macOS and incorporates Siri andApple Pay on the Mac, improves continuity and document access across Apple devices and includes the new Memories feature in Photos.watchOSwatchOS is the Company\u2019s operating  system for Apple Watch. Released in September  2016,  watchOS 3 provides improved performance  with the ability tolaunch  favorite  apps  instantly,  enhanced  navigation  with  the  new  Dock  and  new  fitness  and  health  capabilities  for  Apple  Watch,  including  the  Breathe  appdesigned to promote exercises for relaxation and stress reduction.tvOStvOS is the Company's operating system for Apple TV. The tvOS operating system is based on the Company\u2019s iOS platform and enables developers to createnew apps and games specifically for Apple TV and deliver them to customers through the Apple TV App Store. The new tvOS, released in September 2016,incorporates new Siri capabilities that allow searching across more apps and services.Application\nSoftwareThe Company\u2019s application software includes iLife \u00ae , iWork \u00ae and various other software, including Final Cut Pro \u00ae , Logic \u00ae Pro X and FileMaker \u00ae Pro. iLife isthe  Company\u2019s  consumer-oriented  digital  lifestyle  software  application  suite  included  with  all  Mac  computers  and  features  iMovie \u00ae ,  a  digital  video  editingapplication, and GarageBand \u00ae , a music creation application that allows users to play, record and create music. iWork is the Company\u2019s integrated productivitysuite included with all Mac computers and is designed to help users create, present and pub",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2016_10K.pdf",
+      "company": "APPLE",
+      "page_num": 5,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2016_10K.pdf"
+    },
+    "id": 59
+  },
+  {
+    "content": "reate music. iWork is the Company\u2019s integrated productivitysuite included with all Mac computers and is designed to help users create, present and publish documents through Pages \u00ae , presentations through Keynote \u00ae and  spreadsheets  through  Numbers \u00ae .  The  Company  also  has  Multi-Touch  versions  of  iLife  and  iWork  applications  designed  specifically  for  use  on  iOSdevices, which are available as free downloads for all new iOS devices.Apple Inc. | 2016 Form 10-K | 2",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "APPLE_2016_10K.pdf",
+      "company": "APPLE",
+      "page_num": 5,
+      "chunk": 3,
+      "source_path": "/home/runner/workspace/data/pdfs/APPLE_2016_10K.pdf"
+    },
+    "id": 60
   }
 ]
