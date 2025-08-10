@@ -1,0 +1,146 @@
+[
+  {
+    "content": "Apple Inc. (AAPL) is a technology company that designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories. Key financial metrics include iPhone revenue (typically 50-60% of total revenue), Services revenue (growing segment including App Store, iCloud, Apple Music), and gross margins typically around 37-42%. Apple reports quarterly earnings showing revenue, net income, earnings per share (EPS), and guidance.",
+    "content_type": "financial_knowledge",
+    "metadata": {
+      "company": "AAPL",
+      "category": "overview",
+      "sector": "technology"
+    },
+    "id": 0
+  },
+  {
+    "content": "Microsoft Corporation (MSFT) revenue streams include Productivity and Business Processes (Office 365, Microsoft Teams, LinkedIn), Intelligent Cloud (Azure, Windows Server, SQL Server), and More Personal Computing (Windows, Xbox, Surface). Azure cloud revenue has been growing 40-50% year-over-year. Operating margins are typically 35-42%.",
+    "content_type": "financial_knowledge",
+    "metadata": {
+      "company": "MSFT",
+      "category": "overview",
+      "sector": "technology"
+    },
+    "id": 1
+  },
+  {
+    "content": "Amazon.com Inc. (AMZN) operates in multiple segments: North America retail, International retail, and Amazon Web Services (AWS). AWS is the most profitable segment with operating margins around 30%, while retail has lower margins around 1-5%. Key metrics include net sales, operating income, free cash flow, and Prime membership growth.",
+    "content_type": "financial_knowledge",
+    "metadata": {
+      "company": "AMZN",
+      "category": "overview",
+      "sector": "e-commerce"
+    },
+    "id": 2
+  },
+  {
+    "content": "Alphabet Inc. (GOOGL) revenue primarily comes from Google Search advertising, YouTube advertising, Google Cloud, and Other Bets (including Waymo). Search advertising typically represents 50-60% of total revenue. Operating margins are usually 20-25%. Key metrics include revenue per search, traffic acquisition costs (TAC), and cloud revenue growth.",
+    "content_type": "financial_knowledge",
+    "metadata": {
+      "company": "GOOGL",
+      "category": "overview",
+      "sector": "technology"
+    },
+    "id": 3
+  },
+  {
+    "content": "Tesla Inc. (TSLA) revenue comes from Automotive sales (Model S, 3, X, Y), Energy generation and storage (solar panels, Powerwall), and Services. Automotive gross margins are typically 18-25%. Key metrics include vehicle deliveries, production numbers, average selling price, and energy deployment.",
+    "content_type": "financial_knowledge",
+    "metadata": {
+      "company": "TSLA",
+      "category": "overview",
+      "sector": "automotive"
+    },
+    "id": 4
+  },
+  {
+    "content": "3M Company (MMM) operates in four business segments: Safety and Industrial, Transportation and Electronics, Health Care, and Consumer. Key financial metrics include organic growth rates, operating margins (typically 18-22%), free cash flow conversion, and return on invested capital (ROIC). 3M is known for consistent dividend payments and R&D spending around 6% of sales.",
+    "content_type": "financial_knowledge",
+    "metadata": {
+      "company": "MMM",
+      "category": "overview",
+      "sector": "industrial"
+    },
+    "id": 5
+  },
+  {
+    "content": "Key Performance Indicators (KPIs) in financial analysis include: Revenue (total sales), Gross Profit Margin (gross profit/revenue), Operating Margin (operating income/revenue), Net Profit Margin (net income/revenue), Earnings Per Share (EPS), Price-to-Earnings Ratio (P/E), Return on Equity (ROE), Return on Assets (ROA), Debt-to-Equity Ratio, Current Ratio, and Free Cash Flow.",
+    "content_type": "financial_knowledge",
+    "metadata": {
+      "category": "kpis",
+      "topic": "financial_metrics"
+    },
+    "id": 6
+  },
+  {
+    "content": "Financial statement analysis involves three main statements: Income Statement (shows revenue, expenses, and profit over a period), Balance Sheet (shows assets, liabilities, and equity at a point in time), and Cash Flow Statement (shows cash inflows and outflows from operating, investing, and financing activities). Key ratios include liquidity ratios, profitability ratios, and leverage ratios.",
+    "content_type": "financial_knowledge",
+    "metadata": {
+      "category": "analysis",
+      "topic": "financial_statements"
+    },
+    "id": 7
+  },
+  {
+    "content": "Quarterly earnings reports typically include: Revenue (year-over-year and quarter-over-quarter growth), Earnings Per Share (EPS), Operating margin, Net income, Cash flow from operations, and Forward guidance. Companies also discuss segment performance, market conditions, and strategic initiatives during earnings calls.",
+    "content_type": "financial_knowledge",
+    "metadata": {
+      "category": "earnings",
+      "topic": "quarterly_reports"
+    },
+    "id": 8
+  },
+  {
+    "content": "Common financial forecasting methods include: Time series analysis (using historical trends), Regression analysis (correlating with economic indicators), Scenario analysis (best/worst/expected case), Monte Carlo simulation (probabilistic modeling), and Discounted Cash Flow (DCF) models for valuation.",
+    "content_type": "financial_knowledge",
+    "metadata": {
+      "category": "forecasting",
+      "topic": "methods"
+    },
+    "id": 9
+  },
+  {
+    "content": "Table of Contents  \n \nlow\n \nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n \nFORM 10-K\n \n\u2612\n   ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE\nSECURITIES EXCHANGE ACT OF 1934\nFor the fiscal year ended \nDecember 31, 2015\n \nCommission file number 1-3285\n \n3M \nCOMPANY\nState of Incorporation: \nDelaware\n \nI.R.S. Employer Identification No. \n41-0417775\nPrincipal executive offices: \n3M Center, St. Paul, Minnesota 55144\nTelephone number: \n(651) 733-1110\n \nSECURITIES REGISTERED PURSUANT TO SECTION 12(b) OF THE ACT:\n \nTitle of each class\n \nName of each exchange\non which registered\nCommon Stock, Par Value $.01 Per Share\n \nEUR \n500 Million Notes due 2018\nEUR 750 Million Notes due 2026\nEUR 650 Million Notes due 2020\nEUR 600 Million Notes due 2023\nEUR 500 Million Notes due 2030\n \nNew York Stock Exchange, Inc.\nChicago Stock Exchange, Inc.\nNew York Stock Exchange, Inc.\nNew York Stock Exchange, Inc.\nNew York Stock Exchange, Inc.\nNew York Stock Exchange, Inc.\nNew York Stock Exchange, Inc.\n \nNote: The common stock of the Registrant is also traded on the SWX Swiss Exchange.\nSecurities registered pursuant to section 12(g) of the Act: None\n \nIndicate by check mark if the Registrant is a well-known seasoned issuer, as defined in Rule 405 of the Securities Act.  Yes  \n\u2612\n    No \n \n\u2610\n \nIndicate by check mark if the Registrant is not required to file reports pursuant to Section 13 or Section 15(d) of the Act.  Yes  \n\u2610\n    No  \n\u2612\n \nIndicate by check mark whether the Registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934\nduring the preceding 12 months (or for such shorter period that the Registrant was required to file such reports), and (2) has been subject to such filing requirements for\nthe past 90 days.  Yes  \n\u2612\n    No  \n\u2610\n \nIndicate by check mark whether the registrant has submitted electronically and posted on its corporate Web site, if any, every Interactive Data File required to\nbe submitted an",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "3M_2015_10K.pdf",
+      "company": null,
+      "page_num": 1,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/3M_2015_10K.pdf"
+    },
+    "id": 10
+  },
+  {
+    "content": "ther the registrant has submitted electronically and posted on its corporate Web site, if any, every Interactive Data File required to\nbe submitted and posted pursuant to Rule 405 of Regulation S-T during the preceding 12 months (or for such shorter period that the registrant was required to submit and\npost such files).  Yes  \n\u2612\n    No  \n\u2610\n \nIndicate by check mark if disclosure of delinquent filers pursuant to Item 405 of Regulation S-K is not contained herein, and will not be contained, to the best\nof Registrant\u2019s knowledge, in definitive proxy or information statements incorporated by reference in Part III of this Form 10-K or any amendment to this Form 10-\nK.  \n\u2612\n \nIndicate by check mark whether the Registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, or a smaller reporting company. See the\ndefinitions of \u201clarge accelerated filer,\u201d \u201caccelerated filer\u201d and \u201csmaller reporting company\u201d in Rule 12b-2 of the Exchange Act.\n \nLarge accelerated filer \n\u2612\n \n      \nAccelerated filer \n\u2610\n \n             \nNon-accelerated filer \n\u2610\n \nSmaller reporting company \n\u2610\n \n \n \n \n \n \n \nIndicate by check mark whether the Registrant is a shell company (as defined in Rule 12b-2 of the Act).   Yes  \n\u2610\n     No  \n\u2612\n \nThe aggregate market value of voting stock held by nonaffiliates of the Registrant, computed by reference to the closing price and shares outstanding, was\napproximately \n$\n91.4\n billion as of January 31, 2016 (approximately \n$\n96.4\n billion as of June 30, 2015, the last business day of the Registrant\u2019s most recently completed\nsecond quarter).\n \nShares of common stock outstanding at January 31, 2016: \n6\n05\n,\n038\n,\n186\n \nDOCUMENTS INCORPORATED BY REFERENCE\n \nParts of the Company\u2019s definitive proxy statement (to be filed pursuant to Regulation 14A within 120 days after Registrant\u2019s fiscal year-end of \nDecember 31,\n2015\n) for its annual meeting to be held on May \n10\n, 201\n6\n, are incorporated by reference in this Form 10-K in response to Part III, Item",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "3M_2015_10K.pdf",
+      "company": null,
+      "page_num": 1,
+      "chunk": 2,
+      "source_path": "/home/runner/workspace/data/pdfs/3M_2015_10K.pdf"
+    },
+    "id": 11
+  },
+  {
+    "content": "cember 31,\n2015\n) for its annual meeting to be held on May \n10\n, 201\n6\n, are incorporated by reference in this Form 10-K in response to Part III, Items 10, 11, 12, 13 and 14.",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "3M_2015_10K.pdf",
+      "company": null,
+      "page_num": 1,
+      "chunk": 3,
+      "source_path": "/home/runner/workspace/data/pdfs/3M_2015_10K.pdf"
+    },
+    "id": 12
+  },
+  {
+    "content": "Table of Contents\n \n3M COMPANY\nFORM 10-K\nFor the Year Ended \nDecember 31, 2015\n \nTABLE \n \nOF\n CONTENTS\n \n \n \n \n \nBeginning\nPage\nPART I\n \n \n \n \n \nITEM 1\n \n \nBusiness\n \n3 \n \n \n \n \n \nITEM 1A\n \n \nRisk Factors\n \n9 \n \n \n \n \n \nITEM 1B\n \n \nUnresolved Staff Comments\n \n12 \n \n \n \n \n \nITEM 2\n \n \nProperties\n \n12 \n \n \n \n \n \nITEM 3\n \n \nLegal Proceedings\n \n12 \n \n \n \n \n \nITEM 4\n \n \nMine Safety Disclosures\n \n12 \n \n \n \n \n \nPART II\n \n \n \n \n \nITEM 5\n \n \nMarket for Registrant\u2019s Common Equity, Related Stockholder Matters and Issuer Purchases of Equity\nSecurities\n \n13 \n \n \n \n \n \nITEM 6\n \n \nSelected Financial Data\n \n15 \n \n \n \n \n \nITEM 7\n \n \nManagement\u2019s Discussion and Analysis of Financial Condition and Results of Operations\n \n16 \n \n \n \n \n \nITEM 7A\n \n \nQuantitative and Qualitative Disclosures About Market Risk\n \n45 \n \n \n \n \n \nITEM 8\n \n \nFinancial Statements and Supplementary Data\n \n47 \n \n \n \n \n \n \n \nIndex to Financial Statements\n \n47 \n \n \n \n \n \nITEM 9\n \n \nChanges in and Disagreements with Accountants on Accounting and Financial Disclosure\n \n118 \n \n \n \n \n \nITEM 9A\n \n \nControls and Procedures\n \n118 \n \n \n \n \n \nITEM 9B\n \n \nOther Information\n \n118 \n \n \n \n \n \nPART III\n \n \n \n \n \nITEM 10\n \n \nDirectors, Executive Officers and Corporate Governance\n \n119 \n \n \n \n \n \nITEM 11\n \n \nExecutive Compensation\n \n119 \n \n \n \n \n \nITEM 12\n \n \nSecurity Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters\n \n119 \n \n \n \n \n \nITEM 13\n \n \nCertain Relationships and Related Transactions, and Director Independence\n \n120 \n \n \n \n \n \nITEM 14\n \n \nPrincipal Accounting Fees and Services\n \n120 \n \n \n \n \n \nPART IV\n \n \n \n \n \nITEM 15\n \n \nExhibits, Financial Statement Schedules\n \n121 \n \n2",
+    "content_type": "pdf_page",
+    "metadata": {
+      "doc_name": "3M_2015_10K.pdf",
+      "company": null,
+      "page_num": 2,
+      "chunk": 1,
+      "source_path": "/home/runner/workspace/data/pdfs/3M_2015_10K.pdf"
+    },
+    "id": 13
+  }
+]
