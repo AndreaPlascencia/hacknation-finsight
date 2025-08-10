@@ -52,6 +52,9 @@
                             <button class="btn btn-outline-warning btn-sm" id="clearBtn" onclick="clearRAG()">
                                 <i class="fas fa-trash me-2"></i>Clear RAG
                             </button>
+                            <button class="btn btn-outline-success btn-sm" id="forceIngestBtn" onclick="forceIngest()">
+                                <i class="fas fa-database me-2"></i>Force Ingest PDFs/JSONLs
+                            </button>
                         </div>
                     </div>
 
@@ -620,6 +623,41 @@
                 // Re-enable button
                 clearBtn.disabled = false;
                 clearBtn.textContent = originalText;
+            });
+        }
+
+        function forceIngest() {
+            const forceBtn = document.getElementById('forceIngestBtn');
+            const originalText = forceBtn.textContent;
+
+            // Disable button and show loading state
+            forceBtn.disabled = true;
+            forceBtn.textContent = 'Processing...';
+
+            chatBot.addMessage('🔄 Force ingesting PDF and JSONL data...', 'bot');
+
+            fetch('/force-ingest', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    chatBot.addMessage(`✅ ${data.message}\n📊 Initial: ${data.initial_embeddings}\n📊 Final: ${data.final_embeddings}\n🆕 New: ${data.new_embeddings}`, 'bot');
+                } else {
+                    chatBot.addMessage(`❌ Force ingestion failed: ${data.message}`, 'bot');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                chatBot.addMessage('❌ Error during force ingestion', 'bot');
+            })
+            .finally(() => {
+                // Re-enable button
+                forceBtn.disabled = false;
+                forceBtn.textContent = originalText;
             });
         }
 

@@ -166,6 +166,57 @@ def ingest_data():
             'timestamp': datetime.utcnow().isoformat()
         }), 500
 
+@app.route('/force-ingest', methods=['POST'])
+def force_ingest():
+    """Force ingestion of PDF and JSONL data even if embeddings exist"""
+    try:
+        from rag_system import RAGSystem
+        rag = RAGSystem()
+
+        # Get initial count
+        from models import VectorEmbedding
+        initial_count = VectorEmbedding.query.count()
+
+        # Force ingest all data
+        logging.info("[FORCE-INGEST] Starting forced ingestion of PDF and JSONL data...")
+        
+        import os
+        import glob
+        
+        pdf_dir = "./data/pdfs"
+        jsonl_dir = "./data/jsonl"
+        
+        if os.path.exists(pdf_dir):
+            logging.info(f"[FORCE-INGEST] Processing PDFs from {pdf_dir}")
+            rag.ingest_pdfs_from_dir(pdf_dir, limit=5)  # Limit to first 5 PDFs for testing
+            
+        if os.path.exists(jsonl_dir):
+            logging.info(f"[FORCE-INGEST] Processing JSONL files from {jsonl_dir}")
+            jsonl_files = glob.glob(os.path.join(jsonl_dir, "*.jsonl"))
+            for jf in jsonl_files:
+                rag.ingest_jsonl_evidence_file(jf)
+
+        # Final count
+        final_count = VectorEmbedding.query.count()
+        processed_count = final_count - initial_count
+
+        return jsonify({
+            'status': 'success',
+            'message': f'Force ingestion completed. Processed {processed_count} new embeddings.',
+            'initial_embeddings': initial_count,
+            'final_embeddings': final_count,
+            'new_embeddings': processed_count,
+            'timestamp': datetime.utcnow().isoformat()
+        })
+
+    except Exception as e:
+        logging.error(f"Error during force ingestion: {str(e)}")
+        return jsonify({
+            'status': 'error',
+            'message': f'Force ingestion failed: {str(e)}',
+            'timestamp': datetime.utcnow().isoformat()
+        }), 500
+
 @app.route('/verify-rag', methods=['GET'])
 def verify_rag():
     """Verify RAG data ingestion with detailed statistics"""
