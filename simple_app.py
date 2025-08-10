@@ -123,10 +123,10 @@ def verify_rag():
     try:
         from models import VectorEmbedding
         import json
-        
+
         # Get all embeddings
         embeddings = VectorEmbedding.query.all()
-        
+
         # Statistics
         stats = {
             'total_embeddings': len(embeddings),
@@ -137,36 +137,36 @@ def verify_rag():
             'jsonl_evidence_count': 0,
             'financial_knowledge_count': 0
         }
-        
+
         for embedding in embeddings[:100]:  # Limit to first 100 for performance
             # Count by content type
             content_type = embedding.content_type or 'unknown'
             stats['content_types'][content_type] = stats['content_types'].get(content_type, 0) + 1
-            
+
             # Parse metadata if available
             if embedding.doc_metadata:
                 try:
                     metadata = json.loads(embedding.doc_metadata)
-                    
+
                     # Count companies
                     company = metadata.get('company')
                     if company:
                         stats['companies'][company] = stats['companies'].get(company, 0) + 1
-                    
+
                     # Track PDF documents
                     doc_name = metadata.get('doc_name')
                     if doc_name and doc_name.endswith('.pdf'):
                         stats['pdf_documents'].add(doc_name)
-                    
+
                 except json.JSONDecodeError:
                     pass
-            
+
             # Count specific content types
             if content_type == 'jsonl_evidence':
                 stats['jsonl_evidence_count'] += 1
             elif content_type == 'financial_knowledge':
                 stats['financial_knowledge_count'] += 1
-            
+
             # Add sample content for verification
             if len(stats['sample_content']) < 5:
                 stats['sample_content'].append({
@@ -174,18 +174,18 @@ def verify_rag():
                     'content_preview': embedding.content[:200] + "..." if len(embedding.content) > 200 else embedding.content,
                     'metadata': json.loads(embedding.doc_metadata) if embedding.doc_metadata else None
                 })
-        
+
         # Convert set to list for JSON serialization
         stats['pdf_documents'] = list(stats['pdf_documents'])
         stats['total_pdf_documents'] = len(stats['pdf_documents'])
-        
+
         return jsonify({
             'status': 'success',
             'message': 'RAG verification completed',
             'statistics': stats,
             'timestamp': datetime.utcnow().isoformat()
         })
-        
+
     except Exception as e:
         logging.error(f"Error verifying RAG data: {str(e)}")
         return jsonify({
@@ -196,7 +196,7 @@ def verify_rag():
 
 @app.errorhandler(404)
 def not_found(error):
-    return render_template('simple_index.html'), 404
+    return render_template('index_en.html'), 404
 
 @app.errorhandler(500)
 def internal_error(error):
