@@ -22,7 +22,7 @@
                         </h4>
                         <small class="text-muted">Asistente FinanceBench</small>
                     </div>
-                    
+
                     <div class="p-3">
                         <h6 class="text-muted mb-3">Acciones Rápidas</h6>
                         <div class="d-grid gap-2">
@@ -44,7 +44,7 @@
                             </button>
                         </div>
                     </div>
-                    
+
                     <div class="p-3 border-top mt-auto">
                         <h6 class="text-muted mb-3">Características</h6>
                         <ul class="list-unstyled small">
@@ -112,6 +112,9 @@
                         <button type="submit" class="btn btn-primary" id="send-button">
                             <i class="fas fa-paper-plane"></i>
                         </button>
+                        <button type="button" class="btn btn-success" id="ingest-button" onclick="ingestData()">
+                            <i class="fas fa-download me-1"></i>Ingestar Datos
+                        </button>
                     </form>
                 </div>
             </div>
@@ -140,7 +143,7 @@
                 this.chartModal = new bootstrap.Modal(document.getElementById('chartModal'));
                 this.currentChart = null;
                 this.messageCount = 0;
-                
+
                 this.initializeEventListeners();
             }
 
@@ -178,18 +181,18 @@
             async sendMessage() {
                 const messageInput = document.getElementById('message-input');
                 const message = messageInput.value.trim();
-                
+
                 if (!message) return;
 
                 // Agregar mensaje del usuario al chat
                 this.addMessage(message, 'user');
-                
+
                 // Limpiar entrada
                 messageInput.value = '';
-                
+
                 // Mostrar indicador de escritura
                 this.showTypingIndicator(true);
-                
+
                 // Deshabilitar botón de envío
                 document.getElementById('send-button').disabled = true;
 
@@ -204,7 +207,7 @@
                     });
 
                     const data = await response.json();
-                    
+
                     if (response.ok) {
                         this.handleBotResponse(data);
                     } else {
@@ -222,7 +225,7 @@
                 const chatMessages = document.getElementById('chat-messages');
                 const messageDiv = document.createElement('div');
                 messageDiv.className = `message ${sender}-message mb-3`;
-                
+
                 if (sender === 'user') {
                     messageDiv.innerHTML = `
                         <div class="d-flex justify-content-end">
@@ -240,7 +243,7 @@
                         `<button class="btn btn-outline-light btn-sm mt-2" onclick="chatBot.showChart(${JSON.stringify(data).replace(/"/g, '&quot;')})">
                             <i class="fas fa-chart-line me-1"></i>Ver Gráfico
                         </button>` : '';
-                    
+
                     messageDiv.innerHTML = `
                         <div class="d-flex">
                             <div class="me-3">
@@ -271,14 +274,14 @@
 
                 chatMessages.appendChild(messageDiv);
                 this.messageCount++;
-                
+
                 // Desplazar hacia abajo
                 chatMessages.scrollTop = chatMessages.scrollHeight;
             }
 
             formatBotMessage(message, data) {
                 let formattedMessage = this.escapeHtml(message);
-                
+
                 if (data) {
                     // Agregar información de KPIs
                     if (data.kpis && Object.keys(data.kpis.metrics || {}).length > 0) {
@@ -338,7 +341,7 @@
                 } else {
                     indicator.style.display = 'none';
                 }
-                
+
                 // Desplazar hacia abajo al mostrar/ocultar indicador de escritura
                 const chatMessages = document.getElementById('chat-messages');
                 chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -501,6 +504,30 @@
 
         // Inicializar el chatbot cuando se cargue la página
         const chatBot = new FinancialChatBot();
+
+        // Función para inyectar datos
+        async function ingestData() {
+            const ingestButton = document.getElementById('ingest-button');
+            ingestButton.disabled = true;
+            ingestButton.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Ingestando...';
+
+            try {
+                const response = await fetch('/api/ingest-data', {
+                    method: 'POST',
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    alert('Datos ingeridos exitosamente: ' + data.message);
+                } else {
+                    alert('Error al ingerir datos: ' + data.message);
+                }
+            } catch (error) {
+                alert('Error de conexión al ingerir datos: ' + error.message);
+            } finally {
+                ingestButton.disabled = false;
+                ingestButton.innerHTML = '<i class="fas fa-download me-1"></i>Ingestar Datos';
+            }
+        }
     </script>
 </body>
 </html>

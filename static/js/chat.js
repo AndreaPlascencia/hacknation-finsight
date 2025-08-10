@@ -4,7 +4,7 @@ class FinancialChatBot {
         this.chartModal = new bootstrap.Modal(document.getElementById('chartModal'));
         this.currentChart = null;
         this.messageCount = 0;
-        
+
         this.initializeEventListeners();
         this.setupSocketEvents();
     }
@@ -71,18 +71,18 @@ class FinancialChatBot {
     sendMessage() {
         const messageInput = document.getElementById('message-input');
         const message = messageInput.value.trim();
-        
+
         if (!message) return;
 
         // Add user message to chat
         this.addMessage(message, 'user');
-        
+
         // Clear input
         messageInput.value = '';
-        
+
         // Send to server
         this.socket.emit('message', { message: message });
-        
+
         // Show typing indicator
         this.showTypingIndicator(true);
     }
@@ -91,7 +91,7 @@ class FinancialChatBot {
         const chatMessages = document.getElementById('chat-messages');
         const messageDiv = document.createElement('div');
         messageDiv.className = `message ${sender}-message mb-3`;
-        
+
         if (sender === 'user') {
             messageDiv.innerHTML = `
                 <div class="d-flex justify-content-end">
@@ -109,7 +109,7 @@ class FinancialChatBot {
                 `<button class="btn btn-outline-light btn-sm mt-2" onclick="chatBot.showChart(${JSON.stringify(data).replace(/"/g, '&quot;')})">
                     <i class="fas fa-chart-line me-1"></i>View Chart
                 </button>` : '';
-            
+
             messageDiv.innerHTML = `
                 <div class="d-flex">
                     <div class="me-3">
@@ -140,14 +140,14 @@ class FinancialChatBot {
 
         chatMessages.appendChild(messageDiv);
         this.messageCount++;
-        
+
         // Scroll to bottom
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
     formatBotMessage(message, data) {
         let formattedMessage = this.escapeHtml(message);
-        
+
         if (data) {
             // Add KPI information
             if (data.kpis && Object.keys(data.kpis.metrics || {}).length > 0) {
@@ -209,7 +209,7 @@ class FinancialChatBot {
         } else {
             indicator.style.display = 'none';
         }
-        
+
         // Scroll to bottom when showing/hiding typing indicator
         const chatMessages = document.getElementById('chat-messages');
         chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -381,3 +381,44 @@ class FinancialChatBot {
 
 // Initialize the chatbot when the page loads
 const chatBot = new FinancialChatBot();
+
+function ingestData() {
+    const ingestBtn = document.getElementById('ingestBtn');
+    const originalText = ingestBtn.textContent;
+
+    // Disable button and show loading state
+    ingestBtn.disabled = true;
+    ingestBtn.textContent = 'Ingesting...';
+
+    fetch('/ingest-data', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            addMessage('system', `✅ Data ingestion completed! Total embeddings: ${data.total_embeddings}`);
+        } else {
+            addMessage('system', `❌ Data ingestion failed: ${data.message}`);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        addMessage('system', '❌ Error during data ingestion');
+    })
+    .finally(() => {
+        // Re-enable button
+        ingestBtn.disabled = false;
+        ingestBtn.textContent = originalText;
+    });
+}
+
+// Add event listener for the ingest button
+document.addEventListener('DOMContentLoaded', (event) => {
+    const ingestButton = document.getElementById('ingestBtn');
+    if (ingestButton) {
+        ingestButton.addEventListener('click', ingestData);
+    }
+});

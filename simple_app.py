@@ -3,6 +3,7 @@ import json
 import logging
 from flask import Flask, render_template, request, jsonify
 from werkzeug.middleware.proxy_fix import ProxyFix
+from datetime import datetime # Import datetime
 
 # Import the shared database instance
 from app import db
@@ -45,12 +46,12 @@ def handle_chat():
     try:
         data = request.get_json()
         user_message = data.get('message', '')
-        
+
         if not user_message:
             return jsonify({'error': 'No message provided'}), 400
-        
+
         logging.info(f'Received message: {user_message}')
-        
+
         # Initialize RAG system with financial knowledge if needed
         from models import VectorEmbedding
         if VectorEmbedding.query.count() == 0:
@@ -59,12 +60,12 @@ def handle_chat():
                 logging.info("RAG system initialized from chat endpoint")
             except Exception as e:
                 logging.error(f"Error initializing RAG in chat endpoint: {str(e)}")
-        
+
         # Process message through chatbot
         response = chatbot.process_message(user_message)
-        
+
         return jsonify(response)
-        
+
     except Exception as e:
         logging.error(f'Error processing message: {str(e)}')
         return jsonify({
@@ -76,6 +77,45 @@ def handle_chat():
 def status():
     """Health check endpoint"""
     return jsonify({'status': 'ok', 'message': 'Financial Chatbot is running'})
+
+@app.route('/health')
+def health_check():
+    return jsonify({'status': 'healthy', 'timestamp': datetime.utcnow().isoformat()})
+
+@app.route('/ingest-data', methods=['POST'])
+def ingest_data():
+    """Ingest PDF and JSONL data into the RAG system"""
+    try:
+        from rag_system import RAGSystem
+        rag = RAGSystem()
+
+        # Ingest all local FinanceBench data
+        logging.info("Starting data ingestion process...")
+        rag.ingest_all_local_financebench(
+            pdf_dir="./data/pdfs", 
+            jsonl_dir="./data/jsonl"
+        )
+
+        # Count total embeddings after ingestion
+        from models import VectorEmbedding
+        total_embeddings = VectorEmbedding.query.count()
+
+        logging.info(f"Data ingestion completed. Total embeddings: {total_embeddings}")
+
+        return jsonify({
+            'status': 'success',
+            'message': 'Data ingestion completed successfully',
+            'total_embeddings': total_embeddings,
+            'timestamp': datetime.utcnow().isoformat()
+        })
+
+    except Exception as e:
+        logging.error(f"Error during data ingestion: {str(e)}")
+        return jsonify({
+            'status': 'error',
+            'message': f'Data ingestion failed: {str(e)}',
+            'timestamp': datetime.utcnow().isoformat()
+        }), 500
 
 @app.errorhandler(404)
 def not_found(error):
@@ -95,5 +135,5 @@ if __name__ == '__main__':
         logging.info("RAG system initialized with financial knowledge")
     except Exception as e:
         logging.error(f"Error initializing RAG system: {str(e)}")
-    
+
     app.run(host='0.0.0.0', port=5000, debug=False)
