@@ -755,48 +755,58 @@ class RAGSystem:
             context_parts.append(context_part)
         return "\n\n".join(context_parts)
 
-    def get_stats(self) -> Dict[str, Any]:
-        """Get statistics about the FAISS vector store"""
-        stats = {
-            'total_embeddings': self.index.ntotal if self.index else 0,
-            'content_types': {},
-            'companies': {},
-            'sample_content': [],
-            'pdf_documents': set(),
-            'jsonl_evidence_count': 0,
-            'financial_knowledge_count': 0
-        }
+    def get_stats(self):
+        """Get comprehensive RAG system statistics"""
+        try:
+            stats = {
+                "total_embeddings": self.index.ntotal if self.index else 0,
+                "total_pdf_documents": 0,
+                "jsonl_evidence_count": 0,
+                "financial_knowledge_count": 0,
+                "content_types": {},
+                "companies": {}
+            }
 
-        for doc in self.metadata[:100]:  # Limit to first 100 for performance
-            content_type = doc.get('content_type', 'unknown')
-            stats['content_types'][content_type] = stats['content_types'].get(content_type, 0) + 1
+            # Handle case where documents might not be initialized
+            if not hasattr(self, 'documents') or not self.documents:
+                logging.warning("[RAG] No documents loaded for statistics")
+                return stats
 
-            metadata = doc.get('metadata', {})
-            company = metadata.get('company')
-            if company:
-                stats['companies'][company] = stats['companies'].get(company, 0) + 1
+            # Count by source type and collect companies
+            for i in range(len(self.documents)):
+                doc = self.documents[i]
+                source = doc.get("source", "unknown")
 
-            doc_name = metadata.get('doc_name')
-            if doc_name and doc_name.endswith('.pdf'):
-                stats['pdf_documents'].add(doc_name)
+                if source.endswith(".pdf"):
+                    stats["total_pdf_documents"] += 1
+                elif source.endswith(".jsonl"):
+                    stats["jsonl_evidence_count"] += 1
+                elif "financial_knowledge" in source:
+                    stats["financial_knowledge_count"] += 1
 
-            if content_type == 'jsonl_evidence':
-                stats['jsonl_evidence_count'] += 1
-            elif content_type == 'financial_knowledge':
-                stats['financial_knowledge_count'] += 1
+                # Track content types
+                content_type = doc.get("type", "document")
+                stats["content_types"][content_type] = stats["content_types"].get(content_type, 0) + 1
 
-            if len(stats['sample_content']) < 5:
-                content = doc.get('content', '')
-                stats['sample_content'].append({
-                    'content_type': content_type,
-                    'content_preview': content[:200] + "..." if len(content) > 200 else content,
-                    'metadata': metadata
-                })
+                # Extract company names from content or metadata
+                text = doc.get("text", "").upper()
+                company_keywords = ["APPLE", "MICROSOFT", "AMAZON", "GOOGLE", "META", "TESLA", "NVIDIA", "AMD", "3M", "ADOBE"]
+                for company in company_keywords:
+                    if company in text:
+                        stats["companies"][company] = stats["companies"].get(company, 0) + 1
 
-        stats['pdf_documents'] = list(stats['pdf_documents'])
-        stats['total_pdf_documents'] = len(stats['pdf_documents'])
-
-        return stats
+            return stats
+        except Exception as e:
+            logging.error(f"Error getting RAG stats: {e}")
+            return {
+                "total_embeddings": 0,
+                "total_pdf_documents": 0,
+                "jsonl_evidence_count": 0,
+                "financial_knowledge_count": 0,
+                "content_types": {},
+                "companies": {},
+                "error": str(e)
+            }
 
     def clear_all_data(self):
         """Clear all data from FAISS index"""

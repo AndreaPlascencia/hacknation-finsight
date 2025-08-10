@@ -536,38 +536,6 @@ def verify_rag():
             'timestamp': datetime.utcnow().isoformat()
         }), 500
 
-@app.route('/get-processing-status', methods=['GET'])
-def get_processing_status():
-    """Get processing status of all documents"""
-    try:
-        from rag_system import RAGSystem
-
-        rag = RAGSystem()
-        status = rag.get_processing_status()
-        completed = rag.get_completed_documents()
-        incomplete = rag.get_incomplete_documents()
-
-        return jsonify({
-            'status': 'success',
-            'processing_status': status,
-            'completed_documents': completed,
-            'incomplete_documents': incomplete,
-            'summary': {
-                'total_documents': len(status),
-                'completed_count': len(completed),
-                'incomplete_count': len(incomplete)
-            },
-            'timestamp': datetime.utcnow().isoformat()
-        })
-
-    except Exception as e:
-        logging.error(f"Error getting processing status: {str(e)}")
-        return jsonify({
-            'status': 'error',
-            'message': f'Failed to get processing status: {str(e)}',
-            'timestamp': datetime.utcnow().isoformat()
-        }), 500
-
 @app.route('/clear-rag', methods=['POST'])
 def clear_rag():
     """Clear all RAG data from FAISS to test fresh ingestion"""
