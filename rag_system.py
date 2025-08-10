@@ -296,7 +296,7 @@ class RAGSystem:
 
     # ====== Carga completa de FinanceBench local ======
 
-    def select_relevant_pdfs(self, query: str, pdf_dir: str = "./data/pdfs", max_pdfs: int = 10) -> List[str]:
+    def select_relevant_pdfs(self, query: str, pdf_dir: str = "./data/pdfs", max_pdfs: int = 3) -> List[str]:
         """Select most relevant PDFs based on user query"""
         try:
             import os
@@ -392,18 +392,18 @@ class RAGSystem:
             pdf_scores.sort(key=lambda x: x[1], reverse=True)
             selected_pdfs = [pdf_path for pdf_path, score in pdf_scores[:max_pdfs] if score > 0]
             
-            # If no relevant PDFs found, select some recent major company PDFs
+            # If no relevant PDFs found, select some recent major company PDFs (fewer for real-time)
             if not selected_pdfs:
-                fallback_patterns = ['APPLE_202', 'MICROSOFT_202', 'AMAZON_202', '3M_202', 'TESLA_202']
+                fallback_patterns = ['APPLE_202', 'MICROSOFT_202', 'AMAZON_202']
                 for pattern in fallback_patterns:
                     matches = [pdf for pdf in all_pdfs if pattern in os.path.basename(pdf).upper()]
                     if matches:
-                        selected_pdfs.extend(matches[:2])
+                        selected_pdfs.extend(matches[:1])  # Only 1 per company for faster processing
                         if len(selected_pdfs) >= max_pdfs:
                             break
                 selected_pdfs = selected_pdfs[:max_pdfs]
             
-            logging.info(f"[RAG] Selected {len(selected_pdfs)} relevant PDFs for query: {query[:100]}...")
+            logging.info(f"[RAG] Selected {len(selected_pdfs)} relevant PDFs for real-time query: {query[:50]}...")
             for pdf in selected_pdfs:
                 logging.info(f"[RAG] - {os.path.basename(pdf)}")
             

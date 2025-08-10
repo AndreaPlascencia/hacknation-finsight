@@ -17,13 +17,6 @@
             border-left: 4px solid #007bff;
         }
 
-        .smart-ingest-container {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-
         .smart-query-input {
             flex: 1;
             min-width: 200px;
@@ -90,12 +83,8 @@
                                 <i class="fas fa-file-pdf me-2"></i>Ingest All PDFs
                             </button>
                             <div class="action-group">
-                                <h4>🎯 Smart PDF Ingestion</h4>
-                                <div class="smart-ingest-container">
-                                    <input type="text" id="smartIngestQuery" placeholder="Enter your query to find relevant PDFs (e.g., 'Apple 2022 revenue', 'Tesla earnings')" class="smart-query-input">
-                                    <button onclick="smartIngestPDFs()" id="smartIngestBtn" class="btn btn-outline-primary btn-sm">Smart Ingest</button>
-                                </div>
-                                <small>💡 This will automatically select and ingest only the PDFs most relevant to your query</small>
+                                <h6><i class="fas fa-info-circle me-2"></i>Automatic PDF Processing</h6>
+                                <p class="text-muted small mb-3">PDFs are now processed automatically when you ask questions. Relevant documents will be embedded in real-time based on your queries.</p>
                             </div>
                         </div>
                     </div>
