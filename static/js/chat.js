@@ -19,7 +19,7 @@ class FinancialChatBot {
         // Quick action buttons
         document.querySelectorAll('.quick-action').forEach(button => {
             button.addEventListener('click', (e) => {
-                const message = e.target.getAttribute('data-message') || 
+                const message = e.target.getAttribute('data-message') ||
                                e.target.closest('.quick-action').getAttribute('data-message');
                 document.getElementById('message-input').value = message;
                 this.sendMessage();
@@ -105,7 +105,7 @@ class FinancialChatBot {
             `;
         } else {
             const hasCharts = data && data.has_charts;
-            const chartButton = hasCharts ? 
+            const chartButton = hasCharts ?
                 `<button class="btn btn-outline-light btn-sm mt-2" onclick="chatBot.showChart(${JSON.stringify(data).replace(/"/g, '&quot;')})">
                     <i class="fas fa-chart-line me-1"></i>View Chart
                 </button>` : '';
@@ -232,8 +232,8 @@ class FinancialChatBot {
                     <div class="card-body text-center">
                         <i class="fas fa-robot fa-3x text-primary mb-3"></i>
                         <h5>Welcome to Financial AI Assistant</h5>
-                        <p class="mb-0">Ask me about financial data, KPIs, forecasts, or company analysis. 
-                        I can help you with FinanceBench queries, extract key performance indicators, 
+                        <p class="mb-0">Ask me about financial data, KPIs, forecasts, or company analysis.
+                        I can help you with FinanceBench queries, extract key performance indicators,
                         and provide financial forecasts.</p>
                     </div>
                 </div>
@@ -438,12 +438,12 @@ function verifyRAG() {
             message += `📁 PDF Documents: ${stats.total_pdf_documents}\n`;
             message += `📄 JSONL Evidence: ${stats.jsonl_evidence_count}\n`;
             message += `🧠 Financial Knowledge: ${stats.financial_knowledge_count}\n\n`;
-            
+
             message += `📈 Content Types:\n`;
             for (const [type, count] of Object.entries(stats.content_types)) {
                 message += `  • ${type}: ${count}\n`;
             }
-            
+
             message += `\n🏢 Companies Found:\n`;
             const topCompanies = Object.entries(stats.companies)
                 .sort(([,a], [,b]) => b - a)
@@ -451,7 +451,7 @@ function verifyRAG() {
             for (const [company, count] of topCompanies) {
                 message += `  • ${company}: ${count} chunks\n`;
             }
-            
+
             message += `\n📋 Sample Content Types:\n`;
             for (const sample of stats.sample_content) {
                 message += `  • ${sample.content_type}: "${sample.content_preview}"\n`;
@@ -513,18 +513,102 @@ function clearRAG() {
     });
 }
 
+function checkPreloadStatus() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = '<div class="loading">Checking preload status...</div>';
+
+            fetch('/preload-status')
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    const statusIcon = data.is_comprehensive ? '✅' : '⚠️';
+                    const statusText = data.is_comprehensive ? 'Comprehensive' : 'Partial';
+                    statusDiv.innerHTML = `
+                        <div class="success">
+                            ${statusIcon} <strong>Preload Status: ${statusText}</strong><br>
+                            📊 Total Embeddings: ${data.total_embeddings}<br>
+                            📄 PDFs Processed: ${data.pdf_documents_processed}/${data.total_pdfs_available}<br>
+                            📈 Coverage: ${data.coverage_percentage}<br>
+                            🏢 Companies: ${Object.keys(data.companies).length}
+                        </div>
+                    `;
+                } else {
+                    statusDiv.innerHTML = `<div class="error">❌ ${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusDiv.innerHTML = '<div class="error">❌ Failed to check preload status</div>';
+            });
+        }
+
+        function forceComprehensivePreload() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = '<div class="loading">🚀 Starting comprehensive preload... This will take several minutes...</div>';
+
+            fetch('/force-comprehensive-preload', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    statusDiv.innerHTML = `
+                        <div class="success">
+                            ✅ <strong>Comprehensive Preload Completed!</strong><br>
+                            📊 Total Embeddings: ${data.final_embeddings} (+${data.new_embeddings})<br>
+                            📄 Files Processed: ${data.processed_files}/${data.total_pdfs}<br>
+                            ${data.failed_files > 0 ? `⚠️ Failed Files: ${data.failed_files}` : ''}
+                        </div>
+                    `;
+                } else {
+                    statusDiv.innerHTML = `<div class="error">❌ ${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusDiv.innerHTML = '<div class="error">❌ Failed to start comprehensive preload</div>';
+            });
+        }
+
+        function ingestAllPDFs() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = '<div class="loading">Processing all PDFs... This may take several minutes...</div>';
+
+            fetch('/ingest-all-pdfs', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    batch_size: 8,
+                    max_pages: 3
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    statusDiv.innerHTML = `<div class="success">✅ ${data.message}</div>`;
+                } else {
+                    statusDiv.innerHTML = `<div class="error">❌ ${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusDiv.innerHTML = '<div class="error">❌ Failed to process PDFs</div>';
+            });
+        }
+
 // Add event listener for the ingest button
 document.addEventListener('DOMContentLoaded', (event) => {
     const ingestButton = document.getElementById('ingestBtn');
     if (ingestButton) {
         ingestButton.addEventListener('click', ingestData);
     }
-    
+
     const verifyButton = document.getElementById('verifyBtn');
     if (verifyButton) {
         verifyButton.addEventListener('click', verifyRAG);
     }
-    
+
     const clearButton = document.getElementById('clearBtn');
     if (clearButton) {
         clearButton.addEventListener('click', clearRAG);

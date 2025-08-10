@@ -779,6 +779,80 @@
                 ingestBtn.textContent = originalText;
             });
         }
+        
+        // New functions for preload status and comprehensive preload
+        function checkPreloadStatus() {
+            const statusBtn = document.getElementById('checkPreloadStatusBtn'); // Assuming this button exists
+            const originalText = statusBtn.textContent;
+
+            statusBtn.disabled = true;
+            statusBtn.textContent = 'Checking...';
+
+            fetch('/preload-status', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    let message = `✅ Preload Status:\n\n`;
+                    message += `  • Index Ready: ${data.index_ready ? 'Yes' : 'No'}\n`;
+                    message += `  • Total Documents: ${data.total_documents}\n`;
+                    message += `  • Last Indexed: ${data.last_indexed_time || 'Never'}\n`;
+                    message += `  • Processing Status: ${data.processing_status || 'Idle'}\n`;
+                    
+                    if (data.processing_status === 'in_progress') {
+                        message += `  • Progress: ${data.progress_percentage ? data.progress_percentage.toFixed(2) : 0}%`;
+                    }
+                    chatBot.addMessage(message, 'bot');
+                } else {
+                    chatBot.addMessage(`❌ Failed to check preload status: ${data.message}`, 'bot');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                chatBot.addMessage('❌ Error checking preload status', 'bot');
+            })
+            .finally(() => {
+                statusBtn.disabled = false;
+                statusBtn.textContent = originalText;
+            });
+        }
+
+        function forceComprehensivePreload() {
+            const preloadBtn = document.getElementById('forceComprehensivePreloadBtn'); // Assuming this button exists
+            const originalText = preloadBtn.textContent;
+
+            preloadBtn.disabled = true;
+            preloadBtn.textContent = 'Preloading...';
+
+            chatBot.addMessage('🔄 Forcing comprehensive preload of all documents...', 'bot');
+
+            fetch('/force-preload', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    chatBot.addMessage(`✅ Comprehensive preload initiated. ${data.message}`, 'bot');
+                } else {
+                    chatBot.addMessage(`❌ Failed to initiate comprehensive preload: ${data.message}`, 'bot');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                chatBot.addMessage('❌ Error forcing comprehensive preload', 'bot');
+            })
+            .finally(() => {
+                preloadBtn.disabled = false;
+                preloadBtn.textContent = originalText;
+            });
+        }
 
         // Initialize chatbot when page loads
         const chatBot = new FinancialChatBot();

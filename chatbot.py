@@ -168,58 +168,38 @@ class ChatBot:
             return None
     
     def _process_relevant_pdfs_for_query(self, query):
-        """Process relevant PDFs dynamically based on user query"""
+        """Optimized: Skip dynamic processing, rely on pre-loaded FAISS data"""
         try:
+            current_embeddings = self.rag_system.index.ntotal if self.rag_system.index else 0
+            
+            # If we have substantial pre-loaded data, skip dynamic processing
+            if current_embeddings > 100:  # Threshold for sufficient pre-loaded data
+                logging.info(f"[OPTIMIZED-RAG] Using pre-loaded FAISS data ({current_embeddings} embeddings) for query")
+                return
+            
+            # Fallback: minimal dynamic processing only if very little data exists
+            logging.warning(f"[OPTIMIZED-RAG] Insufficient pre-loaded data ({current_embeddings} embeddings), minimal dynamic processing...")
+            
             import os
             import glob
             
-            # Check if we need to add more content for this specific query
-            current_embeddings = self.rag_system.index.ntotal if self.rag_system.index else 0
-            
-            # Select most relevant PDFs for this query
             pdf_dir = "./data/pdfs"
             if not os.path.exists(pdf_dir):
-                logging.warning(f"[DYNAMIC-RAG] PDF directory not found: {pdf_dir}")
+                logging.warning(f"[OPTIMIZED-RAG] PDF directory not found: {pdf_dir}")
                 return
             
-            # Get relevant PDFs based on query
-            relevant_pdfs = self.rag_system.select_relevant_pdfs(query, pdf_dir, max_pdfs=3)
+            # Process only 1-2 most relevant PDFs as emergency fallback
+            relevant_pdfs = self.rag_system.select_relevant_pdfs(query, pdf_dir, max_pdfs=2)
             
-            if not relevant_pdfs:
-                logging.info(f"[DYNAMIC-RAG] No relevant PDFs found for query")
-                return
-            
-            # Check if we already have content from these PDFs
-            existing_docs = set()
-            for doc_meta in self.rag_system.metadata:
-                if doc_meta.get('metadata', {}).get('doc_name'):
-                    existing_docs.add(doc_meta['metadata']['doc_name'])
-            
-            # Process only new PDFs
-            new_pdfs = []
-            for pdf_path in relevant_pdfs:
-                pdf_name = os.path.basename(pdf_path)
-                if pdf_name not in existing_docs:
-                    new_pdfs.append(pdf_path)
-            
-            if new_pdfs:
-                logging.info(f"[DYNAMIC-RAG] Processing {len(new_pdfs)} new relevant PDFs...")
-                for pdf_path in new_pdfs:
+            if relevant_pdfs:
+                for pdf_path in relevant_pdfs[:1]:  # Only process first PDF
                     try:
-                        logging.info(f"[DYNAMIC-RAG] Processing: {os.path.basename(pdf_path)}")
-                        # Use limited processing for faster response
-                        self.rag_system.ingest_pdf_file_limited(pdf_path, max_pages=3)
+                        logging.info(f"[OPTIMIZED-RAG] Emergency processing: {os.path.basename(pdf_path)}")
+                        self.rag_system.ingest_pdf_file_limited(pdf_path, max_pages=2)
                     except Exception as e:
-                        logging.error(f"[DYNAMIC-RAG] Failed to process {pdf_path}: {e}")
+                        logging.error(f"[OPTIMIZED-RAG] Failed emergency processing {pdf_path}: {e}")
                 
-                # Save the updated index
                 self.rag_system._save_index()
-                
-                new_embeddings = self.rag_system.index.ntotal if self.rag_system.index else 0
-                added_embeddings = new_embeddings - current_embeddings
-                logging.info(f"[DYNAMIC-RAG] Added {added_embeddings} new embeddings. Total: {new_embeddings}")
-            else:
-                logging.info(f"[DYNAMIC-RAG] All relevant PDFs already processed")
             
         except Exception as e:
-            logging.error(f"[DYNAMIC-RAG] Error processing relevant PDFs: {str(e)}")
+            logging.error(f"[OPTIMIZED-RAG] Error in optimized processing: {str(e)}")

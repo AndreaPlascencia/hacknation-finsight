@@ -30,53 +30,76 @@ with app.app_context():
     import models
     db.create_all()
 
-    # Auto-ingest RAG data if not already present
+    # Auto-ingest RAG data with comprehensive preloading
     def auto_ingest_rag_data():
-        """Automatically ingest RAG data on server startup if not already present"""
+        """Automatically ingest all RAG data on server startup for optimal performance"""
         try:
             from rag_system import RAGSystem
 
-            # Initialize RAG system
             rag = RAGSystem()
 
-            # Check if we already have embeddings in FAISS
+            # Check if we already have a substantial amount of data
             existing_count = rag.index.ntotal if rag.index else 0
 
-            if existing_count == 0:
-                logging.info("[STARTUP] No embeddings found. Starting automatic RAG data ingestion...")
-                rag = RAGSystem()
+            # Set threshold for "comprehensive" data - adjust based on your PDF collection size
+            comprehensive_threshold = 500  # Assuming ~500+ embeddings means most PDFs are processed
+
+            if existing_count < comprehensive_threshold:
+                logging.info(f"[STARTUP] Found {existing_count} embeddings, but threshold is {comprehensive_threshold}. Starting comprehensive ingestion...")
 
                 # Initialize with basic financial knowledge first
-                rag.initialize_financial_knowledge()
+                if existing_count == 0:
+                    rag.initialize_financial_knowledge()
 
-                # Then ingest PDF and JSONL data if directories exist
+                # Comprehensive PDF ingestion
                 import os
+                import glob
+
                 pdf_dir = "./data/pdfs"
                 jsonl_dir = "./data/jsonl"
 
                 if os.path.exists(pdf_dir):
-                    logging.info(f"[STARTUP] Ingesting PDFs from {pdf_dir}")
-                    rag.ingest_pdfs_from_dir(pdf_dir)
+                    pdf_files = glob.glob(os.path.join(pdf_dir, "*.pdf"))
+                    total_pdfs = len(pdf_files)
+                    logging.info(f"[STARTUP] Starting comprehensive ingestion of {total_pdfs} PDFs...")
+
+                    # Process all PDFs in batches to avoid memory issues
+                    batch_size = 10
+                    for i in range(0, len(pdf_files), batch_size):
+                        batch = pdf_files[i:i+batch_size]
+                        logging.info(f"[STARTUP] Processing batch {i//batch_size + 1}/{(total_pdfs + batch_size - 1)//batch_size}")
+
+                        for pdf_file in batch:
+                            try:
+                                rag.ingest_pdf_file_limited(pdf_file, max_pages=5)
+                                logging.info(f"[STARTUP] ✓ Processed: {os.path.basename(pdf_file)}")
+                            except Exception as e:
+                                logging.error(f"[STARTUP] ✗ Failed: {os.path.basename(pdf_file)} - {e}")
                 else:
                     logging.warning(f"[STARTUP] PDF directory not found: {pdf_dir}")
 
                 if os.path.exists(jsonl_dir):
-                    logging.info(f"[STARTUP] Ingesting JSONL files from {jsonl_dir}")
-                    import glob
+                    logging.info(f"[STARTUP] Processing JSONL files from {jsonl_dir}")
                     jsonl_files = glob.glob(os.path.join(jsonl_dir, "*.jsonl"))
                     for jf in jsonl_files:
-                        rag.ingest_jsonl_evidence_file(jf)
+                        try:
+                            rag.ingest_jsonl_evidence_file_limited(jf, max_records=50)
+                            logging.info(f"[STARTUP] ✓ Processed: {os.path.basename(jf)}")
+                        except Exception as e:
+                            logging.error(f"[STARTUP] ✗ Failed: {os.path.basename(jf)} - {e}")
                 else:
                     logging.warning(f"[STARTUP] JSONL directory not found: {jsonl_dir}")
 
-                # Final count
+                # Save the comprehensive index
+                rag._save_index()
+
                 final_count = rag.index.ntotal if rag.index else 0
-                logging.info(f"[STARTUP] RAG data ingestion completed. Total embeddings in FAISS: {final_count}")
+                logging.info(f"[STARTUP] Comprehensive RAG ingestion completed. Total embeddings: {final_count}")
             else:
-                logging.info(f"[STARTUP] FAISS RAG data already present ({existing_count} embeddings). Skipping ingestion.")
+                logging.info(f"[STARTUP] Comprehensive FAISS data already present ({existing_count} embeddings). Skipping ingestion.")
 
         except Exception as e:
-            logging.error(f"[STARTUP] Error during automatic RAG ingestion: {str(e)}")
+            logging.error(f"[STARTUP] Error during comprehensive RAG ingestion: {str(e)}")
 
     # Run auto-ingestion
     auto_ingest_rag_data()
@@ -234,11 +257,11 @@ def ingest_relevant_pdfs():
     """Process only the most relevant PDFs based on a query"""
     try:
         from rag_system import RAGSystem
-        
+
         data = request.get_json() or {}
         query = data.get('query', '')
         max_pdfs = data.get('max_pdfs', 5)
-        
+
         if not query:
             return jsonify({
                 'status': 'error',
@@ -253,7 +276,7 @@ def ingest_relevant_pdfs():
 
         # Ingest relevant PDFs based on query
         result = rag.ingest_relevant_pdfs_for_query(query, max_pdfs=max_pdfs)
-        
+
         if 'error' in result:
             return jsonify({
                 'status': 'error',
