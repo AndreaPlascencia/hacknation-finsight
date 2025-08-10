@@ -70,7 +70,7 @@
                             <hr class="my-3">
                             <h6 class="text-muted mb-2 small">RAG Management</h6>
 
-                            <button class="btn btn-outline-info btn-sm" id="verifyBtn" onclick="verifyRAG()">
+                            <button class="btn btn-outline-secondary btn-sm" id="verifyBtn" onclick="verifyRAG()">
                                 <i class="fas fa-search me-2"></i>Verify RAG
                             </button>
                             <button class="btn btn-outline-warning btn-sm" id="clearBtn" onclick="clearRAG()">
@@ -81,6 +81,12 @@
                             </button>
                             <button class="btn btn-outline-primary btn-sm" id="ingestAllBtn" onclick="ingestAllPDFs()">
                                 <i class="fas fa-file-pdf me-2"></i>Ingest All PDFs
+                            </button>
+                            <button class="btn btn-outline-info btn-sm" onclick="processCompletePDFs()">
+                                <i class="fas fa-book-open me-2"></i>Process Complete Documents
+                            </button>
+                            <button class="btn btn-outline-light btn-sm" onclick="getProcessingStatus()">
+                                <i class="fas fa-spinner me-2"></i>Processing Status
                             </button>
                             <div class="action-group">
                                 <h6><i class="fas fa-info-circle me-2"></i>Automatic PDF Processing</h6>
@@ -692,9 +698,9 @@
             });
         }
 
-        function smartIngestPDFs() {
+        function smartIngest() {
             const smartBtn = document.getElementById('smartIngestBtn');
-            const queryInput = document.getElementById('smartIngestQuery');
+            const queryInput = document.getElementById('smartIngestQuery'); // Assuming this element exists
             const query = queryInput.value.trim();
 
             if (!query) {
@@ -779,58 +785,18 @@
                 ingestBtn.textContent = originalText;
             });
         }
-        
-        // New functions for preload status and comprehensive preload
-        function checkPreloadStatus() {
-            const statusBtn = document.getElementById('checkPreloadStatusBtn'); // Assuming this button exists
-            const originalText = statusBtn.textContent;
 
-            statusBtn.disabled = true;
-            statusBtn.textContent = 'Checking...';
+        // New functions for processing complete documents and status
+        function processCompletePDFs() {
+            const completeBtn = document.getElementById('processCompletePDFsBtn'); // Assuming a button with this ID exists
+            const originalText = completeBtn.textContent;
 
-            fetch('/preload-status', {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    let message = `✅ Preload Status:\n\n`;
-                    message += `  • Index Ready: ${data.index_ready ? 'Yes' : 'No'}\n`;
-                    message += `  • Total Documents: ${data.total_documents}\n`;
-                    message += `  • Last Indexed: ${data.last_indexed_time || 'Never'}\n`;
-                    message += `  • Processing Status: ${data.processing_status || 'Idle'}\n`;
-                    
-                    if (data.processing_status === 'in_progress') {
-                        message += `  • Progress: ${data.progress_percentage ? data.progress_percentage.toFixed(2) : 0}%`;
-                    }
-                    chatBot.addMessage(message, 'bot');
-                } else {
-                    chatBot.addMessage(`❌ Failed to check preload status: ${data.message}`, 'bot');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                chatBot.addMessage('❌ Error checking preload status', 'bot');
-            })
-            .finally(() => {
-                statusBtn.disabled = false;
-                statusBtn.textContent = originalText;
-            });
-        }
+            completeBtn.disabled = true;
+            completeBtn.textContent = 'Processing...';
 
-        function forceComprehensivePreload() {
-            const preloadBtn = document.getElementById('forceComprehensivePreloadBtn'); // Assuming this button exists
-            const originalText = preloadBtn.textContent;
+            chatBot.addMessage('📚 Initiating processing of complete documents...', 'bot');
 
-            preloadBtn.disabled = true;
-            preloadBtn.textContent = 'Preloading...';
-
-            chatBot.addMessage('🔄 Forcing comprehensive preload of all documents...', 'bot');
-
-            fetch('/force-preload', {
+            fetch('/process-complete-documents', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -839,20 +805,70 @@
             .then(response => response.json())
             .then(data => {
                 if (data.status === 'success') {
-                    chatBot.addMessage(`✅ Comprehensive preload initiated. ${data.message}`, 'bot');
+                    chatBot.addMessage(`✅ Document processing initiated: ${data.message}. Check "Processing Status" for updates.`, 'bot');
                 } else {
-                    chatBot.addMessage(`❌ Failed to initiate comprehensive preload: ${data.message}`, 'bot');
+                    chatBot.addMessage(`❌ Document processing failed: ${data.message}`, 'bot');
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                chatBot.addMessage('❌ Error forcing comprehensive preload', 'bot');
+                chatBot.addMessage('❌ Error initiating document processing', 'bot');
             })
             .finally(() => {
-                preloadBtn.disabled = false;
-                preloadBtn.textContent = originalText;
+                completeBtn.disabled = false;
+                completeBtn.textContent = originalText;
             });
         }
+
+        function getProcessingStatus() {
+            const statusBtn = document.getElementById('getProcessingStatusBtn'); // Assuming a button with this ID exists
+            const originalText = statusBtn.textContent;
+
+            statusBtn.disabled = true;
+            statusBtn.textContent = 'Checking...';
+
+            chatBot.addMessage('📊 Fetching processing status...', 'bot');
+
+            fetch('/processing-status', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    let message = `✅ Processing Status:\n\n`;
+                    message += `  • Overall Progress: ${data.overall_progress ? data.overall_progress.toFixed(2) : 0}%\n`;
+                    message += `  • Currently Processing: ${data.current_document || 'None'}\n`;
+                    message += `  • Documents Processed: ${data.processed_documents_count}\n`;
+                    message += `  • Documents Pending: ${data.pending_documents_count}\n\n`;
+                    message += `  • Already Processed List:\n`;
+                    if (data.processed_documents && data.processed_documents.length > 0) {
+                        data.processed_documents.slice(0, 5).forEach(doc => { // Displaying first 5 for brevity
+                            message += `    - ${doc}\n`;
+                        });
+                        if (data.processed_documents.length > 5) {
+                            message += `    ... and ${data.processed_documents.length - 5} more.\n`;
+                        }
+                    } else {
+                        message += `    - No documents processed yet.\n`;
+                    }
+                    chatBot.addMessage(message, 'bot');
+                } else {
+                    chatBot.addMessage(`❌ Failed to get processing status: ${data.message}`, 'bot');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                chatBot.addMessage('❌ Error fetching processing status', 'bot');
+            })
+            .finally(() => {
+                statusBtn.disabled = false;
+                statusBtn.textContent = originalText;
+            });
+        }
+
 
         // Initialize chatbot when page loads
         const chatBot = new FinancialChatBot();

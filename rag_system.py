@@ -6,6 +6,7 @@ import glob
 import logging
 import pickle
 import numpy as np
+from datetime import datetime
 from typing import List, Dict, Any, Optional
 from pypdf import PdfReader
 from openai import OpenAI
@@ -73,6 +74,72 @@ class RAGSystem:
             logging.info(f"[RAG] Saved FAISS index with {self.index.ntotal} vectors")
         except Exception as e:
             logging.error(f"[RAG] Error saving FAISS index: {e}")
+
+    def _load_processing_status(self):
+        """Load document processing status"""
+        status_path = "./data/processing_status.json"
+        try:
+            if os.path.exists(status_path):
+                with open(status_path, 'r') as f:
+                    return json.load(f)
+            return {}
+        except Exception as e:
+            logging.error(f"[RAG] Error loading processing status: {e}")
+            return {}
+
+    def _save_processing_status(self, status_dict):
+        """Save document processing status"""
+        status_path = "./data/processing_status.json"
+        try:
+            os.makedirs("./data", exist_ok=True)
+            with open(status_path, 'w') as f:
+                json.dump(status_dict, f, indent=2)
+        except Exception as e:
+            logging.error(f"[RAG] Error saving processing status: {e}")
+
+    def _update_document_processing_status(self, doc_name, current_page, total_pages):
+        """Update processing status for a document"""
+        status = self._load_processing_status()
+        status[doc_name] = {
+            "current_page": current_page,
+            "total_pages": total_pages,
+            "is_complete": current_page >= total_pages,
+            "last_updated": datetime.utcnow().isoformat(),
+            "completion_percentage": round((current_page / total_pages) * 100, 1)
+        }
+        self._save_processing_status(status)
+
+    def get_processing_status(self):
+        """Get processing status of all documents"""
+        return self._load_processing_status()
+
+    def get_completed_documents(self):
+        """Get list of completely processed documents"""
+        status = self._load_processing_status()
+        completed = []
+        for doc_name, info in status.items():
+            if info.get("is_complete", False):
+                completed.append({
+                    "doc_name": doc_name,
+                    "total_pages": info["total_pages"],
+                    "completion_date": info["last_updated"]
+                })
+        return completed
+
+    def get_incomplete_documents(self):
+        """Get list of documents that need more processing"""
+        status = self._load_processing_status()
+        incomplete = []
+        for doc_name, info in status.items():
+            if not info.get("is_complete", False):
+                incomplete.append({
+                    "doc_name": doc_name,
+                    "current_page": info["current_page"],
+                    "total_pages": info["total_pages"],
+                    "next_start_page": info["current_page"] + 1,
+                    "completion_percentage": info["completion_percentage"]
+                })
+        return incomplete
 
     # ====== Embeddings y almacenamiento ======
 
@@ -206,6 +273,65 @@ class RAGSystem:
                 emb = self._get_embedding(ch)
                 if emb is not None:
                     self._save_embedding(ch, emb, metadata, content_type="pdf_page")
+
+    def ingest_pdf_file_complete(self, filepath: str, start_page: int = 1, pages_per_batch: int = 10):
+        """Ingest PDF completely with pagination to avoid timeouts"""
+        if not os.path.isfile(filepath):
+            return {"error": "File not found", "processed_pages": 0}
+        
+        reader = PdfReader(filepath)
+        doc_name = os.path.basename(filepath)
+        company = _guess_company_from_filename(doc_name)
+        total_pages = len(reader.pages)
+        
+        # Calculate pages to process in this batch
+        end_page = min(start_page + pages_per_batch - 1, total_pages)
+        processed_pages = 0
+        
+        logging.info(f"[RAG-COMPLETE] Processing pages {start_page}-{end_page} of {total_pages} from {doc_name}")
+        
+        for page_idx in range(start_page, end_page + 1):
+            try:
+                page = reader.pages[page_idx - 1]
+                text = (page.extract_text() or "").strip()
+                if not text:
+                    continue
+                
+                # Process all chunks for complete ingestion
+                chunks = self._chunk_text(text, max_chars=2000, overlap=150)
+                for i, ch in enumerate(chunks, start=1):
+                    metadata = {
+                        "doc_name": doc_name,
+                        "company": company,
+                        "page_num": page_idx,
+                        "chunk": i,
+                        "total_pages": total_pages,
+                        "source_path": os.path.abspath(filepath),
+                    }
+                    emb = self._get_embedding(ch)
+                    if emb is not None:
+                        self._save_embedding(ch, emb, metadata, content_type="pdf_page_complete")
+                
+                processed_pages += 1
+                
+            except Exception as e:
+                logging.error(f"[RAG-COMPLETE] Error processing page {page_idx} of {doc_name}: {e}")
+        
+        # Update processing status
+        self._update_document_processing_status(doc_name, end_page, total_pages)
+        
+        is_complete = end_page >= total_pages
+        next_start_page = end_page + 1 if not is_complete else None
+        
+        return {
+            "doc_name": doc_name,
+            "processed_pages": processed_pages,
+            "current_page": end_page,
+            "total_pages": total_pages,
+            "is_complete": is_complete,
+            "next_start_page": next_start_page,
+            "completion_percentage": round((end_page / total_pages) * 100, 1)
+        }
 
     def ingest_jsonl_evidence_file_limited(self, jsonl_path: str, max_records: int = 20):
         """Ingest JSONL with record limit to prevent timeouts"""
@@ -455,6 +581,116 @@ class RAGSystem:
         except Exception as e:
             logging.error(f"[RAG] Error in intelligent PDF ingestion: {e}")
             return {'error': str(e)}
+
+    def ingest_pdf_complete_with_batching(self, filepath: str, pages_per_batch: int = 10):
+        """Process a complete PDF in batches to avoid timeouts"""
+        doc_name = os.path.basename(filepath)
+        status = self._load_processing_status()
+        
+        # Check if document is already complete
+        if doc_name in status and status[doc_name].get("is_complete", False):
+            logging.info(f"[RAG-COMPLETE] Document {doc_name} already completely processed")
+            return {
+                "status": "already_complete",
+                "doc_name": doc_name,
+                "message": "Document already fully processed"
+            }
+        
+        # Determine starting page
+        start_page = 1
+        if doc_name in status:
+            start_page = status[doc_name]["current_page"] + 1
+            logging.info(f"[RAG-COMPLETE] Resuming {doc_name} from page {start_page}")
+        
+        # Process batch
+        result = self.ingest_pdf_file_complete(filepath, start_page, pages_per_batch)
+        
+        if "error" in result:
+            return result
+        
+        self._save_index()
+        
+        return {
+            "status": "success",
+            "doc_name": result["doc_name"],
+            "processed_pages": result["processed_pages"],
+            "current_page": result["current_page"],
+            "total_pages": result["total_pages"],
+            "is_complete": result["is_complete"],
+            "next_start_page": result["next_start_page"],
+            "completion_percentage": result["completion_percentage"],
+            "message": f"Processed pages {start_page}-{result['current_page']} of {result['total_pages']}"
+        }
+
+    def process_all_pdfs_completely(self, pdf_dir: str = "./data/pdfs", pages_per_batch: int = 8):
+        """Process all PDFs completely with intelligent batching"""
+        if not os.path.exists(pdf_dir):
+            return {"error": f"PDF directory not found: {pdf_dir}"}
+        
+        pdf_files = sorted(glob.glob(os.path.join(pdf_dir, "*.pdf")))
+        total_files = len(pdf_files)
+        
+        if total_files == 0:
+            return {"error": "No PDF files found"}
+        
+        # Get current status
+        status = self._load_processing_status()
+        completed_docs = self.get_completed_documents()
+        incomplete_docs = self.get_incomplete_documents()
+        
+        processing_results = []
+        files_processed = 0
+        
+        logging.info(f"[RAG-COMPLETE] Starting complete processing of {total_files} PDFs")
+        logging.info(f"[RAG-COMPLETE] Already completed: {len(completed_docs)} documents")
+        logging.info(f"[RAG-COMPLETE] Incomplete: {len(incomplete_docs)} documents")
+        
+        # Process incomplete documents first
+        for incomplete in incomplete_docs:
+            if files_processed >= 3:  # Limit batch size to prevent timeouts
+                break
+            
+            doc_path = None
+            for pdf_file in pdf_files:
+                if os.path.basename(pdf_file) == incomplete["doc_name"]:
+                    doc_path = pdf_file
+                    break
+            
+            if doc_path:
+                result = self.ingest_pdf_complete_with_batching(doc_path, pages_per_batch)
+                processing_results.append(result)
+                files_processed += 1
+        
+        # Process new documents
+        for pdf_file in pdf_files:
+            if files_processed >= 3:  # Limit batch size
+                break
+                
+            doc_name = os.path.basename(pdf_file)
+            if doc_name not in status:  # New document
+                result = self.ingest_pdf_complete_with_batching(pdf_file, pages_per_batch)
+                processing_results.append(result)
+                files_processed += 1
+        
+        # Generate summary
+        final_status = self._load_processing_status()
+        current_completed = len([doc for doc, info in final_status.items() if info.get("is_complete", False)])
+        current_incomplete = len([doc for doc, info in final_status.items() if not info.get("is_complete", False)])
+        
+        return {
+            "status": "success",
+            "batch_summary": {
+                "files_in_batch": files_processed,
+                "total_pdf_files": total_files,
+                "completed_documents": current_completed,
+                "incomplete_documents": current_incomplete,
+                "pages_per_batch": pages_per_batch
+            },
+            "processing_results": processing_results,
+            "completed_docs": self.get_completed_documents(),
+            "incomplete_docs": self.get_incomplete_documents(),
+            "total_embeddings": self.index.ntotal if self.index else 0
+        }
 
     def ingest_all_local_financebench(self, pdf_dir: str = "./data/pdfs", jsonl_dir: str = "./data/jsonl"):
         """Carga todos los PDFs y JSONL de las rutas dadas"""

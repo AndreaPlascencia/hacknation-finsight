@@ -409,26 +409,127 @@ def ingest_all_pdfs():
             'timestamp': datetime.utcnow().isoformat()
         }), 500
 
-
-@app.route('/verify-rag', methods=['GET'])
-def verify_rag():
-    """Verify RAG data ingestion with detailed statistics using FAISS"""
+@app.route('/process-complete-pdf', methods=['POST'])
+def process_complete_pdf():
+    """Process a single PDF completely with batching"""
     try:
         from rag_system import RAGSystem
-        rag = RAGSystem()
 
-        # Get statistics from FAISS
-        stats = rag.get_stats()
+        data = request.get_json() or {}
+        filename = data.get('filename', '')
+        pages_per_batch = data.get('pages_per_batch', 8)
+
+        if not filename:
+            return jsonify({
+                'status': 'error',
+                'message': 'Filename is required',
+                'timestamp': datetime.utcnow().isoformat()
+            }), 400
+
+        pdf_path = f"./data/pdfs/{filename}"
+        if not os.path.exists(pdf_path):
+            return jsonify({
+                'status': 'error',
+                'message': f'PDF file not found: {filename}',
+                'timestamp': datetime.utcnow().isoformat()
+            }), 404
+
+        rag = RAGSystem()
+        result = rag.ingest_pdf_complete_with_batching(pdf_path, pages_per_batch)
 
         return jsonify({
-            'status': 'success',
-            'message': 'RAG verification completed using FAISS',
-            'statistics': stats,
+            **result,
             'timestamp': datetime.utcnow().isoformat()
         })
 
     except Exception as e:
-        logging.error(f"Error verifying RAG data: {str(e)}")
+        logging.error(f"Error processing complete PDF: {str(e)}")
+        return jsonify({
+            'status': 'error',
+            'message': f'PDF processing failed: {str(e)}',
+            'timestamp': datetime.utcnow().isoformat()
+        }), 500
+
+@app.route('/process-all-pdfs-completely', methods=['POST'])
+def process_all_pdfs_completely():
+    """Process all PDFs completely with intelligent batching"""
+    try:
+        from rag_system import RAGSystem
+
+        data = request.get_json() or {}
+        pages_per_batch = data.get('pages_per_batch', 8)
+
+        rag = RAGSystem()
+        result = rag.process_all_pdfs_completely(pages_per_batch=pages_per_batch)
+
+        if "error" in result:
+            return jsonify({
+                **result,
+                'timestamp': datetime.utcnow().isoformat()
+            }), 404
+
+        return jsonify({
+            **result,
+            'timestamp': datetime.utcnow().isoformat()
+        })
+
+    except Exception as e:
+        logging.error(f"Error processing all PDFs completely: {str(e)}")
+        return jsonify({
+            'status': 'error',
+            'message': f'Complete PDF processing failed: {str(e)}',
+            'timestamp': datetime.utcnow().isoformat()
+        }), 500
+
+@app.route('/get-processing-status', methods=['GET'])
+def get_processing_status():
+    """Get processing status of all documents"""
+    try:
+        from rag_system import RAGSystem
+
+        rag = RAGSystem()
+        status = rag.get_processing_status()
+        completed = rag.get_completed_documents()
+        incomplete = rag.get_incomplete_documents()
+
+        return jsonify({
+            'status': 'success',
+            'processing_status': status,
+            'completed_documents': completed,
+            'incomplete_documents': incomplete,
+            'summary': {
+                'total_documents': len(status),
+                'completed_count': len(completed),
+                'incomplete_count': len(incomplete)
+            },
+            'timestamp': datetime.utcnow().isoformat()
+        })
+
+    except Exception as e:
+        logging.error(f"Error getting processing status: {str(e)}")
+        return jsonify({
+            'status': 'error',
+            'message': f'Failed to get processing status: {str(e)}',
+            'timestamp': datetime.utcnow().isoformat()
+        }), 500
+
+@app.route('/verify-rag', methods=['GET'])
+def verify_rag():
+    """Verify RAG system status and get statistics"""
+    try:
+        from rag_system import RAGSystem
+        rag = RAGSystem()
+
+        stats = rag.get_stats()
+
+        return jsonify({
+            'status': 'success',
+            'rag_stats': stats,
+            'timestamp': datetime.utcnow().isoformat()
+        })
+
+    except Exception as e:
+        logging.error(f"Error verifying RAG: {str(e)}")
         return jsonify({
             'status': 'error',
             'message': f'RAG verification failed: {str(e)}',

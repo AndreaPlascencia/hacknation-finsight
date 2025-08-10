@@ -597,6 +597,88 @@ function checkPreloadStatus() {
             });
         }
 
+        function processCompletePDFs() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = '<div class="loading">🔄 Processing documents completely (with batching)...</div>';
+
+            fetch('/process-all-pdfs-completely', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    pages_per_batch: 8
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    const summary = data.batch_summary;
+                    let message = `✅ Batch completed! Processed ${summary.files_in_batch} files. `;
+                    message += `Total: ${summary.completed_documents} complete, ${summary.incomplete_documents} incomplete.`;
+                    statusDiv.innerHTML = `<div class="success">${message}</div>`;
+                    
+                    // Show detailed results
+                    if (data.processing_results && data.processing_results.length > 0) {
+                        let details = '<div class="processing-details"><h4>Processing Details:</h4><ul>';
+                        data.processing_results.forEach(result => {
+                            details += `<li>${result.doc_name}: ${result.completion_percentage}% complete (${result.current_page}/${result.total_pages} pages)</li>`;
+                        });
+                        details += '</ul></div>';
+                        statusDiv.innerHTML += details;
+                    }
+                } else {
+                    statusDiv.innerHTML = `<div class="error">❌ ${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusDiv.innerHTML = '<div class="error">❌ Failed to process complete PDFs</div>';
+            });
+        }
+
+        function getProcessingStatus() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = '<div class="loading">📊 Getting processing status...</div>';
+
+            fetch('/get-processing-status')
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    const summary = data.summary;
+                    let statusHtml = `<div class="success">📊 Processing Status</div>`;
+                    statusHtml += `<div class="status-summary">`;
+                    statusHtml += `<p><strong>Total Documents:</strong> ${summary.total_documents}</p>`;
+                    statusHtml += `<p><strong>✅ Completed:</strong> ${summary.completed_count}</p>`;
+                    statusHtml += `<p><strong>⏳ Incomplete:</strong> ${summary.incomplete_count}</p>`;
+                    statusHtml += `</div>`;
+                    
+                    if (data.incomplete_documents.length > 0) {
+                        statusHtml += `<div class="incomplete-docs"><h4>Incomplete Documents:</h4><ul>`;
+                        data.incomplete_documents.forEach(doc => {
+                            statusHtml += `<li>${doc.doc_name}: ${doc.completion_percentage}% (${doc.current_page}/${doc.total_pages} pages)</li>`;
+                        });
+                        statusHtml += `</ul></div>`;
+                    }
+                    
+                    if (data.completed_documents.length > 0) {
+                        statusHtml += `<div class="completed-docs"><h4>✅ Completed Documents (${data.completed_documents.length}):</h4>`;
+                        statusHtml += `<details><summary>Show completed documents</summary><ul>`;
+                        data.completed_documents.forEach(doc => {
+                            statusHtml += `<li>${doc.doc_name} (${doc.total_pages} pages)</li>`;
+                        });
+                        statusHtml += `</ul></details></div>`;
+                    }
+                    
+                    statusDiv.innerHTML = statusHtml;
+                } else {
+                    statusDiv.innerHTML = `<div class="error">❌ ${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusDiv.innerHTML = '<div class="error">❌ Failed to get processing status</div>';
+            });
+        }
+
 // Add event listener for the ingest button
 document.addEventListener('DOMContentLoaded', (event) => {
     const ingestButton = document.getElementById('ingestBtn');

@@ -279,3 +279,71 @@ body {
 .clear-btn:hover {
     background-color: #c82333;
 }
+
+/* Styles for processing status and details */
+.danger {
+            background-color: #e74c3c !important;
+        }
+
+        .danger:hover {
+            background-color: #c0392b !important;
+        }
+
+        .processing-details {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+
+        .processing-details h4 {
+            margin: 0 0 10px 0;
+            color: #007bff;
+        }
+
+        .processing-details ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .status-summary {
+            background-color: #e8f5e8;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .incomplete-docs, .completed-docs {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .incomplete-docs {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+
+        .completed-docs {
+            background-color: #d1edff;
+            border-left: 4px solid #28a745;
+        }
+
+        .incomplete-docs h4, .completed-docs h4 {
+            margin: 0 0 10px 0;
+        }
+
+        details {
+            margin-top: 10px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            padding: 5px;
+        }
+
+        summary:hover {
+            background-color: rgba(0,0,0,0.05);
+        }
