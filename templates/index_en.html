@@ -8,6 +8,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
         .action-group {
             margin-bottom: 20px;
@@ -76,7 +77,7 @@
                             <button class="btn btn-outline-warning btn-sm" id="clearBtn" onclick="clearRAG()">
                                 <i class="fas fa-trash me-2"></i>Clear RAG
                             </button>
-                            
+
                             <div class="action-group mt-3">
                                 <h6><i class="fas fa-info-circle me-2"></i>Sistema RAG Automático</h6>
                                 <p class="text-muted small mb-3">Los PDFs se procesan automáticamente cuando haces preguntas. Los documentos relevantes se incorporan en tiempo real basándose en tus consultas.</p>
@@ -268,7 +269,7 @@
                         <div class="d-flex justify-content-end">
                             <div class="card bg-primary text-white" style="max-width: 80%;">
                                 <div class="card-body p-3">
-                                    <p class="mb-0">${this.escapeHtml(message)}</p>
+                                    <div class="mb-0">${marked.parse(message)}</div>
                                     <small class="opacity-75">${new Date().toLocaleTimeString()}</small>
                                 </div>
                             </div>
@@ -317,7 +318,7 @@
             }
 
             formatBotMessage(message, data) {
-                let formattedMessage = this.escapeHtml(message);
+                let formattedMessage = marked.parse(message);
 
                 if (data) {
                     // Add KPI information
