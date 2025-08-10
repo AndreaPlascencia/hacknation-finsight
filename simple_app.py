@@ -63,20 +63,18 @@ with app.app_context():
                     total_pdfs = len(pdf_files)
                     logging.info(f"[STARTUP] Starting comprehensive ingestion of {total_pdfs} PDFs...")
 
-                    # Process PDFs one by one completely to ensure full ingestion
-                    for i, pdf_file in enumerate(pdf_files, 1):
-                        try:
-                            logging.info(f"[STARTUP] Processing PDF {i}/{total_pdfs}: {os.path.basename(pdf_file)}")
-                            result = rag.ingest_pdf_file_completely_iterative(pdf_file, pages_per_batch=8)
-                            
-                            if "error" in result:
-                                logging.error(f"[STARTUP] ✗ Failed: {os.path.basename(pdf_file)} - {result['error']}")
-                            else:
-                                status_msg = "already complete" if result.get("message", "").startswith("Document already") else "newly completed"
-                                logging.info(f"[STARTUP] ✅ {status_msg}: {result['doc_name']} ({result['total_pages']} pages)")
-                                
-                        except Exception as e:
-                            logging.error(f"[STARTUP] ✗ Failed: {os.path.basename(pdf_file)} - {e}")
+                    # Process all PDFs in batches to avoid memory issues
+                    batch_size = 10
+                    for i in range(0, len(pdf_files), batch_size):
+                        batch = pdf_files[i:i+batch_size]
+                        logging.info(f"[STARTUP] Processing batch {i//batch_size + 1}/{(total_pdfs + batch_size - 1)//batch_size}")
+
+                        for pdf_file in batch:
+                            try:
+                                rag.ingest_pdf_file_limited(pdf_file, max_pages=5)
+                                logging.info(f"[STARTUP] ✓ Processed: {os.path.basename(pdf_file)}")
+                            except Exception as e:
+                                logging.error(f"[STARTUP] ✗ Failed: {os.path.basename(pdf_file)} - {e}")
                 else:
                     logging.warning(f"[STARTUP] PDF directory not found: {pdf_dir}")
 
@@ -346,22 +344,15 @@ def ingest_all_pdfs():
         processed_files = []
         failed_files = []
 
-        # Process PDFs completely, one by one
+        # Process in smaller batches to avoid timeouts
         for i, pdf_file in enumerate(pdf_files[:batch_size], 1):
             try:
                 filename = os.path.basename(pdf_file)
-                logging.info(f"[INGEST-ALL] Processing complete document {i}/{min(batch_size, total_pdfs)}: {filename}")
+                logging.info(f"[INGEST-ALL] Processing {i}/{min(batch_size, total_pdfs)}: {filename}")
 
-                # Use complete iterative processing
-                result = rag.ingest_pdf_file_completely_iterative(pdf_file, pages_per_batch=8)
-                
-                if "error" in result:
-                    logging.error(f"[INGEST-ALL] Failed to process {filename}: {result['error']}")
-                    failed_files.append(filename)
-                else:
-                    processed_files.append(filename)
-                    status_msg = "already complete" if result.get("message", "").startswith("Document already") else "newly completed"
-                    logging.info(f"[INGEST-ALL] ✅ {status_msg}: {result['doc_name']} ({result['total_pages']} pages)")
+                # Use limited processing to avoid timeouts
+                rag.ingest_pdf_file_limited(pdf_file, max_pages=max_pages_per_pdf)
+                processed_files.append(filename)
 
             except Exception as e:
                 logging.error(f"[INGEST-ALL] Failed to process {pdf_file}: {e}")

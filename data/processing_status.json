@@ -1,0 +1,583 @@
+{
+  "3M_2019_10K.pdf": {
+    "current_page": 186,
+    "total_pages": 186,
+    "is_complete": true,
+    "last_updated": "2025-08-10T07:42:09.765927",
+    "completion_percentage": 100.0
+  },
+  "3M_2015_10K.pdf": {
+    "current_page": 158,
+    "total_pages": 158,
+    "is_complete": true,
+    "last_updated": "2025-08-10T07:44:27.110976",
+    "completion_percentage": 100.0
+  },
+  "3M_2016_10K.pdf": {
+    "current_page": 233,
+    "total_pages": 233,
+    "is_complete": true,
+    "last_updated": "2025-08-10T07:46:57.417632",
+    "completion_percentage": 100.0
+  },
+  "3M_2017_10K.pdf": {
+    "current_page": 176,
+    "total_pages": 176,
+    "is_complete": true,
+    "last_updated": "2025-08-10T07:49:19.244493",
+    "completion_percentage": 100.0
+  },
+  "3M_2018_10K.pdf": {
+    "current_page": 160,
+    "total_pages": 160,
+    "is_complete": true,
+    "last_updated": "2025-08-10T07:51:25.840014",
+    "completion_percentage": 100.0
+  },
+  "3M_2020_10K.pdf": {
+    "current_page": 165,
+    "total_pages": 165,
+    "is_complete": true,
+    "last_updated": "2025-08-10T07:53:44.111925",
+    "completion_percentage": 100.0
+  },
+  "3M_2021_10K.pdf": {
+    "current_page": 161,
+    "total_pages": 161,
+    "is_complete": true,
+    "last_updated": "2025-08-10T07:55:42.351126",
+    "completion_percentage": 100.0
+  },
+  "3M_2022_10K.pdf": {
+    "current_page": 252,
+    "total_pages": 252,
+    "is_complete": true,
+    "last_updated": "2025-08-10T07:58:44.118434",
+    "completion_percentage": 100.0
+  },
+  "3M_2023Q2_10Q.pdf": {
+    "current_page": 92,
+    "total_pages": 92,
+    "is_complete": true,
+    "last_updated": "2025-08-10T07:59:48.705637",
+    "completion_percentage": 100.0
+  },
+  "ACTIVISIONBLIZZARD_2015_10K.pdf": {
+    "current_page": 182,
+    "total_pages": 182,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:01:30.313044",
+    "completion_percentage": 100.0
+  },
+  "ACTIVISIONBLIZZARD_2016_10K.pdf": {
+    "current_page": 250,
+    "total_pages": 250,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:04:08.902262",
+    "completion_percentage": 100.0
+  },
+  "ACTIVISIONBLIZZARD_2017_10K.pdf": {
+    "current_page": 163,
+    "total_pages": 163,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:05:24.660930",
+    "completion_percentage": 100.0
+  },
+  "ACTIVISIONBLIZZARD_2018_10K.pdf": {
+    "current_page": 305,
+    "total_pages": 305,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:08:33.178352",
+    "completion_percentage": 100.0
+  },
+  "ACTIVISIONBLIZZARD_2019_10K.pdf": {
+    "current_page": 198,
+    "total_pages": 198,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:11:19.060411",
+    "completion_percentage": 100.0
+  },
+  "ACTIVISIONBLIZZARD_2020_10K.pdf": {
+    "current_page": 154,
+    "total_pages": 154,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:13:00.990564",
+    "completion_percentage": 100.0
+  },
+  "ACTIVISIONBLIZZARD_2021_10K.pdf": {
+    "current_page": 346,
+    "total_pages": 346,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:17:03.191732",
+    "completion_percentage": 100.0
+  },
+  "ACTIVISIONBLIZZARD_2022_10K.pdf": {
+    "current_page": 312,
+    "total_pages": 312,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:20:13.322693",
+    "completion_percentage": 100.0
+  },
+  "ACTIVSIONBLIZZARD_2023Q2_10Q.pdf": {
+    "current_page": 75,
+    "total_pages": 75,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:21:02.763931",
+    "completion_percentage": 100.0
+  },
+  "ADOBE_2015_10K.pdf": {
+    "current_page": 116,
+    "total_pages": 116,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:22:35.481760",
+    "completion_percentage": 100.0
+  },
+  "ADOBE_2016_10K.pdf": {
+    "current_page": 112,
+    "total_pages": 112,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:23:56.426147",
+    "completion_percentage": 100.0
+  },
+  "ADOBE_2017_10K.pdf": {
+    "current_page": 107,
+    "total_pages": 107,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:25:10.221273",
+    "completion_percentage": 100.0
+  },
+  "ADOBE_2018_10K.pdf": {
+    "current_page": 112,
+    "total_pages": 112,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:26:25.070020",
+    "completion_percentage": 100.0
+  },
+  "ADOBE_2019_10K.pdf": {
+    "current_page": 113,
+    "total_pages": 113,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:27:39.213463",
+    "completion_percentage": 100.0
+  },
+  "AES_2019_10K.pdf": {
+    "current_page": 199,
+    "total_pages": 199,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:30:09.400623",
+    "completion_percentage": 100.0
+  },
+  "AES_2015_10K.pdf": {
+    "current_page": 286,
+    "total_pages": 286,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:33:29.162226",
+    "completion_percentage": 100.0
+  },
+  "AES_2016_10K.pdf": {
+    "current_page": 390,
+    "total_pages": 390,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:38:20.020532",
+    "completion_percentage": 100.0
+  },
+  "AES_2017_10K.pdf": {
+    "current_page": 184,
+    "total_pages": 184,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:40:59.118676",
+    "completion_percentage": 100.0
+  },
+  "AES_2018_10K.pdf": {
+    "current_page": 182,
+    "total_pages": 182,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:43:16.876378",
+    "completion_percentage": 100.0
+  },
+  "AES_2020_10K.pdf": {
+    "current_page": 203,
+    "total_pages": 203,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:46:16.550601",
+    "completion_percentage": 100.0
+  },
+  "AES_2021_10K.pdf": {
+    "current_page": 267,
+    "total_pages": 267,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:49:28.770276",
+    "completion_percentage": 100.0
+  },
+  "AES_2022_10K.pdf": {
+    "current_page": 257,
+    "total_pages": 257,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:53:36.793696",
+    "completion_percentage": 100.0
+  },
+  "AMAZON_2015_10K.pdf": {
+    "current_page": 85,
+    "total_pages": 85,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:54:49.610608",
+    "completion_percentage": 100.0
+  },
+  "AMAZON_2016_10K.pdf": {
+    "current_page": 85,
+    "total_pages": 85,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:56:05.756029",
+    "completion_percentage": 100.0
+  },
+  "AMAZON_2017_10K.pdf": {
+    "current_page": 85,
+    "total_pages": 85,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:57:12.126733",
+    "completion_percentage": 100.0
+  },
+  "AMAZON_2018_10K.pdf": {
+    "current_page": 89,
+    "total_pages": 89,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:58:21.713853",
+    "completion_percentage": 100.0
+  },
+  "AMAZON_2019_10K.pdf": {
+    "current_page": 83,
+    "total_pages": 83,
+    "is_complete": true,
+    "last_updated": "2025-08-10T08:59:23.145019",
+    "completion_percentage": 100.0
+  },
+  "AMAZON_2020_10K.pdf": {
+    "current_page": 80,
+    "total_pages": 80,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:00:31.185565",
+    "completion_percentage": 100.0
+  },
+  "AMAZON_2021_10K.pdf": {
+    "current_page": 194,
+    "total_pages": 194,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:03:11.987750",
+    "completion_percentage": 100.0
+  },
+  "AMAZON_2022_10K.pdf": {
+    "current_page": 81,
+    "total_pages": 81,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:04:27.758413",
+    "completion_percentage": 100.0
+  },
+  "AMCOR_2019_10K.pdf": {
+    "current_page": 115,
+    "total_pages": 115,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:06:03.188502",
+    "completion_percentage": 100.0
+  },
+  "AMCOR_2020_10K.pdf": {
+    "current_page": 195,
+    "total_pages": 195,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:08:37.921861",
+    "completion_percentage": 100.0
+  },
+  "AMCOR_2021_10K.pdf": {
+    "current_page": 156,
+    "total_pages": 156,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:11:22.006381",
+    "completion_percentage": 100.0
+  },
+  "AMCOR_2022_8K_2022-04-26.pdf": {
+    "current_page": 248,
+    "total_pages": 248,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:15:46.854884",
+    "completion_percentage": 100.0
+  },
+  "AMCOR_2022_8K_2022-07-01.pdf": {
+    "current_page": 9,
+    "total_pages": 9,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:15:57.442508",
+    "completion_percentage": 100.0
+  },
+  "AMCOR_2022_8K_dated-2022-04-26.pdf": {
+    "current_page": 248,
+    "total_pages": 248,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:20:18.289657",
+    "completion_percentage": 100.0
+  },
+  "AMCOR_2022_8K_dated-2022-07-01.pdf": {
+    "current_page": 9,
+    "total_pages": 9,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:20:30.774943",
+    "completion_percentage": 100.0
+  },
+  "AMCOR_2022_10K.pdf": {
+    "current_page": 144,
+    "total_pages": 144,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:22:39.307878",
+    "completion_percentage": 100.0
+  },
+  "AMCOR_2023_10K.pdf": {
+    "current_page": 156,
+    "total_pages": 156,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:25:00.311066",
+    "completion_percentage": 100.0
+  },
+  "AMCOR_2023Q2_10Q.pdf": {
+    "current_page": 57,
+    "total_pages": 57,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:25:49.489569",
+    "completion_percentage": 100.0
+  },
+  "AMCOR_2023Q4_EARNINGS.pdf": {
+    "current_page": 14,
+    "total_pages": 14,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:26:04.789903",
+    "completion_percentage": 100.0
+  },
+  "AMD_2015_10K.pdf": {
+    "current_page": 215,
+    "total_pages": 215,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:29:20.850149",
+    "completion_percentage": 100.0
+  },
+  "AMERICANWATERWORKS_2023Q2_10Q.pdf": {
+    "current_page": 82,
+    "total_pages": 82,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:30:36.784677",
+    "completion_percentage": 100.0
+  },
+  "AMD_2016_10K.pdf": {
+    "current_page": 225,
+    "total_pages": 225,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:34:16.834710",
+    "completion_percentage": 100.0
+  },
+  "AMD_2017_10K.pdf": {
+    "current_page": 231,
+    "total_pages": 231,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:38:34.839549",
+    "completion_percentage": 100.0
+  },
+  "AMD_2018_10K.pdf": {
+    "current_page": 150,
+    "total_pages": 150,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:41:04.923302",
+    "completion_percentage": 100.0
+  },
+  "AMD_2019_10K.pdf": {
+    "current_page": 109,
+    "total_pages": 109,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:42:57.439314",
+    "completion_percentage": 100.0
+  },
+  "AMD_2020_10K.pdf": {
+    "current_page": 140,
+    "total_pages": 140,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:45:14.073386",
+    "completion_percentage": 100.0
+  },
+  "AMD_2021_10K.pdf": {
+    "current_page": 118,
+    "total_pages": 118,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:47:02.144971",
+    "completion_percentage": 100.0
+  },
+  "AMD_2022_10K.pdf": {
+    "current_page": 121,
+    "total_pages": 121,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:49:03.901378",
+    "completion_percentage": 100.0
+  },
+  "AMD_2022_annualreport.pdf": {
+    "current_page": 122,
+    "total_pages": 122,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:51:01.068751",
+    "completion_percentage": 100.0
+  },
+  "AMERICANEXPRESS_2022_10K.pdf": {
+    "current_page": 260,
+    "total_pages": 260,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:55:21.613675",
+    "completion_percentage": 100.0
+  },
+  "AMERICANWATERWORKS_2015_10K.pdf": {
+    "current_page": 242,
+    "total_pages": 242,
+    "is_complete": true,
+    "last_updated": "2025-08-10T09:59:00.160226",
+    "completion_percentage": 100.0
+  },
+  "AMERICANWATERWORKS_2016_10K.pdf": {
+    "current_page": 136,
+    "total_pages": 136,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:01:23.395921",
+    "completion_percentage": 100.0
+  },
+  "AMERICANWATERWORKS_2017_10K.pdf": {
+    "current_page": 154,
+    "total_pages": 154,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:04:23.227974",
+    "completion_percentage": 100.0
+  },
+  "AMERICANWATERWORKS_2018_10K.pdf": {
+    "current_page": 221,
+    "total_pages": 221,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:08:38.424407",
+    "completion_percentage": 100.0
+  },
+  "AMERICANWATERWORKS_2019_10K.pdf": {
+    "current_page": 326,
+    "total_pages": 326,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:14:42.406184",
+    "completion_percentage": 100.0
+  },
+  "AMERICANWATERWORKS_2020_10K.pdf": {
+    "current_page": 152,
+    "total_pages": 152,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:17:38.602742",
+    "completion_percentage": 100.0
+  },
+  "AMERICANWATERWORKS_2021_10K.pdf": {
+    "current_page": 181,
+    "total_pages": 181,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:21:22.955215",
+    "completion_percentage": 100.0
+  },
+  "AMERICANWATERWORKS_2022_10K.pdf": {
+    "current_page": 306,
+    "total_pages": 306,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:28:29.783425",
+    "completion_percentage": 100.0
+  },
+  "APPLE_2020_10K.pdf": {
+    "current_page": 105,
+    "total_pages": 105,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:31:01.742326",
+    "completion_percentage": 100.0
+  },
+  "APPLE_2015_10K.pdf": {
+    "current_page": 84,
+    "total_pages": 84,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:33:24.214846",
+    "completion_percentage": 100.0
+  },
+  "APPLE_2016_10K.pdf": {
+    "current_page": 104,
+    "total_pages": 104,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:35:40.799718",
+    "completion_percentage": 100.0
+  },
+  "APPLE_2017_10K.pdf": {
+    "current_page": 123,
+    "total_pages": 123,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:38:34.012956",
+    "completion_percentage": 100.0
+  },
+  "APPLE_2018_10K.pdf": {
+    "current_page": 96,
+    "total_pages": 96,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:41:05.516536",
+    "completion_percentage": 100.0
+  },
+  "APPLE_2019_10K.pdf": {
+    "current_page": 101,
+    "total_pages": 101,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:43:13.795912",
+    "completion_percentage": 100.0
+  },
+  "APPLE_2021_10K.pdf": {
+    "current_page": 82,
+    "total_pages": 82,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:45:09.985307",
+    "completion_percentage": 100.0
+  },
+  "APPLE_2022_10K.pdf": {
+    "current_page": 80,
+    "total_pages": 80,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:48:06.761276",
+    "completion_percentage": 100.0
+  },
+  "APPLE_2023Q3_10Q.pdf": {
+    "current_page": 29,
+    "total_pages": 29,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:48:44.507412",
+    "completion_percentage": 100.0
+  },
+  "BESTBUY_2020_10K.pdf": {
+    "current_page": 71,
+    "total_pages": 71,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:50:44.021015",
+    "completion_percentage": 100.0
+  },
+  "BESTBUY_2015_10K.pdf": {
+    "current_page": 147,
+    "total_pages": 147,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:54:15.028618",
+    "completion_percentage": 100.0
+  },
+  "BESTBUY_2016_10K.pdf": {
+    "current_page": 113,
+    "total_pages": 113,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:56:51.139103",
+    "completion_percentage": 100.0
+  },
+  "BESTBUY_2017_10K.pdf": {
+    "current_page": 109,
+    "total_pages": 109,
+    "is_complete": true,
+    "last_updated": "2025-08-10T10:59:29.745703",
+    "completion_percentage": 100.0
+  },
+  "BESTBUY_2018_10K.pdf": {
+    "current_page": 88,
+    "total_pages": 109,
+    "is_complete": false,
+    "last_updated": "2025-08-10T11:02:09.196996",
+    "completion_percentage": 80.7
+  }
+}
