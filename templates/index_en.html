@@ -42,6 +42,16 @@
                                     data-message="Compare Amazon and Google's earnings per share">
                                 <i class="fas fa-balance-scale me-2"></i>EPS Comparison
                             </button>
+                            
+                            <hr class="my-3">
+                            <h6 class="text-muted mb-2 small">RAG Management</h6>
+                            
+                            <button class="btn btn-outline-info btn-sm" id="verifyBtn" onclick="verifyRAG()">
+                                <i class="fas fa-search me-2"></i>Verify RAG
+                            </button>
+                            <button class="btn btn-outline-warning btn-sm" id="clearBtn" onclick="clearRAG()">
+                                <i class="fas fa-trash me-2"></i>Clear RAG
+                            </button>
                         </div>
                     </div>
 
@@ -164,11 +174,6 @@
                 // Clear chat button
                 document.getElementById('clear-chat').addEventListener('click', () => {
                     this.clearChat();
-                });
-
-                // Clear RAG data button
-                document.getElementById('clearBtn').addEventListener('click', () => {
-                    this.clearRAGData();
                 });
 
                 // Enter key handling
@@ -522,6 +527,100 @@
                 div.textContent = text;
                 return div.innerHTML;
             }
+        }
+
+        // RAG Management Functions
+        function verifyRAG() {
+            const verifyBtn = document.getElementById('verifyBtn');
+            const originalText = verifyBtn.textContent;
+
+            // Disable button and show loading state
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = 'Verifying...';
+
+            fetch('/verify-rag', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    const stats = data.statistics;
+                    let message = `✅ RAG Verification Results:\n\n`;
+                    message += `📊 Total Embeddings: ${stats.total_embeddings}\n`;
+                    message += `📁 PDF Documents: ${stats.total_pdf_documents}\n`;
+                    message += `📄 JSONL Evidence: ${stats.jsonl_evidence_count}\n`;
+                    message += `🧠 Financial Knowledge: ${stats.financial_knowledge_count}\n\n`;
+                    
+                    message += `📈 Content Types:\n`;
+                    for (const [type, count] of Object.entries(stats.content_types)) {
+                        message += `  • ${type}: ${count}\n`;
+                    }
+                    
+                    message += `\n🏢 Companies Found:\n`;
+                    const topCompanies = Object.entries(stats.companies)
+                        .sort(([,a], [,b]) => b - a)
+                        .slice(0, 10);
+                    for (const [company, count] of topCompanies) {
+                        message += `  • ${company}: ${count} chunks\n`;
+                    }
+
+                    chatBot.addMessage(message, 'bot');
+                } else {
+                    chatBot.addMessage(`❌ RAG verification failed: ${data.message}`, 'bot');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                chatBot.addMessage('❌ Error during RAG verification', 'bot');
+            })
+            .finally(() => {
+                // Re-enable button
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = originalText;
+            });
+        }
+
+        function clearRAG() {
+            // Confirm action
+            if (!confirm('Are you sure you want to clear all RAG data? This action cannot be undone.')) {
+                return;
+            }
+
+            const clearBtn = document.getElementById('clearBtn');
+            const originalText = clearBtn.textContent;
+
+            // Disable button and show loading state
+            clearBtn.disabled = true;
+            clearBtn.textContent = 'Clearing...';
+
+            chatBot.addMessage('🗑️ Clearing all RAG data...', 'bot');
+
+            fetch('/clear-rag', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    chatBot.addMessage(`✅ Successfully cleared ${data.embeddings_cleared} embeddings from RAG system. The system will auto-ingest data on next restart.`, 'bot');
+                } else {
+                    chatBot.addMessage(`❌ Failed to clear RAG data: ${data.message}`, 'bot');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                chatBot.addMessage('❌ Error during RAG data clearing', 'bot');
+            })
+            .finally(() => {
+                // Re-enable button
+                clearBtn.disabled = false;
+                clearBtn.textContent = originalText;
+            });
         }
 
         // Initialize chatbot when page loads
