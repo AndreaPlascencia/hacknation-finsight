@@ -1,4 +1,3 @@
-
 import os
 import re
 import json
@@ -27,12 +26,12 @@ class RAGSystem:
         self.embedding_model = "text-embedding-3-small"
         self.chunk_size = 500  # en palabras
         self.overlap = 50
-        
+
         # FAISS configuration
         self.embedding_dim = 1536  # text-embedding-3-small dimension
         self.faiss_index_path = "./data/faiss_index.pkl"
         self.metadata_path = "./data/faiss_metadata.json"
-        
+
         # Initialize FAISS index
         self.index = None
         self.metadata = []
@@ -53,10 +52,10 @@ class RAGSystem:
                 self.index = faiss.IndexFlatIP(self.embedding_dim)  # Inner product for cosine similarity
                 self.metadata = []
                 logging.info("[RAG] Created new FAISS index")
-                
+
                 # Create data directory if it doesn't exist
                 os.makedirs("./data", exist_ok=True)
-                
+
         except Exception as e:
             logging.error(f"[RAG] Error loading FAISS index: {e}")
             # Fallback to new index
@@ -163,7 +162,7 @@ class RAGSystem:
         try:
             # Add to FAISS index
             self.index.add(embedding.reshape(1, -1))
-            
+
             # Save metadata
             chunk_metadata = {
                 'content': text,
@@ -172,7 +171,7 @@ class RAGSystem:
                 'id': len(self.metadata)
             }
             self.metadata.append(chunk_metadata)
-            
+
         except Exception as e:
             logging.error(f"[RAG] Error saving embedding to FAISS: {e}")
 
@@ -249,17 +248,18 @@ class RAGSystem:
         reader = PdfReader(filepath)
         doc_name = os.path.basename(filepath)
         company = _guess_company_from_filename(doc_name)
-        
-        # Limit pages processed
-        total_pages = min(len(reader.pages), max_pages)
-        logging.info(f"[RAG] Processing {total_pages} pages from {doc_name}")
 
-        for page_idx in range(1, total_pages + 1):
+        # Limit pages processed
+        total_pages = len(reader.pages)
+        pages_to_process = min(total_pages, max_pages)
+        logging.info(f"[RAG] Processing {pages_to_process} pages from {doc_name}")
+
+        for page_idx in range(1, pages_to_process + 1):
             page = reader.pages[page_idx - 1]
             text = (page.extract_text() or "").strip()
             if not text:
                 continue
-            
+
             # Smaller chunks for faster processing
             chunks = self._chunk_text(text, max_chars=2000, overlap=150)
             for i, ch in enumerate(chunks[:3], start=1):  # Limit chunks per page
@@ -274,29 +274,36 @@ class RAGSystem:
                 if emb is not None:
                     self._save_embedding(ch, emb, metadata, content_type="pdf_page")
 
+        return {
+            "doc_name": doc_name,
+            "current_page": pages_to_process,
+            "total_pages": total_pages,
+            "completion_percentage": round((pages_to_process / total_pages) * 100, 1) if total_pages > 0 else 0
+        }
+
     def ingest_pdf_file_complete(self, filepath: str, start_page: int = 1, pages_per_batch: int = 10):
         """Ingest PDF completely with pagination to avoid timeouts"""
         if not os.path.isfile(filepath):
             return {"error": "File not found", "processed_pages": 0}
-        
+
         reader = PdfReader(filepath)
         doc_name = os.path.basename(filepath)
         company = _guess_company_from_filename(doc_name)
         total_pages = len(reader.pages)
-        
+
         # Calculate pages to process in this batch
         end_page = min(start_page + pages_per_batch - 1, total_pages)
-        processed_pages = 0
-        
+        processed_pages_in_batch = 0
+
         logging.info(f"[RAG-COMPLETE] Processing pages {start_page}-{end_page} of {total_pages} from {doc_name}")
-        
+
         for page_idx in range(start_page, end_page + 1):
             try:
                 page = reader.pages[page_idx - 1]
                 text = (page.extract_text() or "").strip()
                 if not text:
                     continue
-                
+
                 # Process all chunks for complete ingestion
                 chunks = self._chunk_text(text, max_chars=2000, overlap=150)
                 for i, ch in enumerate(chunks, start=1):
@@ -311,39 +318,39 @@ class RAGSystem:
                     emb = self._get_embedding(ch)
                     if emb is not None:
                         self._save_embedding(ch, emb, metadata, content_type="pdf_page_complete")
-                
-                processed_pages += 1
-                
+
+                processed_pages_in_batch += 1
+
             except Exception as e:
                 logging.error(f"[RAG-COMPLETE] Error processing page {page_idx} of {doc_name}: {e}")
-        
+
         # Update processing status
         self._update_document_processing_status(doc_name, end_page, total_pages)
-        
+
         is_complete = end_page >= total_pages
         next_start_page = end_page + 1 if not is_complete else None
-        
+
         return {
             "doc_name": doc_name,
-            "processed_pages": processed_pages,
+            "processed_pages": processed_pages_in_batch,
             "current_page": end_page,
             "total_pages": total_pages,
             "is_complete": is_complete,
             "next_start_page": next_start_page,
-            "completion_percentage": round((end_page / total_pages) * 100, 1)
+            "completion_percentage": round((end_page / total_pages) * 100, 1) if total_pages > 0 else 0
         }
 
     def ingest_jsonl_evidence_file_limited(self, jsonl_path: str, max_records: int = 20):
         """Ingest JSONL with record limit to prevent timeouts"""
         if not os.path.isfile(jsonl_path):
             return
-        
+
         record_count = 0
         with open(jsonl_path, "r", encoding="utf-8") as fh:
             for line in fh:
                 if record_count >= max_records:
                     break
-                    
+
                 line = line.strip()
                 if not line:
                     continue
@@ -352,7 +359,7 @@ class RAGSystem:
                     record_count += 1
                 except Exception:
                     continue
-                    
+
                 evidence = (
                     rec.get("evidence_text_full_page")
                     or rec.get("evidence_text")
@@ -360,7 +367,7 @@ class RAGSystem:
                 ).strip()
                 if not evidence:
                     continue
-                    
+
                 meta = {
                     "doc_name": rec.get("document_name") or rec.get("doc_name"),
                     "company": rec.get("company_symbol") or rec.get("company"),
@@ -369,7 +376,7 @@ class RAGSystem:
                     "source_url": rec.get("document_url"),
                     "q_id": rec.get("id") or rec.get("question_id"),
                 }
-                
+
                 # Smaller chunks for faster processing
                 chunks = self._chunk_text(evidence, max_chars=2000, overlap=150)
                 for i, ch in enumerate(chunks[:2], start=1):  # Limit chunks per record
@@ -378,7 +385,7 @@ class RAGSystem:
                     emb = self._get_embedding(ch)
                     if emb is not None:
                         self._save_embedding(ch, emb, meta_i, content_type="jsonl_evidence")
-        
+
         logging.info(f"[RAG] Processed {record_count} records from {os.path.basename(jsonl_path)}")
         self._save_index()
 
@@ -427,13 +434,13 @@ class RAGSystem:
         try:
             import os
             import glob
-            
+
             # Get all PDF files
             all_pdfs = glob.glob(os.path.join(pdf_dir, "*.pdf"))
-            
+
             # Extract company symbols and keywords from query
             query_lower = query.lower()
-            
+
             # Common company mappings
             company_mappings = {
                 'apple': ['APPLE'], 'aapl': ['APPLE'],
@@ -452,17 +459,17 @@ class RAGSystem:
                 'amcor': ['AMCOR'],
                 'block': ['BLOCK'], 'sq': ['BLOCK']
             }
-            
+
             # Find relevant companies mentioned in query
             relevant_companies = set()
             for keyword, companies in company_mappings.items():
                 if keyword in query_lower:
                     relevant_companies.update(companies)
-            
+
             # If no specific companies mentioned, look for year/time period
             current_year = 2024
             relevant_years = []
-            
+
             # Extract years from query
             import re
             year_matches = re.findall(r'\b(20\d{2})\b', query)
@@ -474,13 +481,13 @@ class RAGSystem:
                     relevant_years = [2022, 2023, 2024]
                 elif any(term in query_lower for term in ['old', 'historical', 'past']):
                     relevant_years = [2015, 2016, 2017, 2018]
-            
+
             # Score PDFs based on relevance
             pdf_scores = []
             for pdf_path in all_pdfs:
                 filename = os.path.basename(pdf_path).upper()
                 score = 0
-                
+
                 # Company relevance
                 if relevant_companies:
                     for company in relevant_companies:
@@ -492,7 +499,7 @@ class RAGSystem:
                     for company in major_companies:
                         if company in filename:
                             score += 3
-                
+
                 # Year relevance
                 if relevant_years:
                     for year in relevant_years:
@@ -503,7 +510,7 @@ class RAGSystem:
                     for year in [2022, 2023, 2024]:
                         if str(year) in filename:
                             score += 2
-                
+
                 # Document type preference (10K > 10Q > others)
                 if '10K' in filename:
                     score += 3
@@ -511,13 +518,13 @@ class RAGSystem:
                     score += 2
                 elif 'EARNINGS' in filename:
                     score += 1
-                
+
                 pdf_scores.append((pdf_path, score))
-            
+
             # Sort by score and select top PDFs
             pdf_scores.sort(key=lambda x: x[1], reverse=True)
             selected_pdfs = [pdf_path for pdf_path, score in pdf_scores[:max_pdfs] if score > 0]
-            
+
             # If no relevant PDFs found, select some recent major company PDFs (fewer for real-time)
             if not selected_pdfs:
                 fallback_patterns = ['APPLE_202', 'MICROSOFT_202', 'AMAZON_202']
@@ -528,13 +535,13 @@ class RAGSystem:
                         if len(selected_pdfs) >= max_pdfs:
                             break
                 selected_pdfs = selected_pdfs[:max_pdfs]
-            
+
             logging.info(f"[RAG] Selected {len(selected_pdfs)} relevant PDFs for real-time query: {query[:50]}...")
             for pdf in selected_pdfs:
                 logging.info(f"[RAG] - {os.path.basename(pdf)}")
-            
+
             return selected_pdfs
-            
+
         except Exception as e:
             logging.error(f"[RAG] Error selecting relevant PDFs: {e}")
             # Fallback to first few PDFs
@@ -545,9 +552,9 @@ class RAGSystem:
         """Ingest only the most relevant PDFs for a specific query"""
         try:
             selected_pdfs = self.select_relevant_pdfs(query, pdf_dir, max_pdfs)
-            
+
             logging.info(f"[RAG] Starting intelligent PDF ingestion for query-relevant documents")
-            
+
             processed_count = 0
             for pdf_path in selected_pdfs:
                 try:
@@ -556,7 +563,7 @@ class RAGSystem:
                     processed_count += 1
                 except Exception as e:
                     logging.error(f"[RAG] Failed to process {pdf_path}: {e}")
-            
+
             # Also process JSONL files
             jsonl_dir = "./data/jsonl"
             if os.path.exists(jsonl_dir):
@@ -566,18 +573,18 @@ class RAGSystem:
                         self.ingest_jsonl_evidence_file_limited(jsonl_file, max_records=30)
                     except Exception as e:
                         logging.error(f"[RAG] Failed to process JSONL {jsonl_file}: {e}")
-            
+
             self._save_index()
-            
+
             total_embeddings = self.index.ntotal if self.index else 0
             logging.info(f"[RAG] Intelligent ingestion completed. Processed {processed_count} PDFs. Total embeddings: {total_embeddings}")
-            
+
             return {
                 'processed_pdfs': processed_count,
                 'selected_files': [os.path.basename(pdf) for pdf in selected_pdfs],
                 'total_embeddings': total_embeddings
             }
-            
+
         except Exception as e:
             logging.error(f"[RAG] Error in intelligent PDF ingestion: {e}")
             return {'error': str(e)}
@@ -586,7 +593,7 @@ class RAGSystem:
         """Process a complete PDF in batches to avoid timeouts"""
         doc_name = os.path.basename(filepath)
         status = self._load_processing_status()
-        
+
         # Check if document is already complete
         if doc_name in status and status[doc_name].get("is_complete", False):
             logging.info(f"[RAG-COMPLETE] Document {doc_name} already completely processed")
@@ -595,21 +602,21 @@ class RAGSystem:
                 "doc_name": doc_name,
                 "message": "Document already fully processed"
             }
-        
+
         # Determine starting page
         start_page = 1
         if doc_name in status:
             start_page = status[doc_name]["current_page"] + 1
             logging.info(f"[RAG-COMPLETE] Resuming {doc_name} from page {start_page}")
-        
+
         # Process batch
         result = self.ingest_pdf_file_complete(filepath, start_page, pages_per_batch)
-        
+
         if "error" in result:
             return result
-        
+
         self._save_index()
-        
+
         return {
             "status": "success",
             "doc_name": result["doc_name"],
@@ -626,57 +633,57 @@ class RAGSystem:
         """Process all PDFs completely with intelligent batching"""
         if not os.path.exists(pdf_dir):
             return {"error": f"PDF directory not found: {pdf_dir}"}
-        
+
         pdf_files = sorted(glob.glob(os.path.join(pdf_dir, "*.pdf")))
         total_files = len(pdf_files)
-        
+
         if total_files == 0:
             return {"error": "No PDF files found"}
-        
+
         # Get current status
         status = self._load_processing_status()
         completed_docs = self.get_completed_documents()
         incomplete_docs = self.get_incomplete_documents()
-        
+
         processing_results = []
         files_processed = 0
-        
+
         logging.info(f"[RAG-COMPLETE] Starting complete processing of {total_files} PDFs")
         logging.info(f"[RAG-COMPLETE] Already completed: {len(completed_docs)} documents")
         logging.info(f"[RAG-COMPLETE] Incomplete: {len(incomplete_docs)} documents")
-        
+
         # Process incomplete documents first
         for incomplete in incomplete_docs:
             if files_processed >= 3:  # Limit batch size to prevent timeouts
                 break
-            
+
             doc_path = None
             for pdf_file in pdf_files:
                 if os.path.basename(pdf_file) == incomplete["doc_name"]:
                     doc_path = pdf_file
                     break
-            
+
             if doc_path:
                 result = self.ingest_pdf_complete_with_batching(doc_path, pages_per_batch)
                 processing_results.append(result)
                 files_processed += 1
-        
+
         # Process new documents
         for pdf_file in pdf_files:
             if files_processed >= 3:  # Limit batch size
                 break
-                
+
             doc_name = os.path.basename(pdf_file)
             if doc_name not in status:  # New document
                 result = self.ingest_pdf_complete_with_batching(pdf_file, pages_per_batch)
                 processing_results.append(result)
                 files_processed += 1
-        
+
         # Generate summary
         final_status = self._load_processing_status()
         current_completed = len([doc for doc, info in final_status.items() if info.get("is_complete", False)])
         current_incomplete = len([doc for doc, info in final_status.items() if not info.get("is_complete", False)])
-        
+
         return {
             "status": "success",
             "batch_summary": {
@@ -710,7 +717,7 @@ class RAGSystem:
                 self.initialize_financial_knowledge()
         except Exception as e:
             logging.error(f"[RAG] Error initializing knowledge: {str(e)}")
-        
+
         query_embedding = self._get_embedding(query)
         if query_embedding is None:
             return ""
@@ -720,20 +727,20 @@ class RAGSystem:
     def _find_similar_documents(self, query_embedding: np.ndarray, top_k: int) -> List[Dict]:
         if self.index.ntotal == 0:
             return []
-        
+
         try:
             # Search in FAISS index
             scores, indices = self.index.search(query_embedding.reshape(1, -1), min(top_k, self.index.ntotal))
-            
+
             similar_docs = []
             for score, idx in zip(scores[0], indices[0]):
                 if idx < len(self.metadata):
                     doc_data = self.metadata[idx].copy()
                     doc_data['similarity'] = float(score)
                     similar_docs.append(doc_data)
-            
+
             return similar_docs
-            
+
         except Exception as e:
             logging.error(f"[RAG] Error searching FAISS index: {e}")
             return []
@@ -759,25 +766,25 @@ class RAGSystem:
             'jsonl_evidence_count': 0,
             'financial_knowledge_count': 0
         }
-        
+
         for doc in self.metadata[:100]:  # Limit to first 100 for performance
             content_type = doc.get('content_type', 'unknown')
             stats['content_types'][content_type] = stats['content_types'].get(content_type, 0) + 1
-            
+
             metadata = doc.get('metadata', {})
             company = metadata.get('company')
             if company:
                 stats['companies'][company] = stats['companies'].get(company, 0) + 1
-            
+
             doc_name = metadata.get('doc_name')
             if doc_name and doc_name.endswith('.pdf'):
                 stats['pdf_documents'].add(doc_name)
-            
+
             if content_type == 'jsonl_evidence':
                 stats['jsonl_evidence_count'] += 1
             elif content_type == 'financial_knowledge':
                 stats['financial_knowledge_count'] += 1
-            
+
             if len(stats['sample_content']) < 5:
                 content = doc.get('content', '')
                 stats['sample_content'].append({
@@ -785,10 +792,10 @@ class RAGSystem:
                     'content_preview': content[:200] + "..." if len(content) > 200 else content,
                     'metadata': metadata
                 })
-        
+
         stats['pdf_documents'] = list(stats['pdf_documents'])
         stats['total_pdf_documents'] = len(stats['pdf_documents'])
-        
+
         return stats
 
     def clear_all_data(self):
@@ -797,20 +804,20 @@ class RAGSystem:
             # Reset FAISS index
             self.index = faiss.IndexFlatIP(self.embedding_dim)
             self.metadata = []
-            
+
             # Remove saved files
             if os.path.exists(self.faiss_index_path):
                 os.remove(self.faiss_index_path)
             if os.path.exists(self.metadata_path):
                 os.remove(self.metadata_path)
-                
+
             logging.info("[RAG] Cleared all FAISS data")
             return True
-            
+
         except Exception as e:
             logging.error(f"[RAG] Error clearing FAISS data: {e}")
             return False
-    
+
     def initialize_financial_knowledge(self):
         """Initialize the RAG system with basic financial knowledge"""
         try:
@@ -818,9 +825,9 @@ class RAGSystem:
             if self.index.ntotal > 0:
                 logging.info(f"[RAG] Already initialized with {self.index.ntotal} embeddings")
                 return
-            
+
             logging.info("[RAG] Initializing with financial knowledge base")
-            
+
             # Add fundamental financial knowledge
             financial_knowledge = [
                 {
@@ -864,7 +871,7 @@ class RAGSystem:
                     "metadata": {"category": "forecasting", "topic": "methods"}
                 }
             ]
-            
+
             # Process and store each piece of knowledge
             for knowledge in financial_knowledge:
                 embedding = self._get_embedding(knowledge["content"])
@@ -875,9 +882,9 @@ class RAGSystem:
                         metadata=knowledge["metadata"],
                         content_type="financial_knowledge"
                     )
-            
+
             self._save_index()
             logging.info(f"[RAG] Initialized with {len(financial_knowledge)} financial knowledge entries")
-            
+
         except Exception as e:
             logging.error(f"[RAG] Error initializing financial knowledge: {str(e)}")

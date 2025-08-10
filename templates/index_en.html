@@ -76,21 +76,11 @@
                             <button class="btn btn-outline-warning btn-sm" id="clearBtn" onclick="clearRAG()">
                                 <i class="fas fa-trash me-2"></i>Clear RAG
                             </button>
-                            <button class="btn btn-outline-success btn-sm" id="forceIngestBtn" onclick="forceIngest()">
-                                <i class="fas fa-database me-2"></i>Force Ingest PDFs/JSONLs
-                            </button>
-                            <button class="btn btn-outline-primary btn-sm" id="ingestAllBtn" onclick="ingestAllPDFs()">
-                                <i class="fas fa-file-pdf me-2"></i>Ingest All PDFs
-                            </button>
-                            <button class="btn btn-outline-info btn-sm" onclick="processCompletePDFs()">
-                                <i class="fas fa-book-open me-2"></i>Process Complete Documents
-                            </button>
-                            <button class="btn btn-outline-light btn-sm" onclick="getProcessingStatus()">
-                                <i class="fas fa-spinner me-2"></i>Processing Status
-                            </button>
-                            <div class="action-group">
-                                <h6><i class="fas fa-info-circle me-2"></i>Automatic PDF Processing</h6>
-                                <p class="text-muted small mb-3">PDFs are now processed automatically when you ask questions. Relevant documents will be embedded in real-time based on your queries.</p>
+                            
+                            <div class="action-group mt-3">
+                                <h6><i class="fas fa-info-circle me-2"></i>Sistema RAG Automático</h6>
+                                <p class="text-muted small mb-3">Los PDFs se procesan automáticamente cuando haces preguntas. Los documentos relevantes se incorporan en tiempo real basándose en tus consultas.</p>
+                                <p class="text-muted small mb-0">Usa "Verify RAG" para ver estadísticas del sistema y progreso de procesamiento.</p>
                             </div>
                         </div>
                     </div>
@@ -578,6 +568,9 @@
             verifyBtn.disabled = true;
             verifyBtn.textContent = 'Verifying...';
 
+            chatBot.addMessage('🔍 Verificando sistema RAG y estado de procesamiento...', 'bot');
+
+            // First get RAG statistics
             fetch('/verify-rag', {
                 method: 'GET',
                 headers: {
@@ -588,33 +581,64 @@
             .then(data => {
                 if (data.status === 'success') {
                     const stats = data.statistics;
-                    let message = `✅ RAG Verification Results:\n\n`;
-                    message += `📊 Total Embeddings: ${stats.total_embeddings}\n`;
-                    message += `📁 PDF Documents: ${stats.total_pdf_documents}\n`;
-                    message += `📄 JSONL Evidence: ${stats.jsonl_evidence_count}\n`;
-                    message += `🧠 Financial Knowledge: ${stats.financial_knowledge_count}\n\n`;
+                    let message = `✅ Verificación del Sistema RAG:\n\n`;
+                    message += `📊 Total de Embeddings: ${stats.total_embeddings}\n`;
+                    message += `📁 Documentos PDF: ${stats.total_pdf_documents}\n`;
+                    message += `📄 Evidencias JSONL: ${stats.jsonl_evidence_count}\n`;
+                    message += `🧠 Conocimiento Financiero: ${stats.financial_knowledge_count}\n\n`;
 
-                    message += `📈 Content Types:\n`;
+                    message += `📈 Tipos de Contenido:\n`;
                     for (const [type, count] of Object.entries(stats.content_types)) {
                         message += `  • ${type}: ${count}\n`;
                     }
 
-                    message += `\n🏢 Companies Found:\n`;
+                    message += `\n🏢 Principales Compañías:\n`;
                     const topCompanies = Object.entries(stats.companies)
                         .sort(([,a], [,b]) => b - a)
-                        .slice(0, 10);
+                        .slice(0, 8);
                     for (const [company, count] of topCompanies) {
                         message += `  • ${company}: ${count} chunks\n`;
                     }
 
                     chatBot.addMessage(message, 'bot');
+
+                    // Now get processing status
+                    return fetch('/get-processing-status');
                 } else {
-                    chatBot.addMessage(`❌ RAG verification failed: ${data.message}`, 'bot');
+                    throw new Error(data.message || 'Unknown error');
+                }
+            })
+            .then(response => response.json())
+            .then(statusData => {
+                if (statusData.status === 'success') {
+                    let statusMsg = `\n📋 Estado de Procesamiento de Documentos:\n\n`;
+                    statusMsg += `📊 Total de documentos: ${statusData.summary.total_documents}\n`;
+                    statusMsg += `✅ Completados: ${statusData.summary.completed_count}\n`;
+                    statusMsg += `⏳ Incompletos: ${statusData.summary.incomplete_count}\n\n`;
+
+                    if (statusData.incomplete_documents.length > 0) {
+                        statusMsg += `📄 Documentos Pendientes:\n`;
+                        statusData.incomplete_documents.slice(0, 5).forEach(doc => {
+                            statusMsg += `  • ${doc.doc_name}: ${doc.current_page}/${doc.total_pages} páginas (${doc.completion_percentage}%)\n`;
+                        });
+                        if (statusData.incomplete_documents.length > 5) {
+                            statusMsg += `  ... y ${statusData.incomplete_documents.length - 5} más\n`;
+                        }
+                    }
+
+                    if (statusData.completed_documents.length > 0) {
+                        statusMsg += `\n✅ Documentos Completados (últimos 3):\n`;
+                        statusData.completed_documents.slice(-3).forEach(doc => {
+                            statusMsg += `  • ${doc.doc_name}: ${doc.total_pages} páginas\n`;
+                        });
+                    }
+
+                    chatBot.addMessage(statusMsg, 'bot');
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                chatBot.addMessage('❌ Error during RAG verification', 'bot');
+                chatBot.addMessage(`❌ Error durante la verificación RAG: ${error.message}`, 'bot');
             })
             .finally(() => {
                 // Re-enable button
@@ -663,211 +687,7 @@
             });
         }
 
-        function forceIngest() {
-            const forceBtn = document.getElementById('forceIngestBtn');
-            const originalText = forceBtn.textContent;
-
-            // Disable button and show loading state
-            forceBtn.disabled = true;
-            forceBtn.textContent = 'Processing...';
-
-            chatBot.addMessage('🔄 Force ingesting PDF and JSONL data...', 'bot');
-
-            fetch('/force-ingest', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    chatBot.addMessage(`✅ ${data.message}\n📊 Initial: ${data.initial_embeddings}\n📊 Final: ${data.final_embeddings}\n🆕 New: ${data.new_embeddings}`, 'bot');
-                } else {
-                    chatBot.addMessage(`❌ Force ingestion failed: ${data.message}`, 'bot');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                chatBot.addMessage('❌ Error during force ingestion', 'bot');
-            })
-            .finally(() => {
-                // Re-enable button
-                forceBtn.disabled = false;
-                forceBtn.textContent = originalText;
-            });
-        }
-
-        function smartIngest() {
-            const smartBtn = document.getElementById('smartIngestBtn');
-            const queryInput = document.getElementById('smartIngestQuery'); // Assuming this element exists
-            const query = queryInput.value.trim();
-
-            if (!query) {
-                chatBot.addMessage('❌ Please enter a query to find relevant PDFs', 'bot');
-                return;
-            }
-
-            const originalText = smartBtn.textContent;
-
-            // Disable button and show loading state
-            smartBtn.disabled = true;
-            smartBtn.textContent = 'Analyzing...';
-
-            chatBot.addMessage(`🎯 Smart ingesting PDFs relevant to: "${query}"`, 'bot');
-
-            fetch('/ingest-relevant-pdfs', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    query: query,
-                    max_pdfs: 5
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    chatBot.addMessage(`✅ ${data.message}\n🎯 Query: "${data.query}"\n📊 Selected files: ${data.selection_info.selected_files.join(', ')}\n📊 Total embeddings: ${data.embeddings.final}\n🆕 New embeddings: ${data.embeddings.new_added}`, 'bot');
-                    // Clear the input after successful ingestion
-                    queryInput.value = '';
-                } else {
-                    chatBot.addMessage(`❌ Smart ingestion failed: ${data.message}`, 'bot');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                chatBot.addMessage('❌ Error during smart ingestion', 'bot');
-            })
-            .finally(() => {
-                // Re-enable button
-                smartBtn.disabled = false;
-                smartBtn.textContent = originalText;
-            });
-        }
-
-        function ingestAllPDFs() {
-            const ingestBtn = document.getElementById('ingestAllBtn');
-            const originalText = ingestBtn.textContent;
-
-            // Disable button and show loading state
-            ingestBtn.disabled = true;
-            ingestBtn.textContent = 'Processing...';
-
-            chatBot.addMessage('🔄 Processing all PDFs (reduced batch to prevent timeouts)...', 'bot');
-
-            fetch('/ingest-all-pdfs', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    batch_size: 5,  // Reduced batch size
-                    max_pages: 3    // Reduced pages per PDF
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    chatBot.addMessage(`✅ ${data.message}\n📊 Processed: ${data.batch_info.processed_in_batch} files\n📊 Total embeddings: ${data.embeddings.final}\n🆕 New embeddings: ${data.embeddings.new_added}\n📁 Files: ${data.files.processed.join(', ')}`, 'bot');
-                } else {
-                    chatBot.addMessage(`❌ Batch processing failed: ${data.message}`, 'bot');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                chatBot.addMessage('❌ Error during batch processing', 'bot');
-            })
-            .finally(() => {
-                // Re-enable button
-                ingestBtn.disabled = false;
-                ingestBtn.textContent = originalText;
-            });
-        }
-
-        // New functions for processing complete documents and status
-        function processCompletePDFs() {
-            const completeBtn = document.getElementById('processCompletePDFsBtn'); // Assuming a button with this ID exists
-            const originalText = completeBtn.textContent;
-
-            completeBtn.disabled = true;
-            completeBtn.textContent = 'Processing...';
-
-            chatBot.addMessage('📚 Initiating processing of complete documents...', 'bot');
-
-            fetch('/process-complete-documents', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    chatBot.addMessage(`✅ Document processing initiated: ${data.message}. Check "Processing Status" for updates.`, 'bot');
-                } else {
-                    chatBot.addMessage(`❌ Document processing failed: ${data.message}`, 'bot');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                chatBot.addMessage('❌ Error initiating document processing', 'bot');
-            })
-            .finally(() => {
-                completeBtn.disabled = false;
-                completeBtn.textContent = originalText;
-            });
-        }
-
-        function getProcessingStatus() {
-            const statusBtn = document.getElementById('getProcessingStatusBtn'); // Assuming a button with this ID exists
-            const originalText = statusBtn.textContent;
-
-            statusBtn.disabled = true;
-            statusBtn.textContent = 'Checking...';
-
-            chatBot.addMessage('📊 Fetching processing status...', 'bot');
-
-            fetch('/processing-status', {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    let message = `✅ Processing Status:\n\n`;
-                    message += `  • Overall Progress: ${data.overall_progress ? data.overall_progress.toFixed(2) : 0}%\n`;
-                    message += `  • Currently Processing: ${data.current_document || 'None'}\n`;
-                    message += `  • Documents Processed: ${data.processed_documents_count}\n`;
-                    message += `  • Documents Pending: ${data.pending_documents_count}\n\n`;
-                    message += `  • Already Processed List:\n`;
-                    if (data.processed_documents && data.processed_documents.length > 0) {
-                        data.processed_documents.slice(0, 5).forEach(doc => { // Displaying first 5 for brevity
-                            message += `    - ${doc}\n`;
-                        });
-                        if (data.processed_documents.length > 5) {
-                            message += `    ... and ${data.processed_documents.length - 5} more.\n`;
-                        }
-                    } else {
-                        message += `    - No documents processed yet.\n`;
-                    }
-                    chatBot.addMessage(message, 'bot');
-                } else {
-                    chatBot.addMessage(`❌ Failed to get processing status: ${data.message}`, 'bot');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                chatBot.addMessage('❌ Error fetching processing status', 'bot');
-            })
-            .finally(() => {
-                statusBtn.disabled = false;
-                statusBtn.textContent = originalText;
-            });
-        }
+        // Removed unused RAG management functions to simplify interface
 
 
         // Initialize chatbot when page loads
