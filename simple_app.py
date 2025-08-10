@@ -29,6 +29,55 @@ logging.basicConfig(level=logging.INFO)
 with app.app_context():
     import models
     db.create_all()
+    
+    # Auto-ingest RAG data if not already present
+    def auto_ingest_rag_data():
+        """Automatically ingest RAG data on server startup if not already present"""
+        try:
+            from models import VectorEmbedding
+            from rag_system import RAGSystem
+            
+            # Check if we already have embeddings
+            existing_count = VectorEmbedding.query.count()
+            
+            if existing_count == 0:
+                logging.info("[STARTUP] No embeddings found. Starting automatic RAG data ingestion...")
+                rag = RAGSystem()
+                
+                # Initialize with basic financial knowledge first
+                rag.initialize_financial_knowledge()
+                
+                # Then ingest PDF and JSONL data if directories exist
+                import os
+                pdf_dir = "./data/pdfs"
+                jsonl_dir = "./data/jsonl"
+                
+                if os.path.exists(pdf_dir):
+                    logging.info(f"[STARTUP] Ingesting PDFs from {pdf_dir}")
+                    rag.ingest_pdfs_from_dir(pdf_dir)
+                else:
+                    logging.warning(f"[STARTUP] PDF directory not found: {pdf_dir}")
+                
+                if os.path.exists(jsonl_dir):
+                    logging.info(f"[STARTUP] Ingesting JSONL files from {jsonl_dir}")
+                    import glob
+                    jsonl_files = glob.glob(os.path.join(jsonl_dir, "*.jsonl"))
+                    for jf in jsonl_files:
+                        rag.ingest_jsonl_evidence_file(jf)
+                else:
+                    logging.warning(f"[STARTUP] JSONL directory not found: {jsonl_dir}")
+                
+                # Final count
+                final_count = VectorEmbedding.query.count()
+                logging.info(f"[STARTUP] RAG data ingestion completed. Total embeddings: {final_count}")
+            else:
+                logging.info(f"[STARTUP] RAG data already present ({existing_count} embeddings). Skipping ingestion.")
+                
+        except Exception as e:
+            logging.error(f"[STARTUP] Error during automatic RAG ingestion: {str(e)}")
+    
+    # Run auto-ingestion
+    auto_ingest_rag_data()
 
 from chatbot import ChatBot
 
