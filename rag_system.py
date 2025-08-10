@@ -116,6 +116,87 @@ class RAGSystem:
                 logging.error(f"[RAG] Falló PDF {f}: {e}")
         db.session.commit()
 
+    def ingest_pdf_file_limited(self, filepath: str, max_pages: int = 3):
+        """Ingest PDF with page limit to prevent timeouts"""
+        if not os.path.isfile(filepath):
+            return
+        reader = PdfReader(filepath)
+        doc_name = os.path.basename(filepath)
+        company = _guess_company_from_filename(doc_name)
+        
+        # Limit pages processed
+        total_pages = min(len(reader.pages), max_pages)
+        logging.info(f"[RAG] Processing {total_pages} pages from {doc_name}")
+
+        for page_idx in range(1, total_pages + 1):
+            page = reader.pages[page_idx - 1]
+            text = (page.extract_text() or "").strip()
+            if not text:
+                continue
+            
+            # Smaller chunks for faster processing
+            chunks = self._chunk_text(text, max_chars=2000, overlap=150)
+            for i, ch in enumerate(chunks[:3], start=1):  # Limit chunks per page
+                metadata = {
+                    "doc_name": doc_name,
+                    "company": company,
+                    "page_num": page_idx,
+                    "chunk": i,
+                    "source_path": os.path.abspath(filepath),
+                }
+                emb = self._get_embedding(ch)
+                if emb is not None:
+                    self._save_embedding(ch, emb, metadata, content_type="pdf_page")
+
+    def ingest_jsonl_evidence_file_limited(self, jsonl_path: str, max_records: int = 20):
+        """Ingest JSONL with record limit to prevent timeouts"""
+        if not os.path.isfile(jsonl_path):
+            return
+        
+        record_count = 0
+        with open(jsonl_path, "r", encoding="utf-8") as fh:
+            for line in fh:
+                if record_count >= max_records:
+                    break
+                    
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                    record_count += 1
+                except Exception:
+                    continue
+                    
+                evidence = (
+                    rec.get("evidence_text_full_page")
+                    or rec.get("evidence_text")
+                    or ""
+                ).strip()
+                if not evidence:
+                    continue
+                    
+                meta = {
+                    "doc_name": rec.get("document_name") or rec.get("doc_name"),
+                    "company": rec.get("company_symbol") or rec.get("company"),
+                    "page_num": rec.get("page_num") or rec.get("page"),
+                    "source_path": rec.get("document_local_path"),
+                    "source_url": rec.get("document_url"),
+                    "q_id": rec.get("id") or rec.get("question_id"),
+                }
+                
+                # Smaller chunks for faster processing
+                chunks = self._chunk_text(evidence, max_chars=2000, overlap=150)
+                for i, ch in enumerate(chunks[:2], start=1):  # Limit chunks per record
+                    meta_i = dict(meta)
+                    meta_i["chunk"] = i
+                    emb = self._get_embedding(ch)
+                    if emb is not None:
+                        self._save_embedding(ch, emb, meta_i, content_type="jsonl_evidence")
+        
+        logging.info(f"[RAG] Processed {record_count} records from {os.path.basename(jsonl_path)}")
+        db.session.commit()
+
     # ====== Ingesta de evidencias JSONL ======
 
     def ingest_jsonl_evidence_file(self, jsonl_path: str):

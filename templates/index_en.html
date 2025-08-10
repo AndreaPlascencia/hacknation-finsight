@@ -634,25 +634,45 @@
             forceBtn.disabled = true;
             forceBtn.textContent = 'Processing...';
 
-            chatBot.addMessage('🔄 Force ingesting PDF and JSONL data...', 'bot');
+            chatBot.addMessage('🔄 Starting lightweight PDF and JSONL ingestion (limited files/pages to avoid timeout)...', 'bot');
 
             fetch('/force-ingest', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                }
+                },
+                // Add timeout to prevent hanging
+                signal: AbortSignal.timeout(25000) // 25 second timeout
             })
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                return response.json();
+            })
             .then(data => {
                 if (data.status === 'success') {
-                    chatBot.addMessage(`✅ ${data.message}\n📊 Initial: ${data.initial_embeddings}\n📊 Final: ${data.final_embeddings}\n🆕 New: ${data.new_embeddings}`, 'bot');
+                    let message = `✅ ${data.message}\n`;
+                    message += `📊 Initial: ${data.initial_embeddings}\n`;
+                    message += `📊 Final: ${data.final_embeddings}\n`;
+                    message += `🆕 New: ${data.new_embeddings}\n`;
+                    if (data.processed_files && data.processed_files.length > 0) {
+                        message += `📁 Processed files: ${data.processed_files.join(', ')}`;
+                    }
+                    chatBot.addMessage(message, 'bot');
                 } else {
                     chatBot.addMessage(`❌ Force ingestion failed: ${data.message}`, 'bot');
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                chatBot.addMessage('❌ Error during force ingestion', 'bot');
+                if (error.name === 'TimeoutError') {
+                    chatBot.addMessage('⏱️ Request timed out. The server may still be processing in the background.', 'bot');
+                } else if (error.message.includes('HTTP')) {
+                    chatBot.addMessage(`❌ Server error: ${error.message}`, 'bot');
+                } else {
+                    chatBot.addMessage(`❌ Network error during force ingestion: ${error.message}`, 'bot');
+                }
             })
             .finally(() => {
                 // Re-enable button

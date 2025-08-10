@@ -168,7 +168,7 @@ def ingest_data():
 
 @app.route('/force-ingest', methods=['POST'])
 def force_ingest():
-    """Force ingestion of PDF and JSONL data even if embeddings exist"""
+    """Force ingestion of PDF and JSONL data even if embeddings exist - lightweight version"""
     try:
         from rag_system import RAGSystem
         rag = RAGSystem()
@@ -177,8 +177,8 @@ def force_ingest():
         from models import VectorEmbedding
         initial_count = VectorEmbedding.query.count()
 
-        # Force ingest all data
-        logging.info("[FORCE-INGEST] Starting forced ingestion of PDF and JSONL data...")
+        # Force ingest with very small limits to avoid timeout
+        logging.info("[FORCE-INGEST] Starting lightweight forced ingestion...")
         
         import os
         import glob
@@ -186,31 +186,54 @@ def force_ingest():
         pdf_dir = "./data/pdfs"
         jsonl_dir = "./data/jsonl"
         
+        processed_files = []
+        
+        # Process only 1 PDF for quick testing
         if os.path.exists(pdf_dir):
-            logging.info(f"[FORCE-INGEST] Processing PDFs from {pdf_dir}")
-            rag.ingest_pdfs_from_dir(pdf_dir, limit=5)  # Limit to first 5 PDFs for testing
+            pdf_files = sorted(glob.glob(os.path.join(pdf_dir, "*.pdf")))[:1]  # Only 1 PDF
+            logging.info(f"[FORCE-INGEST] Processing {len(pdf_files)} PDF(s)")
+            for pdf_file in pdf_files:
+                try:
+                    # Process only first 2 pages to avoid timeout
+                    rag.ingest_pdf_file_limited(pdf_file, max_pages=2)
+                    processed_files.append(os.path.basename(pdf_file))
+                    logging.info(f"[FORCE-INGEST] Successfully processed: {os.path.basename(pdf_file)}")
+                except Exception as pdf_error:
+                    logging.error(f"[FORCE-INGEST] Failed to process {pdf_file}: {pdf_error}")
             
+        # Process JSONL files (they're smaller)
         if os.path.exists(jsonl_dir):
             logging.info(f"[FORCE-INGEST] Processing JSONL files from {jsonl_dir}")
             jsonl_files = glob.glob(os.path.join(jsonl_dir, "*.jsonl"))
-            for jf in jsonl_files:
-                rag.ingest_jsonl_evidence_file(jf)
+            for jf in jsonl_files[:1]:  # Only 1 JSONL file
+                try:
+                    rag.ingest_jsonl_evidence_file_limited(jf, max_records=10)  # Limit records
+                    processed_files.append(os.path.basename(jf))
+                except Exception as jsonl_error:
+                    logging.error(f"[FORCE-INGEST] Failed to process {jf}: {jsonl_error}")
+
+        # Commit changes
+        db.session.commit()
 
         # Final count
         final_count = VectorEmbedding.query.count()
         processed_count = final_count - initial_count
 
+        logging.info(f"[FORCE-INGEST] Completed. Processed {processed_count} new embeddings")
+
         return jsonify({
             'status': 'success',
-            'message': f'Force ingestion completed. Processed {processed_count} new embeddings.',
+            'message': f'Lightweight ingestion completed. Processed {processed_count} new embeddings from {len(processed_files)} files.',
             'initial_embeddings': initial_count,
             'final_embeddings': final_count,
             'new_embeddings': processed_count,
+            'processed_files': processed_files,
             'timestamp': datetime.utcnow().isoformat()
         })
 
     except Exception as e:
         logging.error(f"Error during force ingestion: {str(e)}")
+        db.session.rollback()
         return jsonify({
             'status': 'error',
             'message': f'Force ingestion failed: {str(e)}',
