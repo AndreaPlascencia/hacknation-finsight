@@ -44,7 +44,7 @@ chatbot = ChatBot()
 @app.route('/')
 def index():
     """Main chat interface"""
-    return render_template('index.html')
+    return render_template('simple_index.html')
 
 @socketio.on('connect')
 def handle_connect():
