@@ -1,13 +1,15 @@
+
 import os
 import re
 import json
 import glob
 import logging
+import pickle
 import numpy as np
 from typing import List, Dict, Any, Optional
 from pypdf import PdfReader
 from openai import OpenAI
-from sklearn.metrics.pairwise import cosine_similarity
+import faiss
 from models import VectorEmbedding
 # Import the shared database instance
 from app import db
@@ -19,11 +21,58 @@ def _guess_company_from_filename(name: str) -> Optional[str]:
 
 class RAGSystem:
     def __init__(self):
-        logging.info("[RAG] Inicializando sistema RAG")
+        logging.info("[RAG] Inicializando sistema RAG con FAISS")
         self.openai_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
         self.embedding_model = "text-embedding-3-small"
         self.chunk_size = 500  # en palabras
         self.overlap = 50
+        
+        # FAISS configuration
+        self.embedding_dim = 1536  # text-embedding-3-small dimension
+        self.faiss_index_path = "./data/faiss_index.pkl"
+        self.metadata_path = "./data/faiss_metadata.json"
+        
+        # Initialize FAISS index
+        self.index = None
+        self.metadata = []
+        self._load_or_create_index()
+
+    def _load_or_create_index(self):
+        """Load existing FAISS index or create a new one"""
+        try:
+            if os.path.exists(self.faiss_index_path) and os.path.exists(self.metadata_path):
+                # Load existing index
+                with open(self.faiss_index_path, 'rb') as f:
+                    self.index = pickle.load(f)
+                with open(self.metadata_path, 'r') as f:
+                    self.metadata = json.load(f)
+                logging.info(f"[RAG] Loaded FAISS index with {self.index.ntotal} vectors")
+            else:
+                # Create new index
+                self.index = faiss.IndexFlatIP(self.embedding_dim)  # Inner product for cosine similarity
+                self.metadata = []
+                logging.info("[RAG] Created new FAISS index")
+                
+                # Create data directory if it doesn't exist
+                os.makedirs("./data", exist_ok=True)
+                
+        except Exception as e:
+            logging.error(f"[RAG] Error loading FAISS index: {e}")
+            # Fallback to new index
+            self.index = faiss.IndexFlatIP(self.embedding_dim)
+            self.metadata = []
+
+    def _save_index(self):
+        """Save FAISS index and metadata to disk"""
+        try:
+            os.makedirs("./data", exist_ok=True)
+            with open(self.faiss_index_path, 'wb') as f:
+                pickle.dump(self.index, f)
+            with open(self.metadata_path, 'w') as f:
+                json.dump(self.metadata, f, indent=2)
+            logging.info(f"[RAG] Saved FAISS index with {self.index.ntotal} vectors")
+        except Exception as e:
+            logging.error(f"[RAG] Error saving FAISS index: {e}")
 
     # ====== Embeddings y almacenamiento ======
 
@@ -34,21 +83,31 @@ class RAGSystem:
                 model=self.embedding_model,
                 input=text.replace("\n", " ")
             )
-            return np.array(resp.data[0].embedding)
+            embedding = np.array(resp.data[0].embedding, dtype=np.float32)
+            # Normalize for cosine similarity with inner product
+            embedding = embedding / np.linalg.norm(embedding)
+            return embedding
         except Exception as e:
             logging.error(f"[RAG] Error creando embedding: {e}")
             return None
 
-    #====== Almacenamiento en BD ======
     def _save_embedding(self, text: str, embedding: np.ndarray, metadata: Dict[str, Any], content_type: str = "document"):
-        """Guarda chunk + embedding en la BD"""
-        vector_embedding = VectorEmbedding(
-            content=text,
-            embedding=json.dumps(embedding.tolist()),
-            content_type=content_type,
-            doc_metadata=json.dumps(metadata) if metadata else None
-        )
-        db.session.add(vector_embedding)
+        """Guarda chunk + embedding en FAISS"""
+        try:
+            # Add to FAISS index
+            self.index.add(embedding.reshape(1, -1))
+            
+            # Save metadata
+            chunk_metadata = {
+                'content': text,
+                'content_type': content_type,
+                'metadata': metadata,
+                'id': len(self.metadata)
+            }
+            self.metadata.append(chunk_metadata)
+            
+        except Exception as e:
+            logging.error(f"[RAG] Error saving embedding to FAISS: {e}")
 
     # ====== Chunking ======
 
@@ -114,7 +173,7 @@ class RAGSystem:
                 self.ingest_pdf_file(f)
             except Exception as e:
                 logging.error(f"[RAG] Falló PDF {f}: {e}")
-        db.session.commit()
+        self._save_index()
 
     def ingest_pdf_file_limited(self, filepath: str, max_pages: int = 3):
         """Ingest PDF with page limit to prevent timeouts"""
@@ -195,7 +254,7 @@ class RAGSystem:
                         self._save_embedding(ch, emb, meta_i, content_type="jsonl_evidence")
         
         logging.info(f"[RAG] Processed {record_count} records from {os.path.basename(jsonl_path)}")
-        db.session.commit()
+        self._save_index()
 
     # ====== Ingesta de evidencias JSONL ======
 
@@ -233,7 +292,7 @@ class RAGSystem:
                     emb = self._get_embedding(ch)
                     if emb is not None:
                         self._save_embedding(ch, emb, meta_i, content_type="jsonl_evidence")
-        db.session.commit()
+        self._save_index()
 
     # ====== Carga completa de FinanceBench local ======
 
@@ -251,7 +310,7 @@ class RAGSystem:
     def get_relevant_context(self, query: str, top_k: int = 3) -> str:
         # Initialize financial knowledge if not already done
         try:
-            if VectorEmbedding.query.count() == 0:
+            if self.index.ntotal == 0:
                 self.initialize_financial_knowledge()
         except Exception as e:
             logging.error(f"[RAG] Error initializing knowledge: {str(e)}")
@@ -263,27 +322,25 @@ class RAGSystem:
         return self._combine_context(similar_docs)
 
     def _find_similar_documents(self, query_embedding: np.ndarray, top_k: int) -> List[Dict]:
-        embeddings_data = VectorEmbedding.query.all()
-        if not embeddings_data:
+        if self.index.ntotal == 0:
             return []
-        similarities = []
-        for ed in embeddings_data:
-            try:
-                stored_embedding = np.array(json.loads(ed.embedding))
-                similarity = cosine_similarity(
-                    query_embedding.reshape(1, -1),
-                    stored_embedding.reshape(1, -1)
-                )[0][0]
-                similarities.append({
-                    'content': ed.content,
-                    'content_type': ed.content_type,
-                    'metadata': json.loads(ed.doc_metadata) if ed.doc_metadata else {},
-                    'similarity': similarity
-                })
-            except Exception:
-                continue
-        similarities.sort(key=lambda x: x['similarity'], reverse=True)
-        return similarities[:top_k]
+        
+        try:
+            # Search in FAISS index
+            scores, indices = self.index.search(query_embedding.reshape(1, -1), min(top_k, self.index.ntotal))
+            
+            similar_docs = []
+            for score, idx in zip(scores[0], indices[0]):
+                if idx < len(self.metadata):
+                    doc_data = self.metadata[idx].copy()
+                    doc_data['similarity'] = float(score)
+                    similar_docs.append(doc_data)
+            
+            return similar_docs
+            
+        except Exception as e:
+            logging.error(f"[RAG] Error searching FAISS index: {e}")
+            return []
 
     def _combine_context(self, similar_docs: List[Dict]) -> str:
         context_parts = []
@@ -294,14 +351,76 @@ class RAGSystem:
                 context_part += f" ({metadata_str})"
             context_parts.append(context_part)
         return "\n\n".join(context_parts)
+
+    def get_stats(self) -> Dict[str, Any]:
+        """Get statistics about the FAISS vector store"""
+        stats = {
+            'total_embeddings': self.index.ntotal if self.index else 0,
+            'content_types': {},
+            'companies': {},
+            'sample_content': [],
+            'pdf_documents': set(),
+            'jsonl_evidence_count': 0,
+            'financial_knowledge_count': 0
+        }
+        
+        for doc in self.metadata[:100]:  # Limit to first 100 for performance
+            content_type = doc.get('content_type', 'unknown')
+            stats['content_types'][content_type] = stats['content_types'].get(content_type, 0) + 1
+            
+            metadata = doc.get('metadata', {})
+            company = metadata.get('company')
+            if company:
+                stats['companies'][company] = stats['companies'].get(company, 0) + 1
+            
+            doc_name = metadata.get('doc_name')
+            if doc_name and doc_name.endswith('.pdf'):
+                stats['pdf_documents'].add(doc_name)
+            
+            if content_type == 'jsonl_evidence':
+                stats['jsonl_evidence_count'] += 1
+            elif content_type == 'financial_knowledge':
+                stats['financial_knowledge_count'] += 1
+            
+            if len(stats['sample_content']) < 5:
+                content = doc.get('content', '')
+                stats['sample_content'].append({
+                    'content_type': content_type,
+                    'content_preview': content[:200] + "..." if len(content) > 200 else content,
+                    'metadata': metadata
+                })
+        
+        stats['pdf_documents'] = list(stats['pdf_documents'])
+        stats['total_pdf_documents'] = len(stats['pdf_documents'])
+        
+        return stats
+
+    def clear_all_data(self):
+        """Clear all data from FAISS index"""
+        try:
+            # Reset FAISS index
+            self.index = faiss.IndexFlatIP(self.embedding_dim)
+            self.metadata = []
+            
+            # Remove saved files
+            if os.path.exists(self.faiss_index_path):
+                os.remove(self.faiss_index_path)
+            if os.path.exists(self.metadata_path):
+                os.remove(self.metadata_path)
+                
+            logging.info("[RAG] Cleared all FAISS data")
+            return True
+            
+        except Exception as e:
+            logging.error(f"[RAG] Error clearing FAISS data: {e}")
+            return False
     
     def initialize_financial_knowledge(self):
         """Initialize the RAG system with basic financial knowledge"""
         try:
             # Check if we already have embeddings
-            existing_count = VectorEmbedding.query.count()
-            if existing_count > 0:
-                logging.info(f"[RAG] Already initialized with {existing_count} embeddings")
+            if self.index.ntotal > 0:
+                logging.info(f"[RAG] Already initialized with {self.index.ntotal} embeddings")
                 return
             
             logging.info("[RAG] Initializing with financial knowledge base")
@@ -361,9 +480,8 @@ class RAGSystem:
                         content_type="financial_knowledge"
                     )
             
-            db.session.commit()
+            self._save_index()
             logging.info(f"[RAG] Initialized with {len(financial_knowledge)} financial knowledge entries")
             
         except Exception as e:
             logging.error(f"[RAG] Error initializing financial knowledge: {str(e)}")
-            db.session.rollback()

@@ -34,11 +34,13 @@ with app.app_context():
     def auto_ingest_rag_data():
         """Automatically ingest RAG data on server startup if not already present"""
         try:
-            from models import VectorEmbedding
             from rag_system import RAGSystem
             
-            # Check if we already have embeddings
-            existing_count = VectorEmbedding.query.count()
+            # Initialize RAG system
+            rag = RAGSystem()
+            
+            # Check if we already have embeddings in FAISS
+            existing_count = rag.index.ntotal if rag.index else 0
             
             if existing_count == 0:
                 logging.info("[STARTUP] No embeddings found. Starting automatic RAG data ingestion...")
@@ -68,10 +70,10 @@ with app.app_context():
                     logging.warning(f"[STARTUP] JSONL directory not found: {jsonl_dir}")
                 
                 # Final count
-                final_count = VectorEmbedding.query.count()
-                logging.info(f"[STARTUP] RAG data ingestion completed. Total embeddings: {final_count}")
+                final_count = rag.index.ntotal if rag.index else 0
+                logging.info(f"[STARTUP] RAG data ingestion completed. Total embeddings in FAISS: {final_count}")
             else:
-                logging.info(f"[STARTUP] RAG data already present ({existing_count} embeddings). Skipping ingestion.")
+                logging.info(f"[STARTUP] FAISS RAG data already present ({existing_count} embeddings). Skipping ingestion.")
                 
         except Exception as e:
             logging.error(f"[STARTUP] Error during automatic RAG ingestion: {str(e)}")
@@ -102,13 +104,12 @@ def handle_chat():
         logging.info(f'Received message: {user_message}')
 
         # Initialize RAG system with financial knowledge if needed
-        from models import VectorEmbedding
-        if VectorEmbedding.query.count() == 0:
+        if chatbot.rag_system.index.ntotal == 0:
             try:
                 chatbot.rag_system.initialize_financial_knowledge()
-                logging.info("RAG system initialized from chat endpoint")
+                logging.info("FAISS RAG system initialized from chat endpoint")
             except Exception as e:
-                logging.error(f"Error initializing RAG in chat endpoint: {str(e)}")
+                logging.error(f"Error initializing FAISS RAG in chat endpoint: {str(e)}")
 
         # Process message through chatbot
         response = chatbot.process_message(user_message)
@@ -146,8 +147,7 @@ def ingest_data():
         )
 
         # Count total embeddings after ingestion
-        from models import VectorEmbedding
-        total_embeddings = VectorEmbedding.query.count()
+        total_embeddings = rag.index.ntotal if rag.index else 0
 
         logging.info(f"Data ingestion completed. Total embeddings: {total_embeddings}")
 
@@ -174,8 +174,7 @@ def force_ingest():
         rag = RAGSystem()
 
         # Get initial count
-        from models import VectorEmbedding
-        initial_count = VectorEmbedding.query.count()
+        initial_count = rag.index.ntotal if rag.index else 0
 
         # Force ingest with very small limits to avoid timeout
         logging.info("[FORCE-INGEST] Starting lightweight forced ingestion...")
@@ -212,11 +211,11 @@ def force_ingest():
                 except Exception as jsonl_error:
                     logging.error(f"[FORCE-INGEST] Failed to process {jf}: {jsonl_error}")
 
-        # Commit changes
-        db.session.commit()
+        # Save FAISS index
+        rag._save_index()
 
         # Final count
-        final_count = VectorEmbedding.query.count()
+        final_count = rag.index.ntotal if rag.index else 0
         processed_count = final_count - initial_count
 
         logging.info(f"[FORCE-INGEST] Completed. Processed {processed_count} new embeddings")
@@ -233,7 +232,6 @@ def force_ingest():
 
     except Exception as e:
         logging.error(f"Error during force ingestion: {str(e)}")
-        db.session.rollback()
         return jsonify({
             'status': 'error',
             'message': f'Force ingestion failed: {str(e)}',
@@ -242,69 +240,17 @@ def force_ingest():
 
 @app.route('/verify-rag', methods=['GET'])
 def verify_rag():
-    """Verify RAG data ingestion with detailed statistics"""
+    """Verify RAG data ingestion with detailed statistics using FAISS"""
     try:
-        from models import VectorEmbedding
-        import json
-
-        # Get all embeddings
-        embeddings = VectorEmbedding.query.all()
-
-        # Statistics
-        stats = {
-            'total_embeddings': len(embeddings),
-            'content_types': {},
-            'companies': {},
-            'sample_content': [],
-            'pdf_documents': set(),
-            'jsonl_evidence_count': 0,
-            'financial_knowledge_count': 0
-        }
-
-        for embedding in embeddings[:100]:  # Limit to first 100 for performance
-            # Count by content type
-            content_type = embedding.content_type or 'unknown'
-            stats['content_types'][content_type] = stats['content_types'].get(content_type, 0) + 1
-
-            # Parse metadata if available
-            if embedding.doc_metadata:
-                try:
-                    metadata = json.loads(embedding.doc_metadata)
-
-                    # Count companies
-                    company = metadata.get('company')
-                    if company:
-                        stats['companies'][company] = stats['companies'].get(company, 0) + 1
-
-                    # Track PDF documents
-                    doc_name = metadata.get('doc_name')
-                    if doc_name and doc_name.endswith('.pdf'):
-                        stats['pdf_documents'].add(doc_name)
-
-                except json.JSONDecodeError:
-                    pass
-
-            # Count specific content types
-            if content_type == 'jsonl_evidence':
-                stats['jsonl_evidence_count'] += 1
-            elif content_type == 'financial_knowledge':
-                stats['financial_knowledge_count'] += 1
-
-            # Add sample content for verification
-            if len(stats['sample_content']) < 5:
-                stats['sample_content'].append({
-                    'content_type': content_type,
-                    'content_preview': embedding.content[:200] + "..." if len(embedding.content) > 200 else embedding.content,
-                    'metadata': json.loads(embedding.doc_metadata) if embedding.doc_metadata else None
-                })
-
-        # Convert set to list for JSON serialization
-        stats['pdf_documents'] = list(stats['pdf_documents'])
-        stats['total_pdf_documents'] = len(stats['pdf_documents'])
+        from rag_system import RAGSystem
+        rag = RAGSystem()
+        
+        # Get statistics from FAISS
+        stats = rag.get_stats()
 
         return jsonify({
             'status': 'success',
-            'message': 'RAG verification completed',
+            'message': 'RAG verification completed using FAISS',
             'statistics': stats,
             'timestamp': datetime.utcnow().isoformat()
         })
@@ -319,33 +265,38 @@ def verify_rag():
 
 @app.route('/clear-rag', methods=['POST'])
 def clear_rag():
-    """Clear all RAG data to test fresh ingestion"""
+    """Clear all RAG data from FAISS to test fresh ingestion"""
     try:
-        from models import VectorEmbedding
+        from rag_system import RAGSystem
+        rag = RAGSystem()
         
         # Count existing embeddings
-        existing_count = VectorEmbedding.query.count()
-        logging.info(f"[CLEAR] Found {existing_count} embeddings to clear")
+        existing_count = rag.index.ntotal if rag.index else 0
+        logging.info(f"[CLEAR] Found {existing_count} embeddings to clear from FAISS")
         
-        # Delete all embeddings
-        VectorEmbedding.query.delete()
-        db.session.commit()
+        # Clear FAISS data
+        success = rag.clear_all_data()
         
-        logging.info("[CLEAR] All RAG data cleared successfully")
-        
-        return jsonify({
-            'status': 'success',
-            'message': f'Successfully cleared {existing_count} embeddings from RAG system',
-            'embeddings_cleared': existing_count,
-            'timestamp': datetime.utcnow().isoformat()
-        })
+        if success:
+            logging.info("[CLEAR] All FAISS RAG data cleared successfully")
+            return jsonify({
+                'status': 'success',
+                'message': f'Successfully cleared {existing_count} embeddings from FAISS vector store',
+                'embeddings_cleared': existing_count,
+                'timestamp': datetime.utcnow().isoformat()
+            })
+        else:
+            return jsonify({
+                'status': 'error',
+                'message': 'Failed to clear FAISS data',
+                'timestamp': datetime.utcnow().isoformat()
+            }), 500
         
     except Exception as e:
-        logging.error(f"Error clearing RAG data: {str(e)}")
-        db.session.rollback()
+        logging.error(f"Error clearing FAISS RAG data: {str(e)}")
         return jsonify({
             'status': 'error',
-            'message': f'Failed to clear RAG data: {str(e)}',
+            'message': f'Failed to clear FAISS RAG data: {str(e)}',
             'timestamp': datetime.utcnow().isoformat()
         }), 500
 
