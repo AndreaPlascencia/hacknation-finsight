@@ -296,6 +296,166 @@ class RAGSystem:
 
     # ====== Carga completa de FinanceBench local ======
 
+    def select_relevant_pdfs(self, query: str, pdf_dir: str = "./data/pdfs", max_pdfs: int = 10) -> List[str]:
+        """Select most relevant PDFs based on user query"""
+        try:
+            import os
+            import glob
+            
+            # Get all PDF files
+            all_pdfs = glob.glob(os.path.join(pdf_dir, "*.pdf"))
+            
+            # Extract company symbols and keywords from query
+            query_lower = query.lower()
+            
+            # Common company mappings
+            company_mappings = {
+                'apple': ['APPLE'], 'aapl': ['APPLE'],
+                'microsoft': ['MICROSOFT'], 'msft': ['MICROSOFT'],
+                'amazon': ['AMAZON'], 'amzn': ['AMAZON'],
+                'google': ['GOOGLE', 'ALPHABET'], 'googl': ['GOOGLE', 'ALPHABET'], 'alphabet': ['ALPHABET'],
+                'tesla': ['TESLA'], 'tsla': ['TESLA'],
+                '3m': ['3M'], 'mmm': ['3M'],
+                'adobe': ['ADOBE'], 'adbe': ['ADOBE'],
+                'amd': ['AMD'],
+                'activision': ['ACTIVISION'], 'atvi': ['ACTIVISION'],
+                'best buy': ['BESTBUY'], 'bby': ['BESTBUY'],
+                'american express': ['AMERICANEXPRESS'], 'axp': ['AMERICANEXPRESS'],
+                'american water': ['AMERICANWATER'], 'awk': ['AMERICANWATER'],
+                'aes': ['AES'],
+                'amcor': ['AMCOR'],
+                'block': ['BLOCK'], 'sq': ['BLOCK']
+            }
+            
+            # Find relevant companies mentioned in query
+            relevant_companies = set()
+            for keyword, companies in company_mappings.items():
+                if keyword in query_lower:
+                    relevant_companies.update(companies)
+            
+            # If no specific companies mentioned, look for year/time period
+            current_year = 2024
+            relevant_years = []
+            
+            # Extract years from query
+            import re
+            year_matches = re.findall(r'\b(20\d{2})\b', query)
+            if year_matches:
+                relevant_years = [int(year) for year in year_matches]
+            else:
+                # Look for relative time indicators
+                if any(term in query_lower for term in ['recent', 'latest', 'current', 'new']):
+                    relevant_years = [2022, 2023, 2024]
+                elif any(term in query_lower for term in ['old', 'historical', 'past']):
+                    relevant_years = [2015, 2016, 2017, 2018]
+            
+            # Score PDFs based on relevance
+            pdf_scores = []
+            for pdf_path in all_pdfs:
+                filename = os.path.basename(pdf_path).upper()
+                score = 0
+                
+                # Company relevance
+                if relevant_companies:
+                    for company in relevant_companies:
+                        if company in filename:
+                            score += 10
+                else:
+                    # If no specific company, give some points to major companies
+                    major_companies = ['APPLE', 'MICROSOFT', 'AMAZON', 'GOOGLE', 'TESLA', '3M']
+                    for company in major_companies:
+                        if company in filename:
+                            score += 3
+                
+                # Year relevance
+                if relevant_years:
+                    for year in relevant_years:
+                        if str(year) in filename:
+                            score += 5
+                else:
+                    # Prefer recent years if no specific year mentioned
+                    for year in [2022, 2023, 2024]:
+                        if str(year) in filename:
+                            score += 2
+                
+                # Document type preference (10K > 10Q > others)
+                if '10K' in filename:
+                    score += 3
+                elif '10Q' in filename:
+                    score += 2
+                elif 'EARNINGS' in filename:
+                    score += 1
+                
+                pdf_scores.append((pdf_path, score))
+            
+            # Sort by score and select top PDFs
+            pdf_scores.sort(key=lambda x: x[1], reverse=True)
+            selected_pdfs = [pdf_path for pdf_path, score in pdf_scores[:max_pdfs] if score > 0]
+            
+            # If no relevant PDFs found, select some recent major company PDFs
+            if not selected_pdfs:
+                fallback_patterns = ['APPLE_202', 'MICROSOFT_202', 'AMAZON_202', '3M_202', 'TESLA_202']
+                for pattern in fallback_patterns:
+                    matches = [pdf for pdf in all_pdfs if pattern in os.path.basename(pdf).upper()]
+                    if matches:
+                        selected_pdfs.extend(matches[:2])
+                        if len(selected_pdfs) >= max_pdfs:
+                            break
+                selected_pdfs = selected_pdfs[:max_pdfs]
+            
+            logging.info(f"[RAG] Selected {len(selected_pdfs)} relevant PDFs for query: {query[:100]}...")
+            for pdf in selected_pdfs:
+                logging.info(f"[RAG] - {os.path.basename(pdf)}")
+            
+            return selected_pdfs
+            
+        except Exception as e:
+            logging.error(f"[RAG] Error selecting relevant PDFs: {e}")
+            # Fallback to first few PDFs
+            all_pdfs = glob.glob(os.path.join(pdf_dir, "*.pdf"))
+            return all_pdfs[:max_pdfs]
+
+    def ingest_relevant_pdfs_for_query(self, query: str, pdf_dir: str = "./data/pdfs", max_pdfs: int = 5):
+        """Ingest only the most relevant PDFs for a specific query"""
+        try:
+            selected_pdfs = self.select_relevant_pdfs(query, pdf_dir, max_pdfs)
+            
+            logging.info(f"[RAG] Starting intelligent PDF ingestion for query-relevant documents")
+            
+            processed_count = 0
+            for pdf_path in selected_pdfs:
+                try:
+                    logging.info(f"[RAG] Processing relevant PDF: {os.path.basename(pdf_path)}")
+                    self.ingest_pdf_file_limited(pdf_path, max_pages=5)
+                    processed_count += 1
+                except Exception as e:
+                    logging.error(f"[RAG] Failed to process {pdf_path}: {e}")
+            
+            # Also process JSONL files
+            jsonl_dir = "./data/jsonl"
+            if os.path.exists(jsonl_dir):
+                jsonl_files = glob.glob(os.path.join(jsonl_dir, "*.jsonl"))
+                for jsonl_file in jsonl_files:
+                    try:
+                        self.ingest_jsonl_evidence_file_limited(jsonl_file, max_records=30)
+                    except Exception as e:
+                        logging.error(f"[RAG] Failed to process JSONL {jsonl_file}: {e}")
+            
+            self._save_index()
+            
+            total_embeddings = self.index.ntotal if self.index else 0
+            logging.info(f"[RAG] Intelligent ingestion completed. Processed {processed_count} PDFs. Total embeddings: {total_embeddings}")
+            
+            return {
+                'processed_pdfs': processed_count,
+                'selected_files': [os.path.basename(pdf) for pdf in selected_pdfs],
+                'total_embeddings': total_embeddings
+            }
+            
+        except Exception as e:
+            logging.error(f"[RAG] Error in intelligent PDF ingestion: {e}")
+            return {'error': str(e)}
+
     def ingest_all_local_financebench(self, pdf_dir: str = "./data/pdfs", jsonl_dir: str = "./data/jsonl"):
         """Carga todos los PDFs y JSONL de las rutas dadas"""
         logging.info(f"[RAG] Iniciando ingesta de PDFs desde {pdf_dir}")

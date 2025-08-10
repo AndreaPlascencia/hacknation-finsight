@@ -229,17 +229,77 @@ def force_ingest():
             'timestamp': datetime.utcnow().isoformat()
         }), 500
 
+@app.route('/ingest-relevant-pdfs', methods=['POST'])
+def ingest_relevant_pdfs():
+    """Process only the most relevant PDFs based on a query"""
+    try:
+        from rag_system import RAGSystem
+        
+        data = request.get_json() or {}
+        query = data.get('query', '')
+        max_pdfs = data.get('max_pdfs', 5)
+        
+        if not query:
+            return jsonify({
+                'status': 'error',
+                'message': 'Query is required to select relevant PDFs',
+                'timestamp': datetime.utcnow().isoformat()
+            }), 400
+
+        rag = RAGSystem()
+        initial_count = rag.index.ntotal if rag.index else 0
+
+        logging.info(f"[SMART-INGEST] Processing relevant PDFs for query: {query[:100]}...")
+
+        # Ingest relevant PDFs based on query
+        result = rag.ingest_relevant_pdfs_for_query(query, max_pdfs=max_pdfs)
+        
+        if 'error' in result:
+            return jsonify({
+                'status': 'error',
+                'message': f'Smart ingestion failed: {result["error"]}',
+                'timestamp': datetime.utcnow().isoformat()
+            }), 500
+
+        final_count = rag.index.ntotal if rag.index else 0
+        new_embeddings = final_count - initial_count
+
+        return jsonify({
+            'status': 'success',
+            'message': f'Smart ingestion completed! Processed {result["processed_pdfs"]} relevant PDFs.',
+            'query': query,
+            'selection_info': {
+                'processed_pdfs': result['processed_pdfs'],
+                'selected_files': result['selected_files'],
+                'max_pdfs_requested': max_pdfs
+            },
+            'embeddings': {
+                'initial': initial_count,
+                'final': final_count,
+                'new_added': new_embeddings
+            },
+            'timestamp': datetime.utcnow().isoformat()
+        })
+
+    except Exception as e:
+        logging.error(f"[SMART-INGEST] Error during smart processing: {str(e)}")
+        return jsonify({
+            'status': 'error',
+            'message': f'Smart ingestion failed: {str(e)}',
+            'timestamp': datetime.utcnow().isoformat()
+        }), 500
+
 @app.route('/ingest-all-pdfs', methods=['POST'])
 def ingest_all_pdfs():
-    """Process ALL PDFs in the directory - complete vectorization"""
+    """Process ALL PDFs in the directory - complete vectorization (reduced batch size)"""
     try:
         from rag_system import RAGSystem
         import os
         import glob
 
         data = request.get_json() or {}
-        batch_size = data.get('batch_size', 10)  # Process in batches
-        max_pages_per_pdf = data.get('max_pages', 5)  # Limit pages per PDF
+        batch_size = data.get('batch_size', 5)  # Reduced batch size to prevent timeouts
+        max_pages_per_pdf = data.get('max_pages', 3)  # Reduced pages per PDF
 
         rag = RAGSystem()
         initial_count = rag.index.ntotal if rag.index else 0
@@ -256,12 +316,12 @@ def ingest_all_pdfs():
         pdf_files = sorted(glob.glob(os.path.join(pdf_dir, "*.pdf")))
         total_pdfs = len(pdf_files)
 
-        logging.info(f"[INGEST-ALL] Found {total_pdfs} PDF files to process")
+        logging.info(f"[INGEST-ALL] Found {total_pdfs} PDF files to process (batch size: {batch_size})")
 
         processed_files = []
         failed_files = []
 
-        # Process in batches to avoid timeouts
+        # Process in smaller batches to avoid timeouts
         for i, pdf_file in enumerate(pdf_files[:batch_size], 1):
             try:
                 filename = os.path.basename(pdf_file)
@@ -275,13 +335,13 @@ def ingest_all_pdfs():
                 logging.error(f"[INGEST-ALL] Failed to process {pdf_file}: {e}")
                 failed_files.append(os.path.basename(pdf_file))
 
-        # Process JSONL files too
+        # Process fewer JSONL records
         jsonl_dir = "./data/jsonl"
         if os.path.exists(jsonl_dir):
             jsonl_files = glob.glob(os.path.join(jsonl_dir, "*.jsonl"))
             for jsonl_file in jsonl_files:
                 try:
-                    rag.ingest_jsonl_evidence_file_limited(jsonl_file, max_records=50)
+                    rag.ingest_jsonl_evidence_file_limited(jsonl_file, max_records=20)  # Reduced records
                     processed_files.append(os.path.basename(jsonl_file))
                 except Exception as e:
                     logging.error(f"[INGEST-ALL] Failed to process JSONL {jsonl_file}: {e}")

@@ -8,6 +8,37 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .action-group {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+
+        .smart-ingest-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .smart-query-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .smart-query-input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+    </style>
 </head>
 <body>
     <div class="container-fluid h-100">
@@ -26,19 +57,19 @@
                     <div class="p-3">
                         <h6 class="text-muted mb-3">Quick Actions</h6>
                         <div class="d-grid gap-2">
-                            <button class="btn btn-outline-secondary btn-sm quick-action" 
+                            <button class="btn btn-outline-secondary btn-sm quick-action"
                                     data-message="What are Apple's most recent revenues?">
                                 <i class="fas fa-dollar-sign me-2"></i>Revenue Query
                             </button>
-                            <button class="btn btn-outline-secondary btn-sm quick-action" 
+                            <button class="btn btn-outline-secondary btn-sm quick-action"
                                     data-message="Show me Microsoft's profit margins for the last 4 quarters">
                                 <i class="fas fa-percent me-2"></i>Margin Analysis
                             </button>
-                            <button class="btn btn-outline-secondary btn-sm quick-action" 
+                            <button class="btn btn-outline-secondary btn-sm quick-action"
                                     data-message="Predict Tesla's revenue for the next 3 quarters">
                                 <i class="fas fa-crystal-ball me-2"></i>Revenue Forecast
                             </button>
-                            <button class="btn btn-outline-secondary btn-sm quick-action" 
+                            <button class="btn btn-outline-secondary btn-sm quick-action"
                                     data-message="Compare Amazon and Google's earnings per share">
                                 <i class="fas fa-balance-scale me-2"></i>EPS Comparison
                             </button>
@@ -58,6 +89,14 @@
                             <button class="btn btn-outline-primary btn-sm" id="ingestAllBtn" onclick="ingestAllPDFs()">
                                 <i class="fas fa-file-pdf me-2"></i>Ingest All PDFs
                             </button>
+                            <div class="action-group">
+                                <h4>🎯 Smart PDF Ingestion</h4>
+                                <div class="smart-ingest-container">
+                                    <input type="text" id="smartIngestQuery" placeholder="Enter your query to find relevant PDFs (e.g., 'Apple 2022 revenue', 'Tesla earnings')" class="smart-query-input">
+                                    <button onclick="smartIngestPDFs()" id="smartIngestBtn" class="btn btn-outline-primary btn-sm">Smart Ingest</button>
+                                </div>
+                                <small>💡 This will automatically select and ingest only the PDFs most relevant to your query</small>
+                            </div>
                         </div>
                     </div>
 
@@ -97,8 +136,8 @@
                             <div class="card-body text-center">
                                 <i class="fas fa-robot fa-3x text-primary mb-3"></i>
                                 <h5>Welcome to the Financial AI Assistant</h5>
-                                <p class="mb-0">Ask me about financial data, KPIs, forecasts or company analysis. 
-                                I can help you with FinanceBench queries, extract key performance indicators, 
+                                <p class="mb-0">Ask me about financial data, KPIs, forecasts or company analysis.
+                                I can help you with FinanceBench queries, extract key performance indicators,
                                 and provide financial forecasts.</p>
                             </div>
                         </div>
@@ -119,9 +158,9 @@
                 <div class="border-top p-3 bg-dark">
                     <form id="message-form" class="d-flex gap-2">
                         <div class="flex-grow-1">
-                            <input type="text" 
-                                   class="form-control" 
-                                   id="message-input" 
+                            <input type="text"
+                                   class="form-control"
+                                   id="message-input"
                                    placeholder="Ask about financial data, KPIs or forecasts..."
                                    autocomplete="off">
                         </div>
@@ -170,7 +209,7 @@
                 // Quick action buttons
                 document.querySelectorAll('.quick-action').forEach(button => {
                     button.addEventListener('click', (e) => {
-                        const message = e.target.getAttribute('data-message') || 
+                        const message = e.target.getAttribute('data-message') ||
                                        e.target.closest('.quick-action').getAttribute('data-message');
                         document.getElementById('message-input').value = message;
                         this.sendMessage();
@@ -252,7 +291,7 @@
                     `;
                 } else {
                     const hasCharts = data && data.has_charts;
-                    const chartButton = hasCharts ? 
+                    const chartButton = hasCharts ?
                         `<button class="btn btn-outline-light btn-sm mt-2" onclick="chatBot.showChart(${JSON.stringify(data).replace(/"/g, '&quot;')})">
                             <i class="fas fa-chart-line me-1"></i>View Chart
                         </button>` : '';
@@ -368,8 +407,8 @@
                             <div class="card-body text-center">
                                 <i class="fas fa-robot fa-3x text-primary mb-3"></i>
                                 <h5>Welcome to the Financial AI Assistant</h5>
-                                <p class="mb-0">Ask me about financial data, KPIs, forecasts or company analysis. 
-                                I can help you with FinanceBench queries, extract key performance indicators, 
+                                <p class="mb-0">Ask me about financial data, KPIs, forecasts or company analysis.
+                                I can help you with FinanceBench queries, extract key performance indicators,
                                 and provide financial forecasts.</p>
                             </div>
                         </div>
@@ -664,62 +703,86 @@
             });
         }
 
+        function smartIngestPDFs() {
+            const smartBtn = document.getElementById('smartIngestBtn');
+            const queryInput = document.getElementById('smartIngestQuery');
+            const query = queryInput.value.trim();
+
+            if (!query) {
+                chatBot.addMessage('❌ Please enter a query to find relevant PDFs', 'bot');
+                return;
+            }
+
+            const originalText = smartBtn.textContent;
+
+            // Disable button and show loading state
+            smartBtn.disabled = true;
+            smartBtn.textContent = 'Analyzing...';
+
+            chatBot.addMessage(`🎯 Smart ingesting PDFs relevant to: "${query}"`, 'bot');
+
+            fetch('/ingest-relevant-pdfs', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    query: query,
+                    max_pdfs: 5
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    chatBot.addMessage(`✅ ${data.message}\n🎯 Query: "${data.query}"\n📊 Selected files: ${data.selection_info.selected_files.join(', ')}\n📊 Total embeddings: ${data.embeddings.final}\n🆕 New embeddings: ${data.embeddings.new_added}`, 'bot');
+                    // Clear the input after successful ingestion
+                    queryInput.value = '';
+                } else {
+                    chatBot.addMessage(`❌ Smart ingestion failed: ${data.message}`, 'bot');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                chatBot.addMessage('❌ Error during smart ingestion', 'bot');
+            })
+            .finally(() => {
+                // Re-enable button
+                smartBtn.disabled = false;
+                smartBtn.textContent = originalText;
+            });
+        }
+
         function ingestAllPDFs() {
             const ingestBtn = document.getElementById('ingestAllBtn');
             const originalText = ingestBtn.textContent;
 
             // Disable button and show loading state
             ingestBtn.disabled = true;
-            ingestBtn.textContent = 'Vectorizing...';
+            ingestBtn.textContent = 'Processing...';
 
-            chatBot.addMessage('🚀 Starting complete PDF vectorization process...', 'bot');
-
-            // Configuration for batch processing
-            const batchConfig = {
-                batch_size: 15,  // Process 15 PDFs per batch
-                max_pages: 3     // Max 3 pages per PDF to avoid timeouts
-            };
+            chatBot.addMessage('🔄 Processing all PDFs (reduced batch to prevent timeouts)...', 'bot');
 
             fetch('/ingest-all-pdfs', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(batchConfig)
+                body: JSON.stringify({
+                    batch_size: 5,  // Reduced batch size
+                    max_pages: 3    // Reduced pages per PDF
+                })
             })
             .then(response => response.json())
             .then(data => {
                 if (data.status === 'success') {
-                    let message = `✅ **Batch Vectorization Complete!**\n\n`;
-                    message += `📁 **Files Processed:** ${data.batch_info.processed_in_batch} files\n`;
-                    message += `📊 **Embeddings Added:** ${data.embeddings.new_added}\n`;
-                    message += `📈 **Total Embeddings:** ${data.embeddings.final}\n`;
-                    message += `📋 **Available PDFs:** ${data.batch_info.total_pdfs_available}\n\n`;
-
-                    if (data.files.processed.length > 0) {
-                        message += `✅ **Successfully processed:**\n`;
-                        data.files.processed.slice(0, 5).forEach(file => {
-                            message += `  • ${file}\n`;
-                        });
-                        if (data.files.processed.length > 5) {
-                            message += `  • ... and ${data.files.processed.length - 5} more files\n`;
-                        }
-                    }
-
-                    if (data.files.failed.length > 0) {
-                        message += `\n❌ **Failed files:** ${data.files.failed.length}\n`;
-                    }
-
-                    message += `\n💡 **${data.next_steps}**`;
-
-                    chatBot.addMessage(message, 'bot');
+                    chatBot.addMessage(`✅ ${data.message}\n📊 Processed: ${data.batch_info.processed_in_batch} files\n📊 Total embeddings: ${data.embeddings.final}\n🆕 New embeddings: ${data.embeddings.new_added}\n📁 Files: ${data.files.processed.join(', ')}`, 'bot');
                 } else {
-                    chatBot.addMessage(`❌ Vectorization failed: ${data.message}`, 'bot');
+                    chatBot.addMessage(`❌ Batch processing failed: ${data.message}`, 'bot');
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                chatBot.addMessage('❌ Error during PDF vectorization', 'bot');
+                chatBot.addMessage('❌ Error during batch processing', 'bot');
             })
             .finally(() => {
                 // Re-enable button
