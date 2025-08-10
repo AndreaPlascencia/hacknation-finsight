@@ -115,6 +115,9 @@
                         <button type="button" class="btn btn-success" id="ingest-button" onclick="ingestData()">
                             <i class="fas fa-download me-1"></i>Ingestar Datos
                         </button>
+                        <button type="button" class="btn btn-info" id="verifyBtn" onclick="verifyRAG()">
+                            <i class="fas fa-search me-1"></i>Verificar Datos RAG
+                        </button>
                     </form>
                 </div>
             </div>
@@ -526,6 +529,44 @@
             } finally {
                 ingestButton.disabled = false;
                 ingestButton.innerHTML = '<i class="fas fa-download me-1"></i>Ingestar Datos';
+            }
+        }
+
+        // Función para verificar datos RAG
+        async function verifyRAG() {
+            const verifyButton = document.getElementById('verifyBtn');
+            verifyButton.disabled = true;
+            verifyButton.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Verificando...';
+
+            try {
+                const response = await fetch('/api/verify-rag', {
+                    method: 'POST',
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    // Mostrar estadísticas en un alert o en un área designada en el HTML
+                    let statsMessage = 'Estadísticas de datos RAG:\n\n';
+                    if (data.total_documents) {
+                        statsMessage += `- Documentos Totales: ${data.total_documents}\n`;
+                    }
+                    if (data.documents_processed) {
+                        statsMessage += `- Documentos Procesados: ${data.documents_processed}\n`;
+                    }
+                    if (data.tokens_generated) {
+                        statsMessage += `- Tokens Generados: ${data.tokens_generated}\n`;
+                    }
+                    if (data.embedding_model) {
+                        statsMessage += `- Modelo de Embedding: ${data.embedding_model}\n`;
+                    }
+                    alert(statsMessage);
+                } else {
+                    alert('Error al verificar datos RAG: ' + data.message);
+                }
+            } catch (error) {
+                alert('Error de conexión al verificar datos RAG: ' + error.message);
+            } finally {
+                verifyButton.disabled = false;
+                verifyButton.innerHTML = '<i class="fas fa-search me-1"></i>Verificar Datos RAG';
             }
         }
     </script>

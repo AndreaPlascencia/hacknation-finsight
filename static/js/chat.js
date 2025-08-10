@@ -415,10 +415,73 @@ function ingestData() {
     });
 }
 
+function verifyRAG() {
+    const verifyBtn = document.getElementById('verifyBtn');
+    const originalText = verifyBtn.textContent;
+
+    // Disable button and show loading state
+    verifyBtn.disabled = true;
+    verifyBtn.textContent = 'Verifying...';
+
+    fetch('/verify-rag', {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            const stats = data.statistics;
+            let message = `✅ RAG Verification Results:\n\n`;
+            message += `📊 Total Embeddings: ${stats.total_embeddings}\n`;
+            message += `📁 PDF Documents: ${stats.total_pdf_documents}\n`;
+            message += `📄 JSONL Evidence: ${stats.jsonl_evidence_count}\n`;
+            message += `🧠 Financial Knowledge: ${stats.financial_knowledge_count}\n\n`;
+            
+            message += `📈 Content Types:\n`;
+            for (const [type, count] of Object.entries(stats.content_types)) {
+                message += `  • ${type}: ${count}\n`;
+            }
+            
+            message += `\n🏢 Companies Found:\n`;
+            const topCompanies = Object.entries(stats.companies)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 10);
+            for (const [company, count] of topCompanies) {
+                message += `  • ${company}: ${count} chunks\n`;
+            }
+            
+            message += `\n📋 Sample Content Types:\n`;
+            for (const sample of stats.sample_content) {
+                message += `  • ${sample.content_type}: "${sample.content_preview}"\n`;
+            }
+
+            addMessage('system', message);
+        } else {
+            addMessage('system', `❌ RAG verification failed: ${data.message}`);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        addMessage('system', '❌ Error during RAG verification');
+    })
+    .finally(() => {
+        // Re-enable button
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = originalText;
+    });
+}
+
 // Add event listener for the ingest button
 document.addEventListener('DOMContentLoaded', (event) => {
     const ingestButton = document.getElementById('ingestBtn');
     if (ingestButton) {
         ingestButton.addEventListener('click', ingestData);
+    }
+    
+    const verifyButton = document.getElementById('verifyBtn');
+    if (verifyButton) {
+        verifyButton.addEventListener('click', verifyRAG);
     }
 });
