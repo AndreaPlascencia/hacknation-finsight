@@ -42,10 +42,10 @@
                                     data-message="Compare Amazon and Google's earnings per share">
                                 <i class="fas fa-balance-scale me-2"></i>EPS Comparison
                             </button>
-                            
+
                             <hr class="my-3">
                             <h6 class="text-muted mb-2 small">RAG Management</h6>
-                            
+
                             <button class="btn btn-outline-info btn-sm" id="verifyBtn" onclick="verifyRAG()">
                                 <i class="fas fa-search me-2"></i>Verify RAG
                             </button>
@@ -54,6 +54,9 @@
                             </button>
                             <button class="btn btn-outline-success btn-sm" id="forceIngestBtn" onclick="forceIngest()">
                                 <i class="fas fa-database me-2"></i>Force Ingest PDFs/JSONLs
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" id="ingestAllBtn" onclick="ingestAllPDFs()">
+                                <i class="fas fa-file-pdf me-2"></i>Ingest All PDFs
                             </button>
                         </div>
                     </div>
@@ -556,12 +559,12 @@
                     message += `📁 PDF Documents: ${stats.total_pdf_documents}\n`;
                     message += `📄 JSONL Evidence: ${stats.jsonl_evidence_count}\n`;
                     message += `🧠 Financial Knowledge: ${stats.financial_knowledge_count}\n\n`;
-                    
+
                     message += `📈 Content Types:\n`;
                     for (const [type, count] of Object.entries(stats.content_types)) {
                         message += `  • ${type}: ${count}\n`;
                     }
-                    
+
                     message += `\n🏢 Companies Found:\n`;
                     const topCompanies = Object.entries(stats.companies)
                         .sort(([,a], [,b]) => b - a)
@@ -634,50 +637,94 @@
             forceBtn.disabled = true;
             forceBtn.textContent = 'Processing...';
 
-            chatBot.addMessage('🔄 Starting lightweight PDF and JSONL ingestion (limited files/pages to avoid timeout)...', 'bot');
+            chatBot.addMessage('🔄 Force ingesting PDF and JSONL data...', 'bot');
 
             fetch('/force-ingest', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                },
-                // Add timeout to prevent hanging
-                signal: AbortSignal.timeout(25000) // 25 second timeout
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
                 }
-                return response.json();
             })
+            .then(response => response.json())
             .then(data => {
                 if (data.status === 'success') {
-                    let message = `✅ ${data.message}\n`;
-                    message += `📊 Initial: ${data.initial_embeddings}\n`;
-                    message += `📊 Final: ${data.final_embeddings}\n`;
-                    message += `🆕 New: ${data.new_embeddings}\n`;
-                    if (data.processed_files && data.processed_files.length > 0) {
-                        message += `📁 Processed files: ${data.processed_files.join(', ')}`;
-                    }
-                    chatBot.addMessage(message, 'bot');
+                    chatBot.addMessage(`✅ ${data.message}\n📊 Initial: ${data.initial_embeddings}\n📊 Final: ${data.final_embeddings}\n🆕 New: ${data.new_embeddings}`, 'bot');
                 } else {
                     chatBot.addMessage(`❌ Force ingestion failed: ${data.message}`, 'bot');
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                if (error.name === 'TimeoutError') {
-                    chatBot.addMessage('⏱️ Request timed out. The server may still be processing in the background.', 'bot');
-                } else if (error.message.includes('HTTP')) {
-                    chatBot.addMessage(`❌ Server error: ${error.message}`, 'bot');
-                } else {
-                    chatBot.addMessage(`❌ Network error during force ingestion: ${error.message}`, 'bot');
-                }
+                chatBot.addMessage('❌ Error during force ingestion', 'bot');
             })
             .finally(() => {
                 // Re-enable button
                 forceBtn.disabled = false;
                 forceBtn.textContent = originalText;
+            });
+        }
+
+        function ingestAllPDFs() {
+            const ingestBtn = document.getElementById('ingestAllBtn');
+            const originalText = ingestBtn.textContent;
+
+            // Disable button and show loading state
+            ingestBtn.disabled = true;
+            ingestBtn.textContent = 'Vectorizing...';
+
+            chatBot.addMessage('🚀 Starting complete PDF vectorization process...', 'bot');
+
+            // Configuration for batch processing
+            const batchConfig = {
+                batch_size: 15,  // Process 15 PDFs per batch
+                max_pages: 3     // Max 3 pages per PDF to avoid timeouts
+            };
+
+            fetch('/ingest-all-pdfs', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(batchConfig)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    let message = `✅ **Batch Vectorization Complete!**\n\n`;
+                    message += `📁 **Files Processed:** ${data.batch_info.processed_in_batch} files\n`;
+                    message += `📊 **Embeddings Added:** ${data.embeddings.new_added}\n`;
+                    message += `📈 **Total Embeddings:** ${data.embeddings.final}\n`;
+                    message += `📋 **Available PDFs:** ${data.batch_info.total_pdfs_available}\n\n`;
+
+                    if (data.files.processed.length > 0) {
+                        message += `✅ **Successfully processed:**\n`;
+                        data.files.processed.slice(0, 5).forEach(file => {
+                            message += `  • ${file}\n`;
+                        });
+                        if (data.files.processed.length > 5) {
+                            message += `  • ... and ${data.files.processed.length - 5} more files\n`;
+                        }
+                    }
+
+                    if (data.files.failed.length > 0) {
+                        message += `\n❌ **Failed files:** ${data.files.failed.length}\n`;
+                    }
+
+                    message += `\n💡 **${data.next_steps}**`;
+
+                    chatBot.addMessage(message, 'bot');
+                } else {
+                    chatBot.addMessage(`❌ Vectorization failed: ${data.message}`, 'bot');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                chatBot.addMessage('❌ Error during PDF vectorization', 'bot');
+            })
+            .finally(() => {
+                // Re-enable button
+                ingestBtn.disabled = false;
+                ingestBtn.textContent = originalText;
             });
         }
 

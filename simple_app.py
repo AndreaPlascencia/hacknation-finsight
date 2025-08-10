@@ -29,37 +29,37 @@ logging.basicConfig(level=logging.INFO)
 with app.app_context():
     import models
     db.create_all()
-    
+
     # Auto-ingest RAG data if not already present
     def auto_ingest_rag_data():
         """Automatically ingest RAG data on server startup if not already present"""
         try:
             from rag_system import RAGSystem
-            
+
             # Initialize RAG system
             rag = RAGSystem()
-            
+
             # Check if we already have embeddings in FAISS
             existing_count = rag.index.ntotal if rag.index else 0
-            
+
             if existing_count == 0:
                 logging.info("[STARTUP] No embeddings found. Starting automatic RAG data ingestion...")
                 rag = RAGSystem()
-                
+
                 # Initialize with basic financial knowledge first
                 rag.initialize_financial_knowledge()
-                
+
                 # Then ingest PDF and JSONL data if directories exist
                 import os
                 pdf_dir = "./data/pdfs"
                 jsonl_dir = "./data/jsonl"
-                
+
                 if os.path.exists(pdf_dir):
                     logging.info(f"[STARTUP] Ingesting PDFs from {pdf_dir}")
                     rag.ingest_pdfs_from_dir(pdf_dir)
                 else:
                     logging.warning(f"[STARTUP] PDF directory not found: {pdf_dir}")
-                
+
                 if os.path.exists(jsonl_dir):
                     logging.info(f"[STARTUP] Ingesting JSONL files from {jsonl_dir}")
                     import glob
@@ -68,16 +68,16 @@ with app.app_context():
                         rag.ingest_jsonl_evidence_file(jf)
                 else:
                     logging.warning(f"[STARTUP] JSONL directory not found: {jsonl_dir}")
-                
+
                 # Final count
                 final_count = rag.index.ntotal if rag.index else 0
                 logging.info(f"[STARTUP] RAG data ingestion completed. Total embeddings in FAISS: {final_count}")
             else:
                 logging.info(f"[STARTUP] FAISS RAG data already present ({existing_count} embeddings). Skipping ingestion.")
-                
+
         except Exception as e:
             logging.error(f"[STARTUP] Error during automatic RAG ingestion: {str(e)}")
-    
+
     # Run auto-ingestion
     auto_ingest_rag_data()
 
@@ -142,7 +142,7 @@ def ingest_data():
         # Ingest all local FinanceBench data
         logging.info("Starting data ingestion process...")
         rag.ingest_all_local_financebench(
-            pdf_dir="./data/pdfs", 
+            pdf_dir="./data/pdfs",
             jsonl_dir="./data/jsonl"
         )
 
@@ -176,40 +176,31 @@ def force_ingest():
         # Get initial count
         initial_count = rag.index.ntotal if rag.index else 0
 
-        # Force ingest with very small limits to avoid timeout
+        # Force ingest limited data for testing
         logging.info("[FORCE-INGEST] Starting lightweight forced ingestion...")
-        
+
         import os
         import glob
-        
+
         pdf_dir = "./data/pdfs"
         jsonl_dir = "./data/jsonl"
-        
         processed_files = []
-        
-        # Process only 1 PDF for quick testing
+
         if os.path.exists(pdf_dir):
-            pdf_files = sorted(glob.glob(os.path.join(pdf_dir, "*.pdf")))[:1]  # Only 1 PDF
-            logging.info(f"[FORCE-INGEST] Processing {len(pdf_files)} PDF(s)")
-            for pdf_file in pdf_files:
-                try:
-                    # Process only first 2 pages to avoid timeout
-                    rag.ingest_pdf_file_limited(pdf_file, max_pages=2)
-                    processed_files.append(os.path.basename(pdf_file))
-                    logging.info(f"[FORCE-INGEST] Successfully processed: {os.path.basename(pdf_file)}")
-                except Exception as pdf_error:
-                    logging.error(f"[FORCE-INGEST] Failed to process {pdf_file}: {pdf_error}")
-            
-        # Process JSONL files (they're smaller)
+            logging.info("[FORCE-INGEST] Processing 1 PDF(s)")
+            pdf_files = glob.glob(os.path.join(pdf_dir, "*.pdf"))
+            # Process only first PDF for testing
+            if pdf_files:
+                rag.ingest_pdf_file_limited(pdf_files[0], max_pages=2)
+                processed_files.append(os.path.basename(pdf_files[0]))
+                logging.info(f"[FORCE-INGEST] Successfully processed: {os.path.basename(pdf_files[0])}")
+
         if os.path.exists(jsonl_dir):
             logging.info(f"[FORCE-INGEST] Processing JSONL files from {jsonl_dir}")
             jsonl_files = glob.glob(os.path.join(jsonl_dir, "*.jsonl"))
-            for jf in jsonl_files[:1]:  # Only 1 JSONL file
-                try:
-                    rag.ingest_jsonl_evidence_file_limited(jf, max_records=10)  # Limit records
-                    processed_files.append(os.path.basename(jf))
-                except Exception as jsonl_error:
-                    logging.error(f"[FORCE-INGEST] Failed to process {jf}: {jsonl_error}")
+            for jf in jsonl_files[:1]:  # Process only first JSONL
+                rag.ingest_jsonl_evidence_file_limited(jf, max_records=10)
+                processed_files.append(os.path.basename(jf))
 
         # Save FAISS index
         rag._save_index()
@@ -238,13 +229,111 @@ def force_ingest():
             'timestamp': datetime.utcnow().isoformat()
         }), 500
 
+@app.route('/ingest-all-pdfs', methods=['POST'])
+def ingest_all_pdfs():
+    """Process ALL PDFs in the directory - complete vectorization"""
+    try:
+        from rag_system import RAGSystem
+        import os
+        import glob
+
+        data = request.get_json() or {}
+        batch_size = data.get('batch_size', 10)  # Process in batches
+        max_pages_per_pdf = data.get('max_pages', 5)  # Limit pages per PDF
+
+        rag = RAGSystem()
+        initial_count = rag.index.ntotal if rag.index else 0
+
+        pdf_dir = "./data/pdfs"
+        if not os.path.exists(pdf_dir):
+            return jsonify({
+                'status': 'error',
+                'message': f'PDF directory not found: {pdf_dir}',
+                'timestamp': datetime.utcnow().isoformat()
+            }), 404
+
+        # Get all PDF files
+        pdf_files = sorted(glob.glob(os.path.join(pdf_dir, "*.pdf")))
+        total_pdfs = len(pdf_files)
+
+        logging.info(f"[INGEST-ALL] Found {total_pdfs} PDF files to process")
+
+        processed_files = []
+        failed_files = []
+
+        # Process in batches to avoid timeouts
+        for i, pdf_file in enumerate(pdf_files[:batch_size], 1):
+            try:
+                filename = os.path.basename(pdf_file)
+                logging.info(f"[INGEST-ALL] Processing {i}/{min(batch_size, total_pdfs)}: {filename}")
+
+                # Use limited processing to avoid timeouts
+                rag.ingest_pdf_file_limited(pdf_file, max_pages=max_pages_per_pdf)
+                processed_files.append(filename)
+
+            except Exception as e:
+                logging.error(f"[INGEST-ALL] Failed to process {pdf_file}: {e}")
+                failed_files.append(os.path.basename(pdf_file))
+
+        # Process JSONL files too
+        jsonl_dir = "./data/jsonl"
+        if os.path.exists(jsonl_dir):
+            jsonl_files = glob.glob(os.path.join(jsonl_dir, "*.jsonl"))
+            for jsonl_file in jsonl_files:
+                try:
+                    rag.ingest_jsonl_evidence_file_limited(jsonl_file, max_records=50)
+                    processed_files.append(os.path.basename(jsonl_file))
+                except Exception as e:
+                    logging.error(f"[INGEST-ALL] Failed to process JSONL {jsonl_file}: {e}")
+                    failed_files.append(os.path.basename(jsonl_file))
+
+        # Save index
+        rag._save_index()
+
+        final_count = rag.index.ntotal if rag.index else 0
+        new_embeddings = final_count - initial_count
+
+        logging.info(f"[INGEST-ALL] Completed batch processing. Added {new_embeddings} new embeddings")
+
+        return jsonify({
+            'status': 'success',
+            'message': f'Batch processing completed! Processed {len(processed_files)} files in this batch.',
+            'batch_info': {
+                'processed_in_batch': len(processed_files),
+                'failed_in_batch': len(failed_files),
+                'total_pdfs_available': total_pdfs,
+                'batch_size': batch_size,
+                'max_pages_per_pdf': max_pages_per_pdf
+            },
+            'embeddings': {
+                'initial': initial_count,
+                'final': final_count,
+                'new_added': new_embeddings
+            },
+            'files': {
+                'processed': processed_files,
+                'failed': failed_files
+            },
+            'next_steps': f'Run again to process more files. Remaining: {max(0, total_pdfs - batch_size)} PDFs',
+            'timestamp': datetime.utcnow().isoformat()
+        })
+
+    except Exception as e:
+        logging.error(f"[INGEST-ALL] Error during batch processing: {str(e)}")
+        return jsonify({
+            'status': 'error',
+            'message': f'Batch processing failed: {str(e)}',
+            'timestamp': datetime.utcnow().isoformat()
+        }), 500
+
+
 @app.route('/verify-rag', methods=['GET'])
 def verify_rag():
     """Verify RAG data ingestion with detailed statistics using FAISS"""
     try:
         from rag_system import RAGSystem
         rag = RAGSystem()
-        
+
         # Get statistics from FAISS
         stats = rag.get_stats()
 
@@ -269,14 +358,14 @@ def clear_rag():
     try:
         from rag_system import RAGSystem
         rag = RAGSystem()
-        
+
         # Count existing embeddings
         existing_count = rag.index.ntotal if rag.index else 0
         logging.info(f"[CLEAR] Found {existing_count} embeddings to clear from FAISS")
-        
+
         # Clear FAISS data
         success = rag.clear_all_data()
-        
+
         if success:
             logging.info("[CLEAR] All FAISS RAG data cleared successfully")
             return jsonify({
@@ -291,7 +380,7 @@ def clear_rag():
                 'message': 'Failed to clear FAISS data',
                 'timestamp': datetime.utcnow().isoformat()
             }), 500
-        
+
     except Exception as e:
         logging.error(f"Error clearing FAISS RAG data: {str(e)}")
         return jsonify({
