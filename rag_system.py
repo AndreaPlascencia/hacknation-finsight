@@ -241,44 +241,94 @@ class RAGSystem:
                 logging.error(f"[RAG] Falló PDF {f}: {e}")
         self._save_index()
 
-    def ingest_pdf_file_limited(self, filepath: str, max_pages: int = 3):
-        """Ingest PDF with page limit to prevent timeouts"""
+    def ingest_pdf_file_completely_iterative(self, filepath: str, pages_per_batch: int = 10):
+        """Ingest complete PDF iteratively to avoid timeouts while ensuring completion"""
         if not os.path.isfile(filepath):
-            return
+            return {"error": "File not found", "processed_pages": 0}
+
         reader = PdfReader(filepath)
         doc_name = os.path.basename(filepath)
         company = _guess_company_from_filename(doc_name)
-
-        # Limit pages processed
         total_pages = len(reader.pages)
-        pages_to_process = min(total_pages, max_pages)
-        logging.info(f"[RAG] Processing {pages_to_process} pages from {doc_name}")
 
-        for page_idx in range(1, pages_to_process + 1):
-            page = reader.pages[page_idx - 1]
-            text = (page.extract_text() or "").strip()
-            if not text:
-                continue
+        # Check current status
+        status = self._load_processing_status()
+        start_page = 1
+        if doc_name in status and not status[doc_name].get("is_complete", False):
+            start_page = status[doc_name]["current_page"] + 1
+            logging.info(f"[RAG-ITERATIVE] Resuming {doc_name} from page {start_page}")
+        elif doc_name in status and status[doc_name].get("is_complete", False):
+            logging.info(f"[RAG-ITERATIVE] Document {doc_name} already completed ({total_pages}/{total_pages} pages)")
+            return {
+                "doc_name": doc_name,
+                "total_pages": total_pages,
+                "is_complete": True,
+                "message": "Document already fully processed"
+            }
 
-            # Smaller chunks for faster processing
-            chunks = self._chunk_text(text, max_chars=2000, overlap=150)
-            for i, ch in enumerate(chunks[:3], start=1):  # Limit chunks per page
-                metadata = {
-                    "doc_name": doc_name,
-                    "company": company,
-                    "page_num": page_idx,
-                    "chunk": i,
-                    "source_path": os.path.abspath(filepath),
-                }
-                emb = self._get_embedding(ch)
-                if emb is not None:
-                    self._save_embedding(ch, emb, metadata, content_type="pdf_page")
+        logging.info(f"[RAG-ITERATIVE] Starting complete processing of {doc_name} ({total_pages} total pages)")
+
+        # Process all remaining pages in batches until complete
+        current_page = start_page
+        total_processed_pages = 0
+
+        while current_page <= total_pages:
+            # Calculate batch end
+            batch_end = min(current_page + pages_per_batch - 1, total_pages)
+            batch_processed = 0
+
+            logging.info(f"[RAG-ITERATIVE] Processing {doc_name}: pages {current_page}-{batch_end} of {total_pages}")
+
+            # Process batch
+            for page_idx in range(current_page, batch_end + 1):
+                try:
+                    page = reader.pages[page_idx - 1]
+                    text = (page.extract_text() or "").strip()
+                    if not text:
+                        continue
+
+                    # Process all chunks for complete ingestion
+                    chunks = self._chunk_text(text, max_chars=2000, overlap=150)
+                    for i, ch in enumerate(chunks, start=1):
+                        metadata = {
+                            "doc_name": doc_name,
+                            "company": company,
+                            "page_num": page_idx,
+                            "chunk": i,
+                            "total_pages": total_pages,
+                            "source_path": os.path.abspath(filepath),
+                        }
+                        emb = self._get_embedding(ch)
+                        if emb is not None:
+                            self._save_embedding(ch, emb, metadata, content_type="pdf_page_complete")
+
+                    batch_processed += 1
+                    total_processed_pages += 1
+
+                except Exception as e:
+                    logging.error(f"[RAG-ITERATIVE] Error processing page {page_idx} of {doc_name}: {e}")
+
+            # Update status after each batch
+            current_page = batch_end + 1
+            is_complete = batch_end >= total_pages
+            completion_percentage = round((batch_end / total_pages) * 100, 1)
+
+            self._update_document_processing_status(doc_name, batch_end, total_pages)
+
+            logging.info(f"[RAG-ITERATIVE] {doc_name}: Processed batch ({batch_processed} pages). Progress: {batch_end}/{total_pages} pages ({completion_percentage}%)")
+
+            # Save index after each batch
+            self._save_index()
+
+        logging.info(f"[RAG-ITERATIVE] ✅ COMPLETED {doc_name}: {total_pages}/{total_pages} pages (100%)")
 
         return {
             "doc_name": doc_name,
-            "current_page": pages_to_process,
+            "processed_pages": total_processed_pages,
             "total_pages": total_pages,
-            "completion_percentage": round((pages_to_process / total_pages) * 100, 1) if total_pages > 0 else 0
+            "is_complete": True,
+            "completion_percentage": 100.0,
+            "message": f"Document completely processed: {total_pages} pages"
         }
 
     def ingest_pdf_file_complete(self, filepath: str, start_page: int = 1, pages_per_batch: int = 10):
