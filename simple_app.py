@@ -243,6 +243,38 @@ def verify_rag():
             'timestamp': datetime.utcnow().isoformat()
         }), 500
 
+@app.route('/clear-rag', methods=['POST'])
+def clear_rag():
+    """Clear all RAG data to test fresh ingestion"""
+    try:
+        from models import VectorEmbedding
+        
+        # Count existing embeddings
+        existing_count = VectorEmbedding.query.count()
+        logging.info(f"[CLEAR] Found {existing_count} embeddings to clear")
+        
+        # Delete all embeddings
+        VectorEmbedding.query.delete()
+        db.session.commit()
+        
+        logging.info("[CLEAR] All RAG data cleared successfully")
+        
+        return jsonify({
+            'status': 'success',
+            'message': f'Successfully cleared {existing_count} embeddings from RAG system',
+            'embeddings_cleared': existing_count,
+            'timestamp': datetime.utcnow().isoformat()
+        })
+        
+    except Exception as e:
+        logging.error(f"Error clearing RAG data: {str(e)}")
+        db.session.rollback()
+        return jsonify({
+            'status': 'error',
+            'message': f'Failed to clear RAG data: {str(e)}',
+            'timestamp': datetime.utcnow().isoformat()
+        }), 500
+
 @app.errorhandler(404)
 def not_found(error):
     return render_template('index_en.html'), 404

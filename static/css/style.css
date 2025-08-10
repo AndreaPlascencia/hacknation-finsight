@@ -120,11 +120,11 @@ body {
     .col-lg-3, .col-md-4 {
         display: none;
     }
-    
+
     .user-message .card {
         max-width: 95%;
     }
-    
+
     #chat-messages {
         max-height: calc(100vh - 150px);
     }
@@ -265,4 +265,17 @@ body {
 .btn:focus,
 .form-control:focus {
     box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.admin-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+.clear-btn {
+    background-color: #dc3545;
+}
+
+.clear-btn:hover {
+    background-color: #c82333;
 }

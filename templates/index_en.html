@@ -22,7 +22,7 @@
                         </h4>
                         <small class="text-muted">FinanceBench Assistant</small>
                     </div>
-                    
+
                     <div class="p-3">
                         <h6 class="text-muted mb-3">Quick Actions</h6>
                         <div class="d-grid gap-2">
@@ -44,7 +44,7 @@
                             </button>
                         </div>
                     </div>
-                    
+
                     <div class="p-3 border-top mt-auto">
                         <h6 class="text-muted mb-3">Features</h6>
                         <ul class="list-unstyled small">
@@ -140,7 +140,7 @@
                 this.chartModal = new bootstrap.Modal(document.getElementById('chartModal'));
                 this.currentChart = null;
                 this.messageCount = 0;
-                
+
                 this.initializeEventListeners();
             }
 
@@ -166,6 +166,11 @@
                     this.clearChat();
                 });
 
+                // Clear RAG data button
+                document.getElementById('clearBtn').addEventListener('click', () => {
+                    this.clearRAGData();
+                });
+
                 // Enter key handling
                 document.getElementById('message-input').addEventListener('keypress', (e) => {
                     if (e.key === 'Enter' && !e.shiftKey) {
@@ -178,18 +183,18 @@
             async sendMessage() {
                 const messageInput = document.getElementById('message-input');
                 const message = messageInput.value.trim();
-                
+
                 if (!message) return;
 
                 // Add user message to chat
                 this.addMessage(message, 'user');
-                
+
                 // Clear input
                 messageInput.value = '';
-                
+
                 // Show typing indicator
                 this.showTypingIndicator(true);
-                
+
                 // Disable send button
                 document.getElementById('send-button').disabled = true;
 
@@ -204,7 +209,7 @@
                     });
 
                     const data = await response.json();
-                    
+
                     if (response.ok) {
                         this.handleBotResponse(data);
                     } else {
@@ -222,7 +227,7 @@
                 const chatMessages = document.getElementById('chat-messages');
                 const messageDiv = document.createElement('div');
                 messageDiv.className = `message ${sender}-message mb-3`;
-                
+
                 if (sender === 'user') {
                     messageDiv.innerHTML = `
                         <div class="d-flex justify-content-end">
@@ -240,7 +245,7 @@
                         `<button class="btn btn-outline-light btn-sm mt-2" onclick="chatBot.showChart(${JSON.stringify(data).replace(/"/g, '&quot;')})">
                             <i class="fas fa-chart-line me-1"></i>View Chart
                         </button>` : '';
-                    
+
                     messageDiv.innerHTML = `
                         <div class="d-flex">
                             <div class="me-3">
@@ -271,14 +276,14 @@
 
                 chatMessages.appendChild(messageDiv);
                 this.messageCount++;
-                
+
                 // Scroll to bottom
                 chatMessages.scrollTop = chatMessages.scrollHeight;
             }
 
             formatBotMessage(message, data) {
                 let formattedMessage = this.escapeHtml(message);
-                
+
                 if (data) {
                     // Add KPI information
                     if (data.kpis && Object.keys(data.kpis.metrics || {}).length > 0) {
@@ -338,7 +343,7 @@
                 } else {
                     indicator.style.display = 'none';
                 }
-                
+
                 // Scroll to bottom when showing/hiding typing indicator
                 const chatMessages = document.getElementById('chat-messages');
                 chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -360,6 +365,26 @@
                     </div>
                 `;
                 this.messageCount = 0;
+            }
+
+            async clearRAGData() {
+                if (!confirm('Are you sure you want to clear all RAG data? This action cannot be undone.')) {
+                    return;
+                }
+
+                try {
+                    const response = await fetch('/api/clear_rag', { method: 'POST' });
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        alert('RAG data cleared successfully!');
+                        // Optionally, you could trigger a refresh or update the UI
+                    } else {
+                        alert(`Error clearing RAG data: ${data.message || 'Unknown error'}`);
+                    }
+                } catch (error) {
+                    alert('Connection error: ' + error.message);
+                }
             }
 
             showChart(data) {

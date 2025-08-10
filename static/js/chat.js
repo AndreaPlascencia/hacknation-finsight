@@ -473,6 +473,46 @@ function verifyRAG() {
     });
 }
 
+function clearRAG() {
+    const clearBtn = document.getElementById('clearBtn');
+    const originalText = clearBtn.textContent;
+
+    // Confirm action
+    if (!confirm('Are you sure you want to clear all RAG data? This action cannot be undone.')) {
+        return;
+    }
+
+    // Disable button and show loading state
+    clearBtn.disabled = true;
+    clearBtn.textContent = 'Clearing...';
+
+    addMessage('system', '🗑️ Clearing all RAG data...');
+
+    fetch('/clear-rag', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            addMessage('system', `✅ Successfully cleared ${data.embeddings_cleared} embeddings from RAG system. The system will auto-ingest data on next restart.`);
+        } else {
+            addMessage('system', `❌ Failed to clear RAG data: ${data.message}`);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        addMessage('system', '❌ Error during RAG data clearing');
+    })
+    .finally(() => {
+        // Re-enable button
+        clearBtn.disabled = false;
+        clearBtn.textContent = originalText;
+    });
+}
+
 // Add event listener for the ingest button
 document.addEventListener('DOMContentLoaded', (event) => {
     const ingestButton = document.getElementById('ingestBtn');
@@ -483,5 +523,10 @@ document.addEventListener('DOMContentLoaded', (event) => {
     const verifyButton = document.getElementById('verifyBtn');
     if (verifyButton) {
         verifyButton.addEventListener('click', verifyRAG);
+    }
+    
+    const clearButton = document.getElementById('clearBtn');
+    if (clearButton) {
+        clearButton.addEventListener('click', clearRAG);
     }
 });
